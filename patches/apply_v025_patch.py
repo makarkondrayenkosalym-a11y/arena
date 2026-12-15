@@ -155,7 +155,6 @@ for context in contexts:
         else -65.0 if context.endswith("righthand")
         else 65.0
     )
-    assert models["boss"]["display"][context]["rotation"][1] if False else True
 
 spear_y = [
     value
