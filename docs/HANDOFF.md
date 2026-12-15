@@ -6,12 +6,12 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 
 - GitHub: https://github.com/makarkondrayenkosalym-a11y/arena
 - Default branch: main
-- Current version: 0.2.3
+- Current version: 0.2.4 (PR #4: https://github.com/makarkondrayenkosalym-a11y/arena/pull/4)
 - Minecraft 1.20.1 / Forge 47.2.0 / Java 17
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: weapon foundation only; this is not yet a complete arena/waves mod.
-- Latest built JAR: `dist/Gladiators-latest.jar` (v0.2.3).
+- Latest merged/published JAR remains v0.2.3 until PR #4 is merged and the main-branch publish workflow completes.
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
 - v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`
 - v0.2.2 JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`
@@ -93,7 +93,20 @@ These hand positions are geometry- and transform-based first-pass values; they h
 - Bat: intentionally low starter damage, with strong knockback as its identity.
 - Flame Wave: 6 damage, 8-block range, maximum 6 targets and 16-second cooldown.
 
-## v0.2.3 follow-up correction\n\n- The user reported that the v0.2.2 held yaw was reversed: the striking face pointed back toward the wielder. The correction reverses Y-yaw signs for Bat, Machete, Chinese Dragon Sword, Spear and Sledgehammer in first-/third-person and left-/right-hand contexts.\n- Bat: first- and third-person display Y translation lowered; scale increased to 1.03 first-person / 1.18 third-person.\n- Machete and Chinese Dragon Sword: first- and third-person display Y translation lowered by 0.6 units, preserving model-space grip pivots.\n- Spear: geometry lengthened another 1.25× around Y=8 (current total span 35 model units); held scale increased to 1.0 first-person / 1.08 third-person.\n- Flame Sovereign's Blade was deliberately left unchanged. Combat stats and ability timings stay as v0.2.2.\n- `patches/apply_v023_patch.py` applies the correction to the unchanged v0.2.2 archive. Both restore scripts and CI run the patch and then execute the asset validator.\n\n## Current v0.2.3 build status
+## v0.2.3 follow-up correction\n\n- The user reported that the v0.2.2 held yaw was reversed: the striking face pointed back toward the wielder. The correction reverses Y-yaw signs for Bat, Machete, Chinese Dragon Sword, Spear and Sledgehammer in first-/third-person and left-/right-hand contexts.\n- Bat: first- and third-person display Y translation lowered; scale increased to 1.03 first-person / 1.18 third-person.\n- Machete and Chinese Dragon Sword: first- and third-person display Y translation lowered by 0.6 units, preserving model-space grip pivots.\n- Spear: geometry lengthened another 1.25× around Y=8 (current total span 35 model units); held scale increased to 1.0 first-person / 1.08 third-person.\n- Flame Sovereign's Blade was deliberately left unchanged. Combat stats and ability timings stay as v0.2.2.\n- `patches/apply_v023_patch.py` applies the correction to the unchanged v0.2.2 archive. Both restore scripts and CI run the patch and then execute the asset validator.\n\n## v0.2.4 implementation — PR #4
+
+- Branch: `feature/v0.2.4-per-weapon-poses`
+- PR: https://github.com/makarkondrayenkosalym-a11y/arena/pull/4
+- The source archive is still the verified, unchanged v0.2.2 archive. CI applies `patches/apply_v024_patch.py` after extraction.
+- Bat is restored exactly to its v0.2.2 model/display pose.
+- Machete, Spear and Sledgehammer retain the v0.2.2 per-model yaw. The blanket yaw sign reversal from v0.2.3 is not applied.
+- Spear returns to its v0.2.2 geometry length and held scale. The extra 1.25× stretch and scale boost from v0.2.3 are removed.
+- Dragon Sword retains its v0.2.2 geometry and facing, with first-person held Y translation set to 2.0 and third-person to 2.05.
+- Flame Sovereign's Blade receives a separate +90° Y rotation in all held contexts; non-held GUI/ground/fixed transforms are unchanged.
+- No combat stats, durability or ability timings changed.
+- CI restore/asset-validation stage has completed successfully on PR #4. Full compile result and runtime screenshots are still pending.
+
+## Current v0.2.3 build status
 
 **GitHub Actions build #15 succeeded on main.** https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49605354023
 
