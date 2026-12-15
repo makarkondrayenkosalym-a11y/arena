@@ -45,6 +45,7 @@ for name in names:
     for context in contexts:
         rotation = model["display"][context]["rotation"]
         rotation[0] = -12.0
+        rotation[1] = 0.0
         rotation[2] = 0.0
 
 # Machete: the previous first-person X offset pushed it to the far right.
@@ -97,6 +98,7 @@ checks = '''
         for held_context in ("firstperson_righthand", "firstperson_lefthand", "thirdperson_righthand", "thirdperson_lefthand"):
             held_rotation = item_model["display"][held_context]["rotation"]
             assert held_rotation[0] == -12.0, f"{item_name} must pitch slightly forward"
+            assert held_rotation[1] == 0.0, f"{item_name} must face directly forward"
             assert held_rotation[2] == 0.0, f"{item_name} must not lean sideways"
 
     assert machete["display"]["firstperson_righthand"]["translation"] == [0.35, 2.55, 1.35]
