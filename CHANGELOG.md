@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.4 — individual held-pose corrections
+
+- Restored the Bat to its original v0.2.2 pose and removed the v0.2.3 size/position changes.
+- Restored the Machete, Spear and Sledgehammer held yaw to their v0.2.2 per-model orientation instead of applying a blanket yaw reversal.
+- Removed the extra 25% Spear stretch and restored its v0.2.2 held scale to reduce first-person clipping.
+- Lowered the Dragon Sword further while retaining its original geometry and facing direction.
+- Rotated Flame Sovereign's Blade +90 degrees around Y in held contexts.
+- No damage, durability, attack speed or ability timing changed.
+
+
+
 ## 0.2.3 — outward weapon direction and grip-height correction
 
 - Reversed the previously applied Y-yaw direction for Bat, Machete, Chinese Dragon Sword, Spear and Sledgehammer in first-/third-person and left-/right-hand contexts. The striking side is now oriented away from the wielder.
