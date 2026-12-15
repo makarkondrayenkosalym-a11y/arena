@@ -1,4 +1,4 @@
-# Gladiators — weapon design / v0.2.3
+# Gladiators — weapon design / v0.2.4
 
 ## Model and texture mapping
 
@@ -75,3 +75,17 @@ The v0.2.2 yaw sign was the wrong direction in the player's actual view. The v0.
 - No damage, durability, attack speed or ability timing is changed from v0.2.2.
 
 The values pass the automated asset/display validator. They are still provisional until inspected in a live Minecraft 1.20.1 Forge 47.2.0 render, especially both hand sides in first-person and F5.
+
+
+## v0.2.4 held-pose correction
+
+The v0.2.3 patch used one yaw-sign reversal for several weapons even though their model axes and grip orientations differ. That blanket change is removed.
+
+- Bat: exact v0.2.2 held model/display pose restored.
+- Machete: original v0.2.2 held yaw restored; no blanket yaw reversal.
+- Dragon Sword: original v0.2.2 geometry and held yaw retained; first-person Y translation is 2.0 and third-person Y translation is 2.05 to seat the grip lower.
+- Spear: original v0.2.2 geometry length and held scale restored. The extra 1.25× geometry scaling and larger held scale from v0.2.3 are removed.
+- Sledgehammer: original v0.2.2 held yaw restored so its head orientation is not affected by the blanket sign flip.
+- Flame Sovereign's Blade: +90° Y rotation applied separately to each held display context. Non-held GUI/ground/fixed transforms remain unchanged.
+
+This is a geometry/display-transform correction only. It must still be inspected in Minecraft 1.20.1 Forge 47.2.0 before claiming the held poses are visually correct.
