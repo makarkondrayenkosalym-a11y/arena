@@ -60,14 +60,23 @@ if distance_new not in wave:
     raise SystemExit("Small-arena spawn-distance formula is not installed")
 if 'Главарь 20-й волны побеждён!' not in events:
     raise SystemExit("Wave-20 boss reward is not installed")
-if '"Ravager", "copyAfterDeath"' in validator:
-    validator = validator.replace('"Ravager", "copyAfterDeath"', '"Ravager", "copyAfterDeath"')
-if 'Главарь 20-й волны побеждён!' not in validator:
-    validator = validator.replace(
-        'waves = require(JAVA / "arena/ArenaWaveManager.java", [',
-        'events = require(JAVA / "arena/ArenaEvents.java", [\n    "Главарь 20-й волны побеждён!", "WAVE_NUMBER_TAG"\n])\n'
-        'waves = require(JAVA / "arena/ArenaWaveManager.java", [\n    "safeDistance = Math.min(36.0D",'
-    )
+
+events_marker = '"ExplosionEvent.Detonate"'
+if events_marker not in validator:
+    raise SystemExit("Arena validator event marker was not found")
+validator = validator.replace(
+    events_marker,
+    events_marker + ', "Главарь 20-й волны побеждён!", "WAVE_NUMBER_TAG"',
+    1
+)
+wave_marker = '"EntityType.ZOMBIE"'
+if wave_marker not in validator:
+    raise SystemExit("Arena validator wave marker was not found")
+validator = validator.replace(
+    wave_marker,
+    '"safeDistance = Math.min(36.0D", ' + wave_marker,
+    1
+)
 validator_path.write_text(validator, encoding="utf-8")
 
 print("Applied v0.3.0 follow-up: compact-arena spawn radius and wave-20 boss sword reward")
