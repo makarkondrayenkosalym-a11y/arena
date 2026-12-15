@@ -11,7 +11,7 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: first playable arena/waves/economy/shop core; lobby and full match lifecycle remain future work.
-- Latest merged JAR is v0.2.6 until PR #7 passes CI and main publishes v0.3.0.
+- Latest merged JAR remains v0.2.6 until PR #7 is merged and the main-branch publish workflow completes.
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
 - v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`
 - v0.2.2 JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`
@@ -108,7 +108,19 @@ These hand positions are geometry- and transform-based first-pass values; they h
 - Explosion block destruction is disabled in the selected region; entity damage still applies.
 - Follow-up patch tightens spawn-distance rule for 8×8 regions and makes the wave-20 sword reward server-side.
 - New static validator: `tools/validate_arena_features.py`.
-- PR/main CI compile and actual runtime playtest status are pending.
+- PR CI run #49621600409 succeeded: restore bundle, apply all patches, run both validators, compile Forge, and upload the v0.3.0 JAR. Main-branch publish and live runtime testing remain pending.
+
+### v0.3.0 PR build verification
+
+- PR: https://github.com/makarkondrayenkosalym-a11y/arena/pull/7
+- PR head SHA: `80d7a06a53d87c1b02fe2ce36993d1dfd36eabb8`
+- GitHub Actions run: https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49621600409
+- Result: success for archive restore, v0.2.4/v0.2.5/v0.2.6 patch sequence, v0.3.0 bundle restore, v0.3.0a follow-up, asset validator, arena validator, Java 17, Gradle 8.5, Forge compile and artifact upload.
+- PR artifact: `gladiators-0.3.0.jar`, 72,397 bytes; SHA-256 `5676a2db5c535dff04a487947ce09acbaaac8ac0e3e4b658e1a6d7d272b45c3c`.
+- `mods.toml` reports mod ID `gladiators`, version `0.3.0`, Minecraft 1.20.1 and Forge 47+.
+- JAR inventory check confirms Arena Axe item model, the six existing weapon models and classes for ArenaCommands, ArenaEvents, ArenaSavedData, ArenaWaveManager, ArenaAxeItem, ShopMenu and ShopScreen.
+- Gradle reports an existing deprecated API usage in `GladiatorWeaponItem.java`; compilation still succeeds. Node 20/deprecated action warnings are from GitHub runner/action runtime, not compile errors.
+- Main-branch merge/publish and live Minecraft test remain pending.
 
 ### Exact v0.3.0 paths
 - `arena/ArenaSavedData.java`: world-persistent arena bounds and wave state.
