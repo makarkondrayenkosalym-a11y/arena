@@ -107,7 +107,7 @@ In the item transform, positive Z was reduced to move each item farther forward 
 
 ## v0.2.6 held-blade straightening
 
-The report was that the Machete drifted toward the right edge and that the three swords leaned sideways instead of standing upright. The v0.2.6 patch keeps their existing Y-facing values but clears the sideways Z roll to 0° and applies a modest -12° X pitch.
+The report was that the Machete drifted toward the right edge and that the three swords leaned sideways instead of standing upright. The v0.2.6 patch sets Y rotation to 0° so the broad blade face points straight forward, clears sideways Z roll to 0°, and applies a modest -12° X pitch.
 
 - Machete: first-person X translation is +0.35 right hand / -0.35 left hand; Y=2.55, Z=1.35. Third-person translation is [0, 2.65, 1.25].
 - Dragon Sword: first-person translation is [±0.85, 1.35, 1.2]; third-person is [0, 1.45, 1.15].
