@@ -46,10 +46,10 @@ new_reward = """        int reward = CoinEconomy.rewardFor(monster);
                     .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         }
 """
-if old_reward in events:
+if "Главарь 20-й волны побеждён!" not in events:
+    if old_reward not in events:
+        raise SystemExit("Coin reward hook was not found for the wave-20 boss reward")
     events = events.replace(old_reward, new_reward, 1)
-elif "Главарь 20-й волны побеждён!" not in events:
-    raise SystemExit("Coin reward hook was not found for the wave-20 boss reward")
 
 events_path.write_text(events, encoding="utf-8")
 
@@ -92,27 +92,30 @@ if 'Главарь 20-й волны побеждён!' not in events:
 events_marker = '"ExplosionEvent.Detonate"'
 if events_marker not in validator:
     raise SystemExit("Arena validator event marker was not found")
-validator = validator.replace(
-    events_marker,
-    events_marker + ', "Главарь 20-й волны побеждён!", "WAVE_NUMBER_TAG", "Enemy"',
-    1
-)
+if '"Enemy"' not in validator:
+    validator = validator.replace(
+        events_marker,
+        events_marker + ', "Главарь 20-й волны побеждён!", "WAVE_NUMBER_TAG", "Enemy"',
+        1
+    )
 wave_marker = '"EntityType.ZOMBIE"'
 if wave_marker not in validator:
     raise SystemExit("Arena validator wave marker was not found")
 economy_marker = '"Ravager", "Witch", "copyAfterDeath"'
 if economy_marker not in validator:
     raise SystemExit("Coin economy validator marker was not found")
-validator = validator.replace(
-    economy_marker,
-    economy_marker + ', "LivingEntity", "Phantom", "Slime"',
-    1
-)
-validator = validator.replace(
-    wave_marker,
-    '"safeDistance = Math.min(36.0D", ' + wave_marker,
-    1
-)
+if '"LivingEntity"' not in validator:
+    validator = validator.replace(
+        economy_marker,
+        economy_marker + ', "LivingEntity", "Phantom", "Slime"',
+        1
+    )
+if '"safeDistance = Math.min(36.0D"' not in validator:
+    validator = validator.replace(
+        wave_marker,
+        '"safeDistance = Math.min(36.0D", ' + wave_marker,
+        1
+    )
 validator_path.write_text(validator, encoding="utf-8")
 
 print("Applied v0.3.0 follow-up: compact-arena spawn radius and wave-20 boss sword reward")
