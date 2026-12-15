@@ -11,10 +11,12 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: weapon foundation only; this is not yet a complete arena/waves mod.
-- Latest built JAR on main remains v0.2.2 until the v0.2.3 PR is merged and the main-branch CI publishes the new file.
+- Latest built JAR: `dist/Gladiators-latest.jar` (v0.2.3).
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
 - v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`
 - v0.2.2 JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`
+- v0.2.3 merge commit: `7a921834292609be5afb6ccb6044e299afacf2f5`
+- v0.2.3 JAR publication commit: `2afff4b6174e8a5c821ea29bb2cff42a8d0f350f`
 
 ## Decisions confirmed by the user
 
@@ -91,7 +93,26 @@ These hand positions are geometry- and transform-based first-pass values; they h
 - Bat: intentionally low starter damage, with strong knockback as its identity.
 - Flame Wave: 6 damage, 8-block range, maximum 6 targets and 16-second cooldown.
 
-## v0.2.3 follow-up correction\n\n- The user reported that the v0.2.2 held yaw was reversed: the striking face pointed back toward the wielder. The correction reverses Y-yaw signs for Bat, Machete, Chinese Dragon Sword, Spear and Sledgehammer in first-/third-person and left-/right-hand contexts.\n- Bat: first- and third-person display Y translation lowered; scale increased to 1.03 first-person / 1.18 third-person.\n- Machete and Chinese Dragon Sword: first- and third-person display Y translation lowered by 0.6 units, preserving model-space grip pivots.\n- Spear: geometry lengthened another 1.25× around Y=8 (current total span 35 model units); held scale increased to 1.0 first-person / 1.08 third-person.\n- Flame Sovereign's Blade was deliberately left unchanged. Combat stats and ability timings stay as v0.2.2.\n- `patches/apply_v023_patch.py` applies the correction to the unchanged v0.2.2 archive. Both restore scripts and CI run the patch and then execute the asset validator.\n\n## Current v0.2.3 build status\n\n**Pending CI.** Local test from a fresh extraction of the v0.2.2 archive passed after applying the patch: all six model/texture UV checks, grip assertions, reversed yaw assertions, lower grip translations and longer Spear geometry. The real Forge build and JAR packaging will be confirmed by GitHub Actions. No live Minecraft client test has been performed; final held direction must still be checked in-game.\n\n## Build and verification status
+## v0.2.3 follow-up correction\n\n- The user reported that the v0.2.2 held yaw was reversed: the striking face pointed back toward the wielder. The correction reverses Y-yaw signs for Bat, Machete, Chinese Dragon Sword, Spear and Sledgehammer in first-/third-person and left-/right-hand contexts.\n- Bat: first- and third-person display Y translation lowered; scale increased to 1.03 first-person / 1.18 third-person.\n- Machete and Chinese Dragon Sword: first- and third-person display Y translation lowered by 0.6 units, preserving model-space grip pivots.\n- Spear: geometry lengthened another 1.25× around Y=8 (current total span 35 model units); held scale increased to 1.0 first-person / 1.08 third-person.\n- Flame Sovereign's Blade was deliberately left unchanged. Combat stats and ability timings stay as v0.2.2.\n- `patches/apply_v023_patch.py` applies the correction to the unchanged v0.2.2 archive. Both restore scripts and CI run the patch and then execute the asset validator.\n\n## Current v0.2.3 build status
+
+**GitHub Actions build #15 succeeded on main.** https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49605354023
+
+- PR #3 merged as `7a921834292609be5afb6ccb6044e299afacf2f5`.
+- JAR publication commit: `2afff4b6174e8a5c821ea29bb2cff42a8d0f350f`.
+- Archive restore, v0.2.3 patch application and asset validator: success.
+- Java 17 and Gradle 8.5 setup: success.
+- ForgeGradle build: success.
+- Workflow artifact upload and publication to `dist/`: success.
+- Published files: `dist/Gladiators-latest.jar` and `dist/Gladiators-7a92183.jar`.
+- JAR version: 0.2.3; size: 32,593 bytes.
+- JAR SHA-256: `dc014e7c6fea6508c65e900b5da587274360881a29fc865490975bd6a6cd79b2`.
+- JAR contains all six item model JSONs, six textures, both locale files, mod metadata and `BleedEffectHandler.class`.
+- All model UV coordinates remain in Minecraft's 0..16 range; the v0.2.3 held-pose validator passes.
+- The underlying source archive is still v0.2.2 and retains SHA-256 `39c2862563c69c40b2fd0758495f5d226c819dcd386eb5ef090c9306ed6812ff`; the reproducible patch `patches/apply_v023_patch.py` generates the v0.2.3 source tree on restore and in CI.
+
+**Important:** compilation and asset/archive checks are green, but no real Minecraft client/server play test has been performed. Visual held direction, hand contact, bleed combat and multiplayer need user verification. Do not describe the poses as visually perfect until screenshots from the actual game confirm them.
+
+## Build and verification status
 
 **GitHub Actions build #13 succeeded on main.** https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49601872481
 
