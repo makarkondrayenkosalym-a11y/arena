@@ -27,10 +27,10 @@ if ($LASTEXITCODE -ne 0) {
     throw "tar failed to extract the source archive. Install a tar build with XZ support or use Git Bash."
 }
 
-$PatchScript = Join-Path $RepoRoot "patches/apply_v023_patch.py"
+$PatchScript = Join-Path $RepoRoot "patches/apply_v024_patch.py"
 python $PatchScript $ProjectDir
-if ($LASTEXITCODE -ne 0) { throw "v0.2.3 source patch failed." }
+if ($LASTEXITCODE -ne 0) { throw "v0.2.4 source patch failed." }
 python (Join-Path $ProjectDir "tools/validate_assets.py")
 if ($LASTEXITCODE -ne 0) { throw "Asset validation failed." }
 
-Write-Host "Gladiators v0.2.3 source restored to: $ProjectDir"
+Write-Host "Gladiators v0.2.4 source restored to: $ProjectDir"
