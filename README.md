@@ -5,13 +5,18 @@
 
 A standalone Forge mod with six custom 3D weapons. Arena selection, endless waves, lobby, personal coins and shop remain future milestones.
 
+## Download
+
+- **[Download Gladiators-latest.jar](dist/Gladiators-latest.jar)** — v0.2.2, published from the successful main-branch CI build.
+- [Source project restore instructions](source/README.md) — includes original Blockbench models and textures, runtime models/textures, Java source, Gradle files and docs.
+
 ## v0.2.2 highlights
 
 - Machete and Chinese Dragon Sword grips shifted to the hand pivot so the player holds their handles.
 - Bat enlarged and moved slightly forward; Sledgehammer enlarged and turned outward.
 - Spear geometry lengthened 1.75× around its grip, with increased reach.
 - Flame Sovereign's Blade keeps its first-person size and is slightly larger in F5.
-- Server-side bleeding for Machete and Dragon Sword; Sledgehammer now applies a short shockwave effect to nearby mobs.
+- Server-side bleeding for Machete and Dragon Sword; Sledgehammer applies splash shockwave damage, knockback and brief Slowness to nearby mobs.
 - Weapon damage, attack speed, durability and Flame Wave balance updated.
 
 ## Weapon balance
@@ -27,9 +32,14 @@ A standalone Forge mod with six custom 3D weapons. Arena selection, endless wave
 
 These are final attack attribute totals including vanilla base values. In-game combat and hand poses still need user playtesting.
 
-## Download
+## Verification
 
-The published `dist/Gladiators-latest.jar` should only be used for v0.2.2 after the GitHub Actions build for this change succeeds. Until then, the current main-branch JAR is v0.2.1.
+- [GitHub Actions build #13](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49601872481) succeeded on `main`.
+- JAR version: 0.2.2; size: 32,586 bytes.
+- JAR SHA-256: `f053f99340ce1aea84cb0d2b19e5a223a090b45ad6289612fa2b2ce75b9a970e`.
+- JAR contains all six item models, six textures, both locale files and the server-side bleed handler.
+- All model UV values are within Minecraft's 0..16 item-model range.
+- **Not yet runtime-tested in Minecraft.** Final in-game grips, render orientation and multiplayer combat still need playtesting.
 
 ## Continuation notes
 
