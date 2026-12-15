@@ -34,12 +34,12 @@ These are final attack attribute totals including vanilla base values. In-game c
 
 ## Verification
 
-The v0.2.4 build is being validated by GitHub Actions. The release JAR link above is updated automatically after a successful merge to main.
-
-- The source archive remains SHA-256 verified before extraction.
-- CI runs the asset/UV validator before compiling with Java 17 and Gradle 8.5.
-- The six source Blockbench models and PNG textures remain unchanged.
-- Actual first-person and F5 appearance still requires a live Minecraft 1.20.1 Forge 47.2.0 check.
+- [PR #4](https://github.com/makarkondrayenkosalym-a11y/arena/pull/4) merged to `main` as `d829dbb1b67bd6bf8871e6714d0fd5ab22eba861`.
+- [Main-branch GitHub Actions build #16](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49607319137) succeeded, including source restore, asset validation, Forge compilation and JAR publication.
+- Published files: `dist/Gladiators-latest.jar` and `dist/Gladiators-d829dbb.jar`.
+- JAR metadata reports version 0.2.4; size 32,586 bytes; SHA-256 `329978cc619ac948c5d5ac51ce388e6b4c6c902827f5549c503f3c9933865d08`.
+- The JAR contains all six item models, six textures, both locale files, `mods.toml` and `BleedEffectHandler.class`.
+- The validator checks the source/runtime model structure, grip pivots and UVs. The final held poses still need a live Minecraft 1.20.1 Forge 47.2.0 visual test.
 
 ## Continuation notes
 
