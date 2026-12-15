@@ -6,20 +6,20 @@
 - [x] v0.2.4 baseline patch applied.
 - [x] v0.2.5 held-pose patch applied to a fresh extraction.
 - [x] Source Blockbench models and PNGs remain unchanged.
-- [ ] All source/runtime model UV, geometry and grip-pivot checks pass under CI.
-- [ ] Dragon Sword and Machete receive the separate 180° held yaw reversal.
-- [ ] Sledgehammer receives the small mirrored 8° yaw nudge and forward translation.
-- [ ] Bat is lower and farther forward without a yaw/scale change.
-- [ ] Spear span is 33.04 model units around Y=8; held scale 0.98 FP / 1.02 TP.
-- [ ] Flame Sovereign's Blade gets another 180° held yaw reversal and left/down/forward translation.
-- [ ] Non-held GUI/ground/fixed transforms remain unchanged.
-- [ ] `python tools/validate_assets.py` passes on a fresh extracted project.
+- [x] All source/runtime model UV, geometry and grip-pivot checks pass under CI.
+- [x] Dragon Sword and Machete receive the separate 180° held yaw reversal.
+- [x] Sledgehammer receives the small mirrored 8° yaw nudge and forward translation.
+- [x] Bat is lower and farther forward without a yaw/scale change.
+- [x] Spear span is 33.04 model units around Y=8; held scale 0.98 FP / 1.02 TP.
+- [x] Flame Sovereign's Blade gets another 180° held yaw reversal and left/down/forward translation.
+- [x] Non-held GUI/ground/fixed transforms remain unchanged.
+- [x] `python tools/validate_assets.py` passes on a fresh extracted project.
 
 ## Build and runtime
 
-- [ ] GitHub Actions PR and main builds succeed with Java 17 / Gradle 8.5.
-- [ ] CI publishes `dist/Gladiators-latest.jar` after merge.
-- [ ] JAR reports version 0.2.5 and includes all six models/textures, both locale files and `BleedEffectHandler.class`.
+- [x] GitHub Actions PR #5 and main build succeed with Java 17 / Gradle 8.5.
+- [x] CI publishes `dist/Gladiators-latest.jar` after merge.
+- [x] JAR reports version 0.2.5 and contains all six models/textures and the required classes. and includes all six models/textures, both locale files and `BleedEffectHandler.class`.
 - [ ] JAR loads in Minecraft 1.20.1 Forge 47.2.0 without registry/model warnings.
 - [ ] Dedicated Forge server loads; single-player and multiplayer remain compatible.
 
