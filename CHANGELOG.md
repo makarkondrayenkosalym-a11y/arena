@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 — arena, endless waves, personal coins and shop
+
+- Added the Arena Axe: right-click first corner, left-click opposite corner; persistent X/Z selection from 8×8 to 256×256 blocks, one dimension, with particle outline.
+- Added operator/player commands under `/gladiators` for help, selection, arena info/clear, starting/stopping waves, status, shop, coin balance and admin coin grants.
+- Added an endless wave director, 10-second intermissions, participant tracking and server-side mob counts.
+- Added vanilla hostile-mob roster across the first 20 waves and an endless higher-tier mix after wave 20.
+- Added wave scaling: more enemies, health/damage growth, armour from wave 6 and faster movement from wave 7; fast zombies from wave 4 and armoured zombies from wave 8.
+- Added personal persistent coin balances, 20 starting coins, per-kill reward tiers and per-player wave-clear reward.
+- Added a 12-offer shop with progression from club and stone sword to custom melee weapons, bow/ammo, shield, chainmail and supplies.
+- Added a wave-20 Ravager boss reward: Flame Sovereign's Blade.
+- Protected selected arena blocks from explosion destruction while retaining explosion damage to entities.
+- Original Blockbench assets, six existing weapons, textures and registry IDs retained.
+
+
+
 ## 0.2.6 — straight, forward-facing held blades
 
 - Machete, Chinese Dragon Sword and Flame Sovereign's Blade: set held Y rotation to 0° so the blade faces straight forward, Z roll to 0° so it stands upright, and X pitch to -12° for a slight forward angle.
