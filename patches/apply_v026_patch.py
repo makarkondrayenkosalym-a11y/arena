@@ -106,10 +106,19 @@ checks = '''
     assert boss_blade["display"]["firstperson_righthand"]["translation"] == [0.72, 2.45, 0.45]
     assert boss_blade["display"]["firstperson_lefthand"]["translation"] == [-0.72, 2.45, 0.45]
 '''
-validator_text = validator_text.replace(
-    f'    print("{old_label}")',
-    checks + f'    print("{new_label}")'
+label_position = validator_text.rfind(old_label)
+if label_position < 0:
+    raise SystemExit("Could not locate the v0.2.5 validator success label")
+print_position = validator_text.rfind("print(", 0, label_position)
+if print_position < 0:
+    raise SystemExit("Could not locate validator success print statement")
+validator_text = (
+    validator_text[:print_position]
+    + checks
+    + "\\n"
+    + validator_text[print_position:]
 )
+validator_text = validator_text.replace(old_label, new_label)
 if checks.strip() not in validator_text:
     raise SystemExit("Failed to add v0.2.6 held-pose validator assertions")
 validator.write_text(validator_text)
