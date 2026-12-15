@@ -11,9 +11,9 @@
 
 ## Build and packaged mod
 
-- [ ] GitHub Actions pull-request build succeeds with Java 17 / Gradle 8.5.
-- [ ] GitHub Actions main build succeeds and publishes `dist/Gladiators-latest.jar`.
-- [ ] JAR reports version 0.3.0 and includes all six original weapon models/textures, the Arena Axe model and arena/shop classes.
+- [x] GitHub Actions PR #7 build succeeds with Java 17 / Gradle 8.5 (run #49621600409).
+- [ ] GitHub Actions main build succeeds and publishes `dist/Gladiators-latest.jar` after PR #7 is merged.
+- [x] PR artifact JAR reports version 0.3.0 and contains all six original weapon models/textures, the Arena Axe model and arena/shop classes (72,397 bytes; SHA-256 in HANDOFF).
 - [ ] Dedicated Forge 1.20.1 server starts and registers the new menu/items/commands.
 
 ## Arena selection / commands — runtime
