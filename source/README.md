@@ -30,3 +30,9 @@ Both scripts reconstruct and verify the base v0.2.2 archive, apply all held-pose
 - v0.3.0 source bundle SHA-256: `b21f9c6a7e8de2708db4dd6942dbd64a84165d9de6b4832241bd1b1e7a68d223`
 
 Original weapon Blockbench sources, textures, item registry IDs and the existing six weapon models are not replaced. The new arena axe model reuses Minecraft's vanilla golden-axe texture.
+
+## Feature bundle and patches
+
+- `patches/apply_v030_patch.py` restores the verified v0.3.0 bundle from `patches/v030/source_bundle.part-*`.
+- `patches/apply_v030a_patch.py` applies the small-arena spawn-distance, wave-20 boss reward, and Phantom/Slime hostile death/reward correction.
+- The bundle checksum and both validators are executed by the GitHub Actions workflow before compiling.
