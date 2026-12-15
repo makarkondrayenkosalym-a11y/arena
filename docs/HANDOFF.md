@@ -6,12 +6,12 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 
 - GitHub: https://github.com/makarkondrayenkosalym-a11y/arena
 - Default branch: main
-- Current version: 0.2.4 (PR #4: https://github.com/makarkondrayenkosalym-a11y/arena/pull/4)
+- Current version: 0.2.5 (PR #5: https://github.com/makarkondrayenkosalym-a11y/arena/pull/5)
 - Minecraft 1.20.1 / Forge 47.2.0 / Java 17
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: weapon foundation only; this is not yet a complete arena/waves mod.
-- Latest JAR: `dist/Gladiators-latest.jar` (v0.2.4), published after successful main-branch build #16.
+- Latest JAR: `dist/Gladiators-latest.jar` (v0.2.5), pending successful main-branch build #17.
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
 - v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`
 - v0.2.2 JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`
@@ -93,7 +93,20 @@ These hand positions are geometry- and transform-based first-pass values; they h
 - Bat: intentionally low starter damage, with strong knockback as its identity.
 - Flame Wave: 6 damage, 8-block range, maximum 6 targets and 16-second cooldown.
 
-## v0.2.3 follow-up correction\n\n- The user reported that the v0.2.2 held yaw was reversed: the striking face pointed back toward the wielder. The correction reverses Y-yaw signs for Bat, Machete, Chinese Dragon Sword, Spear and Sledgehammer in first-/third-person and left-/right-hand contexts.\n- Bat: first- and third-person display Y translation lowered; scale increased to 1.03 first-person / 1.18 third-person.\n- Machete and Chinese Dragon Sword: first- and third-person display Y translation lowered by 0.6 units, preserving model-space grip pivots.\n- Spear: geometry lengthened another 1.25× around Y=8 (current total span 35 model units); held scale increased to 1.0 first-person / 1.08 third-person.\n- Flame Sovereign's Blade was deliberately left unchanged. Combat stats and ability timings stay as v0.2.2.\n- `patches/apply_v023_patch.py` applies the correction to the unchanged v0.2.2 archive. Both restore scripts and CI run the patch and then execute the asset validator.\n\n## v0.2.4 implementation — merged PR #4
+## v0.2.3 follow-up correction\n\n- The user reported that the v0.2.2 held yaw was reversed: the striking face pointed back toward the wielder. The correction reverses Y-yaw signs for Bat, Machete, Chinese Dragon Sword, Spear and Sledgehammer in first-/third-person and left-/right-hand contexts.\n- Bat: first- and third-person display Y translation lowered; scale increased to 1.03 first-person / 1.18 third-person.\n- Machete and Chinese Dragon Sword: first- and third-person display Y translation lowered by 0.6 units, preserving model-space grip pivots.\n- Spear: geometry lengthened another 1.25× around Y=8 (current total span 35 model units); held scale increased to 1.0 first-person / 1.08 third-person.\n- Flame Sovereign's Blade was deliberately left unchanged. Combat stats and ability timings stay as v0.2.2.\n- `patches/apply_v023_patch.py` applies the correction to the unchanged v0.2.2 archive. Both restore scripts and CI run the patch and then execute the asset validator.\n\n## v0.2.5 implementation — PR #5
+
+- Branch: `feature/v0.2.5-final-weapon-poses`
+- The source archive remains the verified, unchanged v0.2.2 archive. CI applies v0.2.4 and v0.2.5 patch scripts in sequence.
+- Dragon Sword and Machete receive separate +180° held Y rotations, and both are lowered/moved forward.
+- Sledgehammer gets a small mirrored 8° yaw adjustment and a forward Z translation.
+- Bat keeps its existing yaw/scale and is moved slightly forward and down.
+- Spear geometry is lengthened 18% around Y=8 (span 33.04 units) and held scale becomes 0.98 FP / 1.02 TP.
+- Flame Sovereign's Blade receives another +180° held yaw from v0.2.4 and is shifted left/down/forward.
+- Non-held GUI/ground/fixed transforms, registry IDs, textures and combat values remain unchanged.
+- Local patch simulation against the v0.2.4 JAR models passed all exact-transform assertions. PR CI/build remains pending.
+- Live Minecraft first-person/F5 screenshots still required.
+
+## v0.2.4 implementation — merged PR #4
 
 - Branch: `feature/v0.2.4-per-weapon-poses`
 - PR: https://github.com/makarkondrayenkosalym-a11y/arena/pull/4
