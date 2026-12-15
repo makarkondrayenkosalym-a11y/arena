@@ -11,6 +11,9 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: weapon foundation only; this is not yet a complete arena/waves mod.
+- Latest built JAR: `dist/Gladiators-latest.jar`
+- Build source commit: `0a301488c23ab9ba6886524a68577caebddfb553`
+- JAR publish commit: `f131eb8f06e9bc1023ea48c326afd9a13ca07968`
 
 ## Decisions confirmed by the user
 
@@ -54,9 +57,26 @@ Runtime JSON model/texture files live under src/main/resources/assets/gladiators
 
 Damage/speed values are final player attribute totals including vanilla base values. Boss sword ability and secondary AoE skip other players and allied entities. All custom damage runs on the logical server; particles and sounds are sent to clients.
 
-## Testing status — be honest
+## Build and verification status
 
-A local Gradle build was not available during project preparation. Version 0.2.0 Java/model sources have been prepared, but do not claim a green build or successful runtime test until GitHub Actions completes and the JAR is tested in a real Forge 1.20.1 client/server. Check CI logs; fix only actual errors. After a successful build, test hand transforms, GUI rendering, face UVs, the thin parts of models, the four boss sword rotations, spear reach and all combat effects in multiplayer.
+**GitHub Actions build succeeded.** Workflow run #3: https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49586781542
+
+- Source restore: success
+- Java 17 setup: success
+- Gradle 8.5 setup: success
+- ForgeGradle build: success
+- Workflow artifact upload: success
+- JAR publish to `dist/`: success
+- CI artifact name: `gladiators-0.2.0.jar`
+- JAR file size: 30,028 bytes
+- SHA-256 of downloaded JAR: `084774fc7937a4820ac9d45a388aaa4df5366377af574b8e15f216987a6ae408`
+- JAR contents were inspected: includes `gladiators` mod classes, 6 item model JSONs, 6 item textures, `en_us.json`, `ru_ru.json`, `mods.toml`, and `pack.mcmeta`.
+- `flame_boss_sword.json` parses as valid JSON.
+- **Not yet runtime-tested in a Minecraft client or multiplayer server.** Compilation is verified; visuals, hand transforms, and combat behavior still need in-game testing. Never describe these as game-tested yet.
+
+GitHub publishes:
+- `dist/Gladiators-latest.jar`
+- `dist/Gladiators-0a30148.jar`
 
 ## GitHub Actions behavior
 
@@ -64,15 +84,14 @@ The repository workflow unpacks the source archive, builds with Temurin Java 17 
 
 ## Next milestones
 
-1. Confirm CI green, retrieve the artifact and check dist/Gladiators-latest.jar exists.
-2. Test the six models in inventory, hotbar, GUI, ground, fixed, first-person and third-person, both hands. Adjust display transforms only after inspecting the actual game render.
-3. Test combat balance and multiplayer synchronization; verify no duplicate hits from Flame Wave and no player/allied friendly fire.
-4. Implement Arena Wand region selection with saved world data.
-5. Add lobby, ready state, spawn points, shop and spectator locations.
-6. Implement endless wave director, intermission, personal coins, shop keybind, spectator-on-death and respawn next wave.
-7. Add optional integrations for the four user-selected mob mods, with a whitelist and graceful absence handling.
-8. Add pricing, recipes and economy only after a separate balancing discussion.
-9. Add boss encounters/rewards, more user models, records/achievements and optional custom skeletal animations.
+1. Test the six models in inventory, hotbar, GUI, ground, fixed, first-person and third-person, both hands. Adjust display transforms only after inspecting the actual game render.
+2. Test combat balance and multiplayer synchronization; verify no duplicate hits from Flame Wave and no player/allied friendly fire.
+3. Implement Arena Wand region selection with saved world data.
+4. Add lobby, ready state, spawn points, shop and spectator locations.
+5. Implement endless wave director, intermission, personal coins, shop keybind, spectator-on-death and respawn next wave.
+6. Add optional integrations for the four user-selected mob mods, with a whitelist and graceful absence handling.
+7. Add pricing, recipes and economy only after a separate balancing discussion.
+8. Add boss encounters/rewards, more user models, records/achievements and optional custom skeletal animations.
 
 ## Development rules
 
