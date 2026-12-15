@@ -7,8 +7,8 @@ This is the user's standalone Minecraft Forge mod project. The current build foc
 
 ## Download
 
+- **Mod JAR:** [Download Gladiators-latest.jar](dist/Gladiators-latest.jar) — CI build succeeded.
 - **Source project:** [Restore instructions and archive parts](source/README.md). Includes the original Blockbench models and textures, runtime models/textures, Java source, Gradle files and docs.
-- **Latest built mod JAR:** [dist/Gladiators-latest.jar](dist/Gladiators-latest.jar) (published by GitHub Actions after a successful build).
 
 ## Weapon roster
 
@@ -23,7 +23,7 @@ This is the user's standalone Minecraft Forge mod project. The current build foc
 
 ## Documentation for continuing in another chat
 
-- [HANDOFF — project state and next steps](docs/HANDOFF.md)
+- [HANDOFF — project state, build checksum and next steps](docs/HANDOFF.md)
 - [Weapon design and model/texture mapping](docs/WEAPON_DESIGN.md)
 - [Test plan](docs/TEST_PLAN.md)
 - [Source restore instructions](source/README.md)
@@ -34,7 +34,7 @@ Mixed historical/fantasy theme; server-first multiplayer; endless waves; persona
 
 ## Build status
 
-The root GitHub Actions workflow restores the source archive, builds with Temurin Java 17 and Gradle 8.5, uploads a workflow artifact, and commits a copy to `dist/Gladiators-latest.jar` after a successful push to `main`. Do not claim a runtime-verified JAR until Actions is green and the JAR has been tested in Minecraft 1.20.1 Forge 47.2.0.
+GitHub Actions run #3 succeeded: source restore, Java 17, Gradle 8.5, Forge build, workflow artifact upload and JAR publication all passed. The JAR exists at `dist/Gladiators-latest.jar`. The JAR has been inspected for its mod metadata, compiled classes, six model JSONs, six textures and both language files. It has **not yet been tested by launching Minecraft**; in-game rendering, hand transforms and combat balance remain to be verified.
 
 ## Scope warning
 
