@@ -1,4 +1,4 @@
-# Gladiators — weapon design / v0.2.2
+# Gladiators — weapon design / v0.2.3
 
 ## Model and texture mapping
 
@@ -63,3 +63,15 @@ The converter and asset validator retain this rule. Run `python tools/validate_a
 Combat, bleeding, cooldowns and abilities are server-authoritative. The bleed tick handler uses persistent entity data and `LivingTickEvent`; there are no client-only damage decisions. Secondary AoE and Flame Wave skip player entities and allies.
 
 Individual skeletal/GeckoLib weapon animations are not included; the project uses vanilla arm swing plus custom particles/sounds.
+
+
+## v0.2.3 held-pose correction
+
+The v0.2.2 yaw sign was the wrong direction in the player's actual view. The v0.2.3 patch reverses Y rotation in both hands and both held display contexts for Bat, Machete, Chinese Dragon Sword, Spear and Sledgehammer. This turns the weapon's striking side away from the wielder; Flame Sovereign's Blade is left unchanged.
+
+- Bat: first-/third-person Y translation lowered; scale becomes 1.03 first-person and 1.18 third-person.
+- Machete and Chinese Dragon Sword: first-/third-person Y translation lowered to seat the existing handle pivots in the palm.
+- Spear: all model element Y coordinates are scaled 1.25× around Y=8. Total geometry span grows from 28 to 35 model units; held scale becomes 1.0 first-person and 1.08 third-person.
+- No damage, durability, attack speed or ability timing is changed from v0.2.2.
+
+The values pass the automated asset/display validator. They are still provisional until inspected in a live Minecraft 1.20.1 Forge 47.2.0 render, especially both hand sides in first-person and F5.

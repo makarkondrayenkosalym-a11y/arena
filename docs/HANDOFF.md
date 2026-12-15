@@ -6,12 +6,12 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 
 - GitHub: https://github.com/makarkondrayenkosalym-a11y/arena
 - Default branch: main
-- Current version: 0.2.2
+- Current version: 0.2.3
 - Minecraft 1.20.1 / Forge 47.2.0 / Java 17
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: weapon foundation only; this is not yet a complete arena/waves mod.
-- Latest built JAR: `dist/Gladiators-latest.jar` (v0.2.2).
+- Latest built JAR on main remains v0.2.2 until the v0.2.3 PR is merged and the main-branch CI publishes the new file.
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
 - v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`
 - v0.2.2 JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`
@@ -91,7 +91,7 @@ These hand positions are geometry- and transform-based first-pass values; they h
 - Bat: intentionally low starter damage, with strong knockback as its identity.
 - Flame Wave: 6 damage, 8-block range, maximum 6 targets and 16-second cooldown.
 
-## Build and verification status
+## v0.2.3 follow-up correction\n\n- The user reported that the v0.2.2 held yaw was reversed: the striking face pointed back toward the wielder. The correction reverses Y-yaw signs for Bat, Machete, Chinese Dragon Sword, Spear and Sledgehammer in first-/third-person and left-/right-hand contexts.\n- Bat: first- and third-person display Y translation lowered; scale increased to 1.03 first-person / 1.18 third-person.\n- Machete and Chinese Dragon Sword: first- and third-person display Y translation lowered by 0.6 units, preserving model-space grip pivots.\n- Spear: geometry lengthened another 1.25× around Y=8 (current total span 35 model units); held scale increased to 1.0 first-person / 1.08 third-person.\n- Flame Sovereign's Blade was deliberately left unchanged. Combat stats and ability timings stay as v0.2.2.\n- `patches/apply_v023_patch.py` applies the correction to the unchanged v0.2.2 archive. Both restore scripts and CI run the patch and then execute the asset validator.\n\n## Current v0.2.3 build status\n\n**Pending CI.** Local test from a fresh extraction of the v0.2.2 archive passed after applying the patch: all six model/texture UV checks, grip assertions, reversed yaw assertions, lower grip translations and longer Spear geometry. The real Forge build and JAR packaging will be confirmed by GitHub Actions. No live Minecraft client test has been performed; final held direction must still be checked in-game.\n\n## Build and verification status
 
 **GitHub Actions build #13 succeeded on main.** https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49601872481
 
