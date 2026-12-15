@@ -63,8 +63,8 @@ dragon["display"]["firstperson_lefthand"]["translation"] = [-0.85, 1.35, 1.2]
 dragon["display"]["thirdperson_righthand"]["translation"] = [0.0, 1.45, 1.15]
 dragon["display"]["thirdperson_lefthand"]["translation"] = [0.0, 1.45, 1.15]
 
-# Flame Sovereign's Blade: preserve its current facing around Y and position
-# generally, but make its blade stand straight and point slightly forward.
+# Flame Sovereign's Blade: face straight forward, stand upright, and sit
+# slightly lower and left/forward.
 boss = models["flame_boss_sword"]
 boss["display"]["firstperson_righthand"]["translation"] = [0.72, 2.45, 0.45]
 boss["display"]["firstperson_lefthand"]["translation"] = [-0.72, 2.45, 0.45]
@@ -86,8 +86,8 @@ old_label = (
     "Bat lowered/forward, larger Spear, boss blade reversed and lowered"
 )
 new_label = (
-    "PASS display: Machete centred/upright, Dragon Sword lower/upright, "
-    "boss blade upright/forward; hammer untouched"
+    "PASS display: all three swords face straight forward/upright with no side roll; "
+    "hammer untouched"
 )
 if old_label not in validator_text:
     raise SystemExit("Could not find the expected v0.2.5 validator success label")
