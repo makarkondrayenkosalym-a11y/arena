@@ -1,4 +1,15 @@
-# Test plan — Gladiators v0.2.0
+# Test plan — Gladiators v0.2.1
+
+## v0.2.1 automated asset validation
+
+- [x] All six source Blockbench models and runtime JSON models have matching cuboid/face counts.
+- [x] Runtime PNGs are byte-identical to original user PNGs.
+- [x] Every runtime face UV matches the source UV scaled by 16/texture width and 16/texture height.
+- [x] All face UV values are within Minecraft's 0..16 model UV range.
+- [x] Bat and Machete hand/GUI display scales increased.
+- [x] Machete first-person Z cant inverted away from screen-left.
+- [ ] v0.2.1 GitHub Actions Forge build green.
+- [ ] Verify all changes visually inside a real Minecraft client.
 
 ## Automated build and archive checks
 
@@ -44,3 +55,5 @@
 The weapons currently use vanilla player arm swing animation plus custom effects. Individual skeletal/GeckoLib weapon animations are not included in v0.2.0.
 
 **Important:** compilation and archive validation are green, but no real Minecraft client/server play test has been performed yet. Do not mark the remaining in-game items complete until they are actually tested.
+
+**Important:** asset validation is green, but no real Minecraft client/server play test has been performed for v0.2.1. Do not mark visual checks complete until tested in game.
