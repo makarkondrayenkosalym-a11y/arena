@@ -12,8 +12,8 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: weapon foundation only; this is not yet a complete arena/waves mod.
 - Latest built JAR: `dist/Gladiators-latest.jar`
-- Build source commit: `0a301488c23ab9ba6886524a68577caebddfb553`
-- JAR publish commit: `f131eb8f06e9bc1023ea48c326afd9a13ca07968`
+- v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
+- JAR publish commit: `b1d40f45a62c112d7ec02216650ac3ba8bc7213e`
 
 ## Decisions confirmed by the user
 
@@ -59,28 +59,31 @@ Damage/speed values are final player attribute totals including vanilla base val
 
 ## Build and verification status
 
-**GitHub Actions build succeeded.** Workflow run #3: https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49586781542
+**GitHub Actions run #8 on main succeeded.** https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49595038363
 
-- Source restore: success
-- Java 17 setup: success
-- Gradle 8.5 setup: success
-- ForgeGradle build: success
-- Workflow artifact upload: success
-- JAR publish to `dist/`: success
-- CI artifact name: `gladiators-0.2.0.jar`
-- JAR file size: 30,028 bytes
-- SHA-256 of downloaded JAR: `084774fc7937a4820ac9d45a388aaa4df5366377af574b8e15f216987a6ae408`
-- JAR contents were inspected: includes `gladiators` mod classes, 6 item model JSONs, 6 item textures, `en_us.json`, `ru_ru.json`, `mods.toml`, and `pack.mcmeta`.
-- `flame_boss_sword.json` parses as valid JSON.
-- **Not yet runtime-tested in a Minecraft client or multiplayer server.** Compilation is verified; visuals, hand transforms, and combat behavior still need in-game testing. Never describe these as game-tested yet.
+- Pull request #1 was merged: https://github.com/makarkondrayenkosalym-a11y/arena/pull/1
+- Archive restore and SHA-256 verification: success.
+- Asset validator: success for all 6 source/runtime model pairs and original PNGs.
+- Java 17 setup: success.
+- Gradle 8.5 setup: success.
+- ForgeGradle build: success.
+- Workflow artifact upload: success.
+- JAR publication to `dist/`: success.
+- Current JAR: `dist/Gladiators-latest.jar` and `dist/Gladiators-618d822.jar`.
+- JAR size: 30,036 bytes.
+- JAR SHA-256: `c0188e230e3b16c0e2f74db3145d6f7afcd27467945c974f11b7fc99c2b75fba`.
+- Archive source SHA-256: `b522e575ba913dde86a6716016a2a085a435aeba580d13464132fa293c9d5d03`.
+- JAR metadata reports mod version 0.2.1. JAR includes all 6 item model JSONs, all 6 item textures, `en_us.json`, `ru_ru.json`, `mods.toml`, and `pack.mcmeta`.
+- All model JSONs parse, and all face UV values are in Minecraft's 0..16 model UV range.
+- **Not yet runtime-tested in a Minecraft client or multiplayer server.** Compilation and asset validation are verified; actual inventory/hand rendering, player-side held orientation and combat effects still need in-game testing. Never describe these as game-tested yet.
 
 GitHub publishes:
 - `dist/Gladiators-latest.jar`
-- `dist/Gladiators-0a30148.jar`
+- `dist/Gladiators-618d822.jar`
 
 ## GitHub Actions behavior
 
-The repository workflow unpacks the source archive, builds with Temurin Java 17 and Gradle 8.5, uploads a workflow artifact, and commits dist/Gladiators-latest.jar (plus a short-SHA copy) to main after a successful push. The workflow ignores dist/** pushes to avoid an infinite loop.
+The repository workflow unpacks the source archive, verifies its SHA-256, runs `tools/validate_assets.py`, builds with Temurin Java 17 and Gradle 8.5, uploads a workflow artifact, and commits dist/Gladiators-latest.jar (plus a short-SHA copy) to main after a successful push. The workflow ignores dist/** pushes to avoid an infinite loop.
 
 ## Next milestones
 
@@ -103,11 +106,11 @@ The repository workflow unpacks the source archive, builds with Temurin Java 17 
 - Every handoff must state version, branch, commit/PR, changed files, build result, artifact path, runtime test status and remaining tasks.
 
 
-## v0.2.1 correction — 2026-12-15
+## v0.2.1 correction — 2026-12-15 (merged and CI-built)
 
 - The previous exporter copied Blockbench UV pixel values directly. Minecraft item JSON UVs always use a 0..16 square regardless of PNG resolution; 32×32 atlases therefore needed their UV edges scaled by 16/texture width and 16/texture height.
 - Rebuilt all six runtime model UVs from their original Blockbench face data. Original PNGs were preserved byte-for-byte; no repaint/resizing.
 - Enlarged Bat and Machete display transforms. Machete first-person Z cant changed from +25° to -25°, third-person cant tuned to -25°.
 - Updated tools/convert_blockbench_item.py for correct UV normalization and added tools/validate_assets.py. Run `python tools/validate_assets.py`; all six source/runtime model pairs pass.
 - No Java combat stats, weapon abilities, or damage logic changed.
-- CI build and in-game rendering still need verification for this patch. Compile green is not the same as visual runtime testing.
+- v0.2.1 CI build is green on main (run #8). In-game rendering still needs verification. Compile green is not the same as visual runtime testing.
