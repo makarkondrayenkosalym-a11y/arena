@@ -1,4 +1,4 @@
-# Gladiators — weapon design / v0.2.0
+# Gladiators — weapon design / v0.2.1
 
 ## Source model and texture mapping
 
@@ -42,3 +42,17 @@ All custom hit damage is applied on the logical server. Particles and sounds are
 ## Explicitly not included yet
 
 Arena Wand, arena saved data, waves, lobby, player spectator/respawn, coins, shop, prices, optional mob-mod integrations, boss enemy encounter and custom skeletal weapon animations.
+
+
+## v0.2.1 — UV and held-display correction
+
+Blockbench stores face UVs in source texture pixels. Minecraft Java item JSON always expects UV values in a 0..16 coordinate space, independent of texture dimensions. For each face UV edge use:
+
+- `u_mc = u_blockbench * 16 / texture_width`
+- `v_mc = v_blockbench * 16 / texture_height`
+
+This halves UV edge values for the 32×32 Dragon Sword, Sledgehammer, Spear and Flame Sovereign's Blade atlases. The 16×16 Machete and Bat UV values remain numerically identical. All six runtime JSONs were regenerated from original Blockbench face records; all six runtime PNGs are byte-identical to their source PNGs.
+
+Bat and Machete display scales were enlarged in GUI, ground, fixed, first-person and third-person contexts. Machete first-person Z cant was inverted from +25° to -25°, and third-person cant set to -25° to remove the screen-left tilt.
+
+Run `python tools/validate_assets.py` from the source project root to verify all source/runtime PNGs, cuboids and UV rectangles. In-game verification still requires screenshots from Minecraft.
