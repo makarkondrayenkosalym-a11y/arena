@@ -11,7 +11,7 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: first playable arena/waves/economy/shop core; lobby and full match lifecycle remain future work.
-- Latest merged JAR remains v0.2.6 until PR #7 is merged and the main-branch publish workflow completes.
+- Latest JAR: `dist/Gladiators-latest.jar` (v0.3.0), published after successful main-branch build #49622190059.
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
 - v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`
 - v0.2.2 JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`
@@ -96,7 +96,7 @@ These hand positions are geometry- and transform-based first-pass values; they h
 ## v0.2.3 follow-up correction\n\n- The user reported that the v0.2.2 held yaw was reversed: the striking face pointed back toward the wielder. The correction reverses Y-yaw signs for Bat, Machete, Chinese Dragon Sword, Spear and Sledgehammer in first-/third-person and left-/right-hand contexts.\n- Bat: first- and third-person display Y translation lowered; scale increased to 1.03 first-person / 1.18 third-person.\n- Machete and Chinese Dragon Sword: first- and third-person display Y translation lowered by 0.6 units, preserving model-space grip pivots.\n- Spear: geometry lengthened another 1.25× around Y=8 (current total span 35 model units); held scale increased to 1.0 first-person / 1.08 third-person.\n- Flame Sovereign's Blade was deliberately left unchanged. Combat stats and ability timings stay as v0.2.2.\n- `patches/apply_v023_patch.py` applies the correction to the unchanged v0.2.2 archive. Both restore scripts and CI run the patch and then execute the asset validator.\n\n## v0.3.0 arena/waves/economy implementation — PR #7
 
 - Branch: `feature/v0.3.0-arena-waves-shop`
-- PR: pending creation; update this link once opened.
+- PR: https://github.com/makarkondrayenkosalym-a11y/arena/pull/7 (merged).
 - Source archive remains the verified v0.2.2 archive; CI restores it, applies v0.2.4/v0.2.5/v0.2.6, then `patches/apply_v030_patch.py` and `patches/apply_v030a_patch.py`.
 - The v0.3.0 bundle adds 12 Java classes/files/updates and resources: ArenaAxeItem, ArenaSavedData, ArenaEvents, ArenaCommands, ArenaWaveManager, CoinEconomy, ModMenus, ShopMenu, ShopScreen, ClientModEvents, ModItems update, GladiatorsMod update, two locale files, axe model, feature validator and `gradle.properties`.
 - Arena: one SavedData selection per world, X/Z rectangle, 8×8 minimum and 256×256 maximum; corner 1 via right-click, corner 2 via left-click; same dimension. Outline particles after selection.
@@ -108,7 +108,19 @@ These hand positions are geometry- and transform-based first-pass values; they h
 - Explosion block destruction is disabled in the selected region; entity damage still applies.
 - Follow-up patch tightens spawn-distance rule for 8×8 regions and makes the wave-20 sword reward server-side.
 - New static validator: `tools/validate_arena_features.py`.
-- PR CI run #49621600409 succeeded: restore bundle, apply all patches, run both validators, compile Forge, and upload the v0.3.0 JAR. Main-branch publish and live runtime testing remain pending.
+- PR CI run #49621600409 and main CI run #49622190059 both succeeded. Main build restored the bundle, applied all patches, ran both validators, compiled Forge, uploaded the artifact and published the v0.3.0 JAR. Live runtime testing remains pending.
+
+### v0.3.0 main-branch release verification
+
+- PR #7 merge commit: `5a1780db303b274ac6184f53b6e5433079b99193`.
+- Main build: https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49622190059 (success).
+- JAR publication commit: `82636db3dbac6758cd7b92a94cd9118d499f0097`.
+- Published files: `dist/Gladiators-latest.jar` and `dist/Gladiators-5a1780d.jar`.
+- Main JAR version: 0.3.0; size: 72,397 bytes.
+- Main JAR SHA-256: `7ce87c0f8fb7dc560c7f95406415ada9d5c10d137294035482d66e99a23bb6ea`.
+- Verified `mods.toml`, six original weapon models, Arena Axe model and arena/economy/shop Java classes in the main-branch artifact.
+- Source/assets and static feature validators passed; Forge compile completed successfully.
+- No live Minecraft single-player, dedicated server or multiplayer runtime test has been completed.
 
 ### v0.3.0 PR build verification
 
