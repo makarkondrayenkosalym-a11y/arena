@@ -5,7 +5,7 @@ mkdir -p project
 cat source/archive.b64.part-* | base64 --decode > /tmp/Gladiators-Source-v0.2.2.tar.xz
 echo "39c2862563c69c40b2fd0758495f5d226c819dcd386eb5ef090c9306ed6812ff  /tmp/Gladiators-Source-v0.2.2.tar.xz" | sha256sum --check
 tar -xJf /tmp/Gladiators-Source-v0.2.2.tar.xz -C project
-python3 patches/apply_v023_patch.py project
+python3 patches/apply_v024_patch.py project
 python3 project/tools/validate_assets.py
 
-echo "Gladiators source restored to: ./project/"
+echo "Gladiators v0.2.4 source restored to: ./project/"
