@@ -7,7 +7,7 @@
 - [x] All six source Blockbench models, runtime JSON models and texture files remain paired; original PNGs untouched.
 - [x] All six UV sets remain within Minecraft's 0..16 UV range and match source UVs.
 - [x] Machete and Dragon Sword handles remain within the hand-grip pivot range.
-- [x] Machete, Dragon Sword and Flame Sovereign's Blade have zero sideways Z roll in first-/third-person.
+- [x] Machete, Dragon Sword and Flame Sovereign's Blade face straight forward with Y=0 and zero sideways Z roll in first-/third-person.
 - [x] The three held blades have a small -12° X pitch.
 - [x] Machete first-person X position is centred away from the right screen edge.
 - [x] Dragon Sword is slightly lower in first-/third-person.
