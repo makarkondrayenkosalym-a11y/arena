@@ -97,7 +97,7 @@ These hand positions are geometry- and transform-based first-pass values; they h
 
 - Branch: `feature/v0.2.6-straight-forward-blades`
 - The source archive remains the verified, unchanged v0.2.2 archive. CI applies v0.2.4, v0.2.5 and v0.2.6 patch scripts in sequence.
-- Machete, Dragon Sword and Flame Sovereign's Blade held display transforms have rotation X=-12° and Z=0° in both hands and first-/third-person.
+- Machete, Dragon Sword and Flame Sovereign's Blade held display transforms have rotation X=-12°, Y=0° and Z=0° in both hands and first-/third-person.
 - Machete first-person X translation is reduced to ±0.35 to prevent its rightward screen clipping; it is lowered and moved slightly forward.
 - Dragon Sword is lowered/centred; Flame Sovereign's Blade is slightly lowered and shifted left/forward.
 - Sledgehammer, Bat and Spear remain unchanged from v0.2.5.
