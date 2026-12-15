@@ -7,7 +7,7 @@ This is the user's standalone Minecraft Forge mod project. The current build foc
 
 ## Download
 
-- **Mod JAR:** [Download Gladiators-latest.jar](dist/Gladiators-latest.jar) — CI build succeeded.
+- **Mod JAR:** [Download Gladiators-latest.jar](dist/Gladiators-latest.jar) — v0.2.1, CI build #8 succeeded.
 - **Source project:** [Restore instructions and archive parts](source/README.md). Includes the original Blockbench models and textures, runtime models/textures, Java source, Gradle files and docs.
 
 ## v0.2.1 fixes
@@ -42,7 +42,7 @@ Mixed historical/fantasy theme; server-first multiplayer; endless waves; persona
 
 ## Build status
 
-GitHub Actions run #3 succeeded: source restore, Java 17, Gradle 8.5, Forge build, workflow artifact upload and JAR publication all passed. The JAR exists at `dist/Gladiators-latest.jar`. The JAR has been inspected for its mod metadata, compiled classes, six model JSONs, six textures and both language files. It has **not yet been tested by launching Minecraft**; in-game rendering, hand transforms and combat balance remain to be verified.
+GitHub Actions run #8 succeeded: source restore and SHA-256 verification, asset validator, Java 17, Gradle 8.5, Forge build, workflow artifact upload and JAR publication all passed ([run #8](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49595038363)). The published file is `dist/Gladiators-latest.jar` (30,036 bytes; SHA-256 `c0188e230e3b16c0e2f74db3145d6f7afcd27467945c974f11b7fc99c2b75fba`). It contains six item model JSONs and six item textures; all model UV values are within 0..16. The original source PNGs are preserved byte-for-byte. The JAR has **not yet been tested by launching Minecraft**; in-game rendering, hand transforms and combat balance remain to be verified.
 
 ## Scope warning
 
