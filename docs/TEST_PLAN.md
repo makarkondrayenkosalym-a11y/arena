@@ -18,9 +18,9 @@
 
 ## Build and runtime
 
-- [ ] GitHub Actions PR and main builds succeed with Java 17 / Gradle 8.5.
-- [ ] CI publishes `dist/Gladiators-latest.jar` after merge.
-- [ ] JAR reports version 0.2.6 and contains all six models/textures and the required classes.
+- [x] GitHub Actions PR #6 and main build succeed with Java 17 / Gradle 8.5.
+- [x] CI publishes `dist/Gladiators-latest.jar` and `dist/Gladiators-6433e67.jar` after merge.
+- [x] JAR reports version 0.2.6, contains all six models/textures and the required classes; size/hash recorded in HANDOFF.
 - [ ] JAR loads in Minecraft 1.20.1 Forge 47.2.0 without registry/model warnings.
 - [ ] Dedicated Forge server loads; single-player and multiplayer remain compatible.
 
