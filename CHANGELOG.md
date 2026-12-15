@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.3 — outward weapon direction and grip-height correction
+
+- Reversed the previously applied Y-yaw direction for Bat, Machete, Chinese Dragon Sword, Spear and Sledgehammer in first-/third-person and left-/right-hand contexts. The striking side is now oriented away from the wielder.
+- Lowered Bat slightly so the handle sits more naturally in the hand; enlarged it a little.
+- Lowered Machete and Chinese Dragon Sword slightly so the handles sit closer to the hand.
+- Lengthened the Spear a further 25% around the shaft grip point and increased its held scale.
+- Left Flame Sovereign's Blade transforms untouched, as previously requested.
+- No weapon damage values or ability timings changed from v0.2.2.
+
 ## 0.2.2 — hand poses, spear size and weapon balance
 
 - Moved the Machete and Chinese Dragon Sword model-space grips to the hand pivot so the player holds their handles rather than the blade.
