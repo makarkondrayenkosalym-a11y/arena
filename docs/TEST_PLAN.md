@@ -1,44 +1,43 @@
-# Test plan — Gladiators v0.2.5
+# Test plan — Gladiators v0.2.6
 
 ## Automated asset / model validation
 
 - [x] Source archive restored from its verified v0.2.2 archive hash.
-- [x] v0.2.4 baseline patch applied.
-- [x] v0.2.5 held-pose patch applied to a fresh extraction.
-- [x] Source Blockbench models and PNGs remain unchanged.
-- [x] All source/runtime model UV, geometry and grip-pivot checks pass under CI.
-- [x] Dragon Sword and Machete receive the separate 180° held yaw reversal.
-- [x] Sledgehammer receives the small mirrored 8° yaw nudge and forward translation.
-- [x] Bat is lower and farther forward without a yaw/scale change.
-- [x] Spear span is 33.04 model units around Y=8; held scale 0.98 FP / 1.02 TP.
-- [x] Flame Sovereign's Blade gets another 180° held yaw reversal and left/down/forward translation.
-- [x] Non-held GUI/ground/fixed transforms remain unchanged.
-- [x] `python tools/validate_assets.py` passes on a fresh extracted project.
+- [x] v0.2.4, v0.2.5 and v0.2.6 patches applied in order to a fresh extraction.
+- [x] All six source Blockbench models, runtime JSON models and texture files remain paired; original PNGs untouched.
+- [x] All six UV sets remain within Minecraft's 0..16 UV range and match source UVs.
+- [x] Machete and Dragon Sword handles remain within the hand-grip pivot range.
+- [x] Machete, Dragon Sword and Flame Sovereign's Blade have zero sideways Z roll in first-/third-person.
+- [x] The three held blades have a small -12° X pitch.
+- [x] Machete first-person X position is centred away from the right screen edge.
+- [x] Dragon Sword is slightly lower in first-/third-person.
+- [x] Flame Sovereign's Blade is slightly lower and shifted left/forward.
+- [x] Sledgehammer, Bat and Spear are unchanged from v0.2.5.
+- [x] GUI/ground/item-frame transforms are unchanged.
+- [x] `python tools/validate_assets.py` passes locally on a fresh extracted project.
 
 ## Build and runtime
 
-- [x] GitHub Actions PR #5 and main build succeed with Java 17 / Gradle 8.5.
-- [x] CI publishes `dist/Gladiators-latest.jar` after merge.
-- [x] JAR reports version 0.2.5 and contains all six models/textures and the required classes. and includes all six models/textures, both locale files and `BleedEffectHandler.class`.
+- [ ] GitHub Actions PR and main builds succeed with Java 17 / Gradle 8.5.
+- [ ] CI publishes `dist/Gladiators-latest.jar` after merge.
+- [ ] JAR reports version 0.2.6 and contains all six models/textures and the required classes.
 - [ ] JAR loads in Minecraft 1.20.1 Forge 47.2.0 without registry/model warnings.
 - [ ] Dedicated Forge server loads; single-player and multiplayer remain compatible.
 
 ## Visual checks to perform in-game
 
-- [ ] Dragon Sword blade faces forward away from the player; grip stays in hand and slightly lower/forward.
-- [ ] Machete cutting edge faces forward toward the target; no clipping.
-- [ ] Sledgehammer is slightly more right-turned and pushed forward.
-- [ ] Bat sits slightly lower and forward.
-- [ ] Spear is visibly larger than v0.2.4 but remains fully in view, with hand gripping its shaft.
-- [ ] Flame Sovereign's Blade blade faces outward, sits slightly left/down and does not point back into the player.
-- [ ] Inspect right and left hands, first-person, F5, GUI, ground and item-frame views.
+- [ ] Machete remains fully on-screen, centred, upright and slightly forward of the crosshair.
+- [ ] Dragon Sword is upright, slightly lower and firmly in the hand.
+- [ ] Flame Sovereign's Blade is upright and slightly forward, not leaning sideways.
+- [ ] Sledgehammer still looks the same as the accepted v0.2.5 pose.
+- [ ] Check first-person and F5 with both right and left hands.
+- [ ] Check that none of the blades clips into the player or outside the screen.
 
 ## Combat balance / abilities (unchanged)
 
 - [ ] Bat: 4.5 damage / 1.55 speed; strong knockback.
 - [ ] Machete: 5.2 damage / 2.10 speed; 22% bleed, 0.5 damage per second for 3 seconds.
 - [ ] Dragon Sword: 7.0 damage / 1.65 speed; every third landed hit applies 0.75 bleed per second for 4 seconds.
-- [ ] Bleed runs server-side, refreshes rather than stacking without limit, and works on mobs in multiplayer.
 - [ ] Sledgehammer: 10.5 damage / 0.65 speed; 3.2 splash damage, 2.4 radius, brief Slowness; never hits players/allies.
 - [ ] Spear: 5.8 damage / 0.90 speed; +2.2 entity reach; short Slowness.
 - [ ] Flame Blade: 10.5 damage / 1.10 speed; burn, third-hit 3 AoE, finisher heal; Flame Wave 6 damage, 6 target cap, 16-second cooldown.
