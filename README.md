@@ -14,14 +14,14 @@ A standalone Forge mod with six custom 3D weapons. Arena selection, endless wave
 
 The previous versions used a noticeable Z rotation on the swords. In first-person this made the blades lean sideways and, in the Machete's case, pushed the model too far toward the right edge.
 
-- **Machete:** removes sideways roll, keeps the established face direction, adds a slight forward pitch, moves closer to screen centre, lower and slightly forward.
-- **Chinese Dragon Sword:** removes sideways roll, adds a slight forward pitch, and lowers/centres the handle so it sits more naturally in the hand.
-- **Flame Sovereign's Blade:** removes sideways roll, adds a slight forward pitch, and nudges the model lower and slightly left/forward.
+- **Machete:** points straight forward (Y=0), removes sideways roll (Z=0), adds a slight forward pitch (X=-12°), moves closer to screen centre, lower and slightly forward.
+- **Chinese Dragon Sword:** points straight forward (Y=0), stands upright without sideways roll (Z=0), adds a slight forward pitch (X=-12°), and lowers/centres the handle.
+- **Flame Sovereign's Blade:** points straight forward (Y=0), stands upright without sideways roll (Z=0), adds a slight forward pitch (X=-12°), and nudges the model lower and slightly left/forward.
 - **Sledgehammer:** untouched; its v0.2.5 pose was reported as acceptable.
 - **Bat and Spear:** untouched from v0.2.5.
 - Textures, registry IDs, GUI/ground/item-frame transforms, damage and abilities are unchanged.
 
-The three held swords keep their established Y-facing values; the changes specifically remove their sideways Z roll. The new X pitch is a modest 12 degrees.
+All three held swords use Y=0 to face straight forward, Z=0 to remove the sideways lean, and X=-12° for a small forward pitch.
 
 ## Verification
 
