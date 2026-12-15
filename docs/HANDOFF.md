@@ -11,9 +11,10 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: weapon foundation only; this is not yet a complete arena/waves mod.
-- Latest built JAR on main is still v0.2.1 until the v0.2.2 PR passes CI and is merged. Do not direct the user to the old JAR as v0.2.2.
+- Latest built JAR: `dist/Gladiators-latest.jar` (v0.2.2).
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
-- JAR publish commit: `b1d40f45a62c112d7ec02216650ac3ba8bc7213e`
+- v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`
+- v0.2.2 JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`
 
 ## Decisions confirmed by the user
 
@@ -92,17 +93,31 @@ These hand positions are geometry- and transform-based first-pass values; they h
 
 ## Build and verification status
 
-**v0.2.2 source and assets are prepared; GitHub Actions build is pending.**
+**GitHub Actions build #13 succeeded on main.** https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49601872481
 
-- Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
-- Local asset validator passed for all six model/texture pairs, grip-pivot checks and display transform checks.
-- Source archive: `Gladiators-Source-v0.2.2.tar.xz`.
-- Archive SHA-256: `39c2862563c69c40b2fd0758495f5d226c819dcd386eb5ef090c9306ed6812ff`.
-- The archive is represented in GitHub as 13 base64 segments (aa, ab, ab1–ab5, ac–ah); each segment was byte-verified against its local Git blob.
-- GitHub Actions is configured to verify the archive checksum, restore the project, run `tools/validate_assets.py`, and then build with Java 17 / Gradle 8.5.
-- The previous v0.2.1 CI build is green, but it does not verify v0.2.2.
-- **No v0.2.2 JAR is claimed yet.** Do not provide or label the v0.2.1 JAR as v0.2.2.
-- No live Minecraft client/server test has been performed. Visual hand poses, rendering, bleed gameplay and multiplayer still need in-game verification.
+- v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`.
+- JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`.
+- Source restore and SHA-256 check: success.
+- Asset validator: success for all six original/runtime model and texture pairs, grip pivots and display assertions.
+- Java 17 and Gradle 8.5 setup: success.
+- ForgeGradle build: success.
+- Workflow artifact upload and publication to `dist/`: success.
+- Published files: `dist/Gladiators-latest.jar` and `dist/Gladiators-91c575e.jar`.
+- Published JAR size: 32,586 bytes.
+- Published JAR SHA-256: `f053f99340ce1aea84cb0d2b19e5a223a090b45ad6289612fa2b2ce75b9a970e`.
+- JAR metadata reports version 0.2.2. It contains all 6 item model JSONs, 6 item textures, `en_us.json`, `ru_ru.json`, `mods.toml`, `pack.mcmeta` and `BleedEffectHandler.class`.
+- Every UV value in the six item model JSONs is inside the Minecraft 0..16 range.
+- Source archive SHA-256: `39c2862563c69c40b2fd0758495f5d226c819dcd386eb5ef090c9306ed6812ff`.
+
+**Important:** compilation and asset/archive checks are green, but no real Minecraft client/server play test has been performed. Visual hand grips, first-/third-person rendering, bleed combat and multiplayer need user verification. Do not describe the poses as visually perfect until screenshots from the actual game confirm them.
+
+GitHub publishes:
+- `dist/Gladiators-latest.jar`
+- `dist/Gladiators-91c575e.jar`
+
+## GitHub Actions behavior
+
+The root workflow verifies the archive SHA, restores the Forge project, runs `tools/validate_assets.py`, builds with Temurin Java 17 and Gradle 8.5, uploads a workflow artifact, and commits the latest JAR plus a short-SHA copy to main. It ignores `dist/**` pushes to prevent an infinite loop.
 
 ## Next milestones
 
