@@ -115,7 +115,7 @@ if print_position < 0:
 validator_text = (
     validator_text[:print_position]
     + checks
-    + "\\n"
+    + "\n"
     + validator_text[print_position:]
 )
 validator_text = validator_text.replace(old_label, new_label)
