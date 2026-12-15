@@ -1,6 +1,6 @@
 # Source archive
 
-The complete Forge source project is stored as nine base64 text segments because the GitHub connector cannot directly create a binary archive file.
+The complete Forge source project is stored as 13 base64 text segments because the GitHub connector cannot directly create a binary archive file.
 
 ## Restore on Windows (PowerShell)
 
@@ -10,7 +10,7 @@ From the repository root:
 ./scripts/restore-source.ps1
 ```
 
-This creates `project/` containing the complete Gradle project, original Blockbench files, textures, runtime JSON models, Java source, helper tools and internal documentation.
+This creates `project/` containing the complete Gradle project, original Blockbench files, textures, runtime JSON models, Java source, helper tools and internal documentation. The PowerShell script checks the number of segments and verifies the archive SHA-256 before extraction.
 
 ## Restore on Linux / macOS / Git Bash
 
@@ -18,14 +18,15 @@ This creates `project/` containing the complete Gradle project, original Blockbe
 bash scripts/restore-source.sh
 ```
 
-The script concatenates `archive.b64.part-aa` through `archive.b64.part-ai`, decodes the base64 stream into an XZ tar archive, and extracts it to `project/`.
+The segments are concatenated in normal filename order: `archive.b64.part-aa`, `archive.b64.part-ab`, `archive.b64.part-ab1` through `archive.b64.part-ab5`, then `archive.b64.part-ac` through `archive.b64.part-ah`.
 
 ## Archive integrity
 
-- Source version: 0.2.1
+- Source version: 0.2.2
 - Minecraft: 1.20.1
 - Forge: 47.2.0
 - Java: 17
-- Archive: `Gladiators-Source-v0.2.1.tar.xz`
+- Archive: `Gladiators-Source-v0.2.2.tar.xz`
+- SHA-256: `39c2862563c69c40b2fd0758495f5d226c819dcd386eb5ef090c9306ed6812ff`
 
-Archive SHA-256: `b522e575ba913dde86a6716016a2a085a435aeba580d13464132fa293c9d5d03`. Do not edit individual segments. Regenerate the full archive and all nine parts together when updating the source package.
+Do not edit an individual base64 segment. Regenerate the full archive and all 13 segments together when updating the source package.
