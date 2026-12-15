@@ -36,7 +36,15 @@ if ($LASTEXITCODE -ne 0) { throw "v0.2.5 source patch failed." }
 $PatchScriptV026 = Join-Path $RepoRoot "patches/apply_v026_patch.py"
 python $PatchScriptV026 $ProjectDir
 if ($LASTEXITCODE -ne 0) { throw "v0.2.6 source patch failed." }
+$PatchScriptV030 = Join-Path $RepoRoot "patches/apply_v030_patch.py"
+python $PatchScriptV030 $ProjectDir
+if ($LASTEXITCODE -ne 0) { throw "v0.3.0 source bundle restore failed." }
+$PatchScriptV030A = Join-Path $RepoRoot "patches/apply_v030a_patch.py"
+python $PatchScriptV030A $ProjectDir
+if ($LASTEXITCODE -ne 0) { throw "v0.3.0 follow-up patch failed." }
 python (Join-Path $ProjectDir "tools/validate_assets.py")
 if ($LASTEXITCODE -ne 0) { throw "Asset validation failed." }
+python (Join-Path $ProjectDir "tools/validate_arena_features.py")
+if ($LASTEXITCODE -ne 0) { throw "Asset validation failed." }
 
-Write-Host "Gladiators v0.2.6 source restored to: $ProjectDir"
+Write-Host "Gladiators v0.3.0 source restored to: $ProjectDir"
