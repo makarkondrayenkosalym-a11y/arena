@@ -1,6 +1,6 @@
 # Gladiators: Endless Arena
 
-**Current milestone:** v0.2.0 — custom weapon foundation  
+**Current milestone:** v0.2.1 — Blockbench UV and item-display correction  
 **Minecraft:** 1.20.1 · **Forge:** 47.2.0 · **Java:** 17
 
 This is the user's standalone Minecraft Forge mod project. The current build focuses on six custom weapons and their 3D models/effects. The arena-selection tool, endless waves, lobby flow, personal currency and between-wave shop are future milestones, not implemented yet.
@@ -10,7 +10,7 @@ This is the user's standalone Minecraft Forge mod project. The current build foc
 - **Mod JAR:** [Download Gladiators-latest.jar](dist/Gladiators-latest.jar) — CI build succeeded.
 - **Source project:** [Restore instructions and archive parts](source/README.md). Includes the original Blockbench models and textures, runtime models/textures, Java source, Gradle files and docs.
 
-## Weapon roster
+## v0.2.1 fixes\n\n- Normalize Blockbench UV pixels into Minecraft's 0..16 item-model UV coordinate space.\n- Preserve all original texture PNGs unchanged.\n- Enlarge Bat and Machete in hand and inventory contexts.\n- Reverse Machete's first-person cant to stop the blade leaning screen-left.\n- Add an asset validator for source/runtime UV and texture integrity.\n\n## Weapon roster
 
 | Item | Damage | Attack speed | Special |
 |---|---:|---:|---|
