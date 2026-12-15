@@ -1,38 +1,36 @@
-# Test plan — Gladiators v0.2.3
+# Test plan — Gladiators v0.2.4
 
 ## Automated asset / model validation
 
 - [x] Source archive restored from its verified v0.2.2 archive hash.
-- [x] v0.2.3 patch applied to a fresh extraction.
-- [x] All six source Blockbench models and runtime JSON models match in element and face counts.
-- [x] Runtime PNGs are byte-identical to original source PNGs.
-- [x] Every runtime face UV matches the source UV normalized to Minecraft 0..16.
-- [x] Machete and Dragon Sword handles cross the item-model grip pivot Y=8.
-- [x] Bat, Machete, Dragon Sword, Spear and Sledgehammer use reversed Y-yaw signs in held contexts.
-- [x] Bat, Machete and Dragon Sword held Y translations were reduced.
-- [x] Bat scale increased slightly in first-/third-person.
-- [x] Spear geometry length now spans 35 model units around Y=8; held display scale increased.
-- [x] Flame Sovereign's Blade display transforms are unchanged.
-- [x] `python tools/validate_assets.py` passes locally on a fresh extracted project.
+- [x] v0.2.4 patch applied to a fresh extraction.
+- [ ] All six source Blockbench models and runtime JSON models match in element and face counts (CI check).
+- [ ] Runtime PNGs are byte-identical to original source PNGs (CI check).
+- [ ] Every runtime face UV matches the source UV normalized to Minecraft 0..16 (CI check).
+- [ ] Machete and Dragon Sword handles cross the item-model grip pivot Y=8 (CI check).
+- [ ] Bat, Machete, Spear and Sledgehammer retain the v0.2.2 held orientation.
+- [ ] Spear returns to its v0.2.2 geometry length and held scale; no extra 25% stretch.
+- [ ] Dragon Sword is lowered in first-/third-person.
+- [ ] Flame Sovereign's Blade held Y rotation is increased by 90 degrees; GUI/ground/fixed remain unchanged.
+- [ ] `python tools/validate_assets.py` passes locally on a fresh extracted project.
 
 ## Build and runtime
 
-- [x] GitHub Actions PR #3 and main build #15 succeed with Java 17 / Gradle 8.5 / ForgeGradle.
-- [x] CI publishes `dist/Gladiators-latest.jar` and `dist/Gladiators-7a92183.jar` after merge.
-- [x] JAR reports version 0.2.3 and includes all six models/textures, both locale files and `BleedEffectHandler.class`.
-- [ ] JAR loads in Minecraft 1.20.1 Forge 47.2.0 without registry/model warnings (not yet tested in a live client).
+- [ ] GitHub Actions PR and main builds succeed with Java 17 / Gradle 8.5.
+- [ ] CI publishes `dist/Gladiators-latest.jar` after merge.
+- [ ] JAR reports version 0.2.4 and includes all six models/textures, both locale files and `BleedEffectHandler.class`.
+- [ ] JAR loads in Minecraft 1.20.1 Forge 47.2.0 without registry/model warnings.
 - [ ] Dedicated Forge server loads; single-player and multiplayer remain compatible.
 
 ## Visual checks to perform in-game
 
-- [ ] Right hand: Machete, Dragon Sword, Spear and Hammer face outward toward the target.
-- [ ] Left hand: corresponding models mirror correctly and also face outward.
-- [ ] Bat: sits slightly lower, stays in the palm and is slightly larger.
-- [ ] Machete and Dragon Sword: handles do not float out of the palm; both sit slightly lower.
-- [ ] Sledgehammer: striking head faces away from the player.
-- [ ] Spear: visibly longer, with the hand still gripping its shaft.
-- [ ] Flame Sovereign's Blade remains unchanged from v0.2.2.
-- [ ] Inspect first-person, F5, GUI, ground and item-frame views for clipping or off-centre presentation.
+- [ ] Bat: matches the older pose that the user reported as correct; no clipping.
+- [ ] Machete: cutting edge points forward toward the target.
+- [ ] Dragon Sword: sits in the hand, slightly lower, and stays within the screen.
+- [ ] Spear: points forward in a thrusting pose, remains fully visible and does not leave the screen.
+- [ ] Sledgehammer: striking head points forward toward the target.
+- [ ] Flame Sovereign's Blade: rotated to the right by 90 degrees in first-person and F5.
+- [ ] Inspect right and left hands, first-person, F5, GUI, ground and item-frame views.
 
 ## Combat balance / abilities (unchanged from v0.2.2)
 
@@ -48,6 +46,6 @@
 
 ## Known limitations
 
-- Numerical asset/display assertions are green; actual in-game orientation and hand contact still require a live Minecraft screenshot/test.
+- The validator checks model structure, UVs and the static transforms; it cannot prove the visual result in a running Minecraft client.
 - Weapons use vanilla player arm swing animations; custom skeletal/GeckoLib animations remain future work.
 - Wave director, Arena Wand, lobby, coins and shop are not implemented yet.
