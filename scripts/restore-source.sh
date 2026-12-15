@@ -2,7 +2,8 @@
 set -euo pipefail
 
 mkdir -p project
-cat source/archive.b64.part-* | base64 --decode > /tmp/Gladiators-Source-v0.2.1.tar.xz
-tar -xJf /tmp/Gladiators-Source-v0.2.1.tar.xz -C project
+cat source/archive.b64.part-* | base64 --decode > /tmp/Gladiators-Source-v0.2.2.tar.xz
+echo "39c2862563c69c40b2fd0758495f5d226c819dcd386eb5ef090c9306ed6812ff  /tmp/Gladiators-Source-v0.2.2.tar.xz" | sha256sum --check
+tar -xJf /tmp/Gladiators-Source-v0.2.2.tar.xz -C project
 
 echo "Gladiators source restored to: ./project/"

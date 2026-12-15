@@ -6,12 +6,12 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 
 - GitHub: https://github.com/makarkondrayenkosalym-a11y/arena
 - Default branch: main
-- Current version: 0.2.1
+- Current version: 0.2.2
 - Minecraft 1.20.1 / Forge 47.2.0 / Java 17
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: weapon foundation only; this is not yet a complete arena/waves mod.
-- Latest built JAR: `dist/Gladiators-latest.jar`
+- Latest built JAR on main is still v0.2.1 until the v0.2.2 PR passes CI and is merged. Do not direct the user to the old JAR as v0.2.2.
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
 - JAR publish commit: `b1d40f45a62c112d7ec02216650ac3ba8bc7213e`
 
@@ -44,7 +44,7 @@ The sixth pair was uploaded 2026-12-15. The separate mechboss.png is byte-identi
 
 Runtime JSON model/texture files live under src/main/resources/assets/gladiators/. The helper tools/convert_blockbench_item.py converts simple cuboids and single-axis rotations while preserving per-face UVs. Keep source originals unchanged. The new boss sword model has 17 cuboids, including four single-axis rotated elements, scaled to fit vanilla item-model coordinates.
 
-## Current weapons in v0.2.1
+## Previous weapons in v0.2.1 (historical baseline)
 
 | Item | Final damage | Attack speed | Durability | Special behavior |
 |---|---:|---:|---:|---|
@@ -57,33 +57,52 @@ Runtime JSON model/texture files live under src/main/resources/assets/gladiators
 
 Damage/speed values are final player attribute totals including vanilla base values. Boss sword ability and secondary AoE skip other players and allied entities. All custom damage runs on the logical server; particles and sounds are sent to clients.
 
+## Current v0.2.2 weapon balance
+
+Damage and attack speed are final player attribute totals including vanilla base values.
+
+| Item | Damage | Attack speed | Durability | Special behavior |
+|---|---:|---:|---:|---|
+| Bat | 4.5 | 1.55 | 300 | Starter weapon; strong knockback and dust feedback. |
+| Machete | 5.2 | 2.10 | 500 | 22% chance to apply bleed for 60 ticks, 0.5 damage each second. |
+| Chinese Dragon Sword | 7.0 | 1.65 | 1,400 | Every third landed hit applies bleed for 80 ticks, 0.75 damage each second. Registry ID remains `sword2`. |
+| Spear | 5.8 | 0.90 | 650 | +2.2 entity reach; Slowness I for 24 ticks. |
+| Sledgehammer | 10.5 | 0.65 | 800 | Main hit plus 3.2 splash damage within 2.4 blocks; secondary mobs get knockback and Slowness for 30 ticks. Players/allies excluded. |
+| Flame Sovereign's Blade | 10.5 | 1.10 | 3,200 | 4-second burn; every third hit 3 AoE damage within 2.5 blocks; finisher heals 1 HP; Flame Wave deals 6 damage up to 8 blocks to at most 6 mobs; 16-second cooldown. |
+
+## v0.2.2 held model placement
+
+- Machete: runtime geometry shifted +6 model units along Y; its handle crosses the item-model grip pivot at Y=8.
+- Chinese Dragon Sword: geometry shifted +7.2 Y; hilt/handle is brought to the grip pivot. Display name is “Китайский меч «Меч Дракона»” / “Chinese Dragon Sword”; registry ID `sword2` remains unchanged.
+- Bat: runtime geometry shifted +3.5 Y; larger in hand and moved slightly forward.
+- Sledgehammer: enlarged in hand and yawed outward so its striking head faces away from the player.
+- Spear: geometry lengthened by 1.75× around the grip point; reach bonus increased to +2.2.
+- Flame Sovereign's Blade: first-person size remains unchanged; F5/third-person size increased to 0.92.
+
+These hand positions are geometry- and transform-based first-pass values; they have not been verified in a live Minecraft render. Ask the user to test both first-person and F5 before claiming a perfect pose.
+
+## v0.2.2 abilities
+
+- Machete: chance-based bleeding (22%, 60 ticks, 0.5 damage per second).
+- Dragon Sword: every third landed hit applies stronger bleeding (80 ticks, 0.75 damage per second).
+- Bleeding is applied on the server and refreshes rather than adding an unlimited stack of DoT effects.
+- Sledgehammer: secondary splash, knockback and brief Slowness to non-player, non-allied mobs around the primary target; no block damage.
+- Bat: intentionally low starter damage, with strong knockback as its identity.
+- Flame Wave: 6 damage, 8-block range, maximum 6 targets and 16-second cooldown.
+
 ## Build and verification status
 
-**GitHub Actions run #8 on main succeeded.** https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49595038363
+**v0.2.2 source and assets are prepared; GitHub Actions build is pending.**
 
-- Pull request #1 was merged: https://github.com/makarkondrayenkosalym-a11y/arena/pull/1
-- Archive restore and SHA-256 verification: success.
-- Asset validator: success for all 6 source/runtime model pairs and original PNGs.
-- Java 17 setup: success.
-- Gradle 8.5 setup: success.
-- ForgeGradle build: success.
-- Workflow artifact upload: success.
-- JAR publication to `dist/`: success.
-- Current JAR: `dist/Gladiators-latest.jar` and `dist/Gladiators-618d822.jar`.
-- JAR size: 30,036 bytes.
-- JAR SHA-256: `c0188e230e3b16c0e2f74db3145d6f7afcd27467945c974f11b7fc99c2b75fba`.
-- Archive source SHA-256: `b522e575ba913dde86a6716016a2a085a435aeba580d13464132fa293c9d5d03`.
-- JAR metadata reports mod version 0.2.1. JAR includes all 6 item model JSONs, all 6 item textures, `en_us.json`, `ru_ru.json`, `mods.toml`, and `pack.mcmeta`.
-- All model JSONs parse, and all face UV values are in Minecraft's 0..16 model UV range.
-- **Not yet runtime-tested in a Minecraft client or multiplayer server.** Compilation and asset validation are verified; actual inventory/hand rendering, player-side held orientation and combat effects still need in-game testing. Never describe these as game-tested yet.
-
-GitHub publishes:
-- `dist/Gladiators-latest.jar`
-- `dist/Gladiators-618d822.jar`
-
-## GitHub Actions behavior
-
-The repository workflow unpacks the source archive, verifies its SHA-256, runs `tools/validate_assets.py`, builds with Temurin Java 17 and Gradle 8.5, uploads a workflow artifact, and commits dist/Gladiators-latest.jar (plus a short-SHA copy) to main after a successful push. The workflow ignores dist/** pushes to avoid an infinite loop.
+- Minecraft 1.20.1 / Forge 47.2.0 / Java 17.
+- Local asset validator passed for all six model/texture pairs, grip-pivot checks and display transform checks.
+- Source archive: `Gladiators-Source-v0.2.2.tar.xz`.
+- Archive SHA-256: `39c2862563c69c40b2fd0758495f5d226c819dcd386eb5ef090c9306ed6812ff`.
+- The archive is represented in GitHub as 13 base64 segments (aa, ab, ab1–ab5, ac–ah); each segment was byte-verified against its local Git blob.
+- GitHub Actions is configured to verify the archive checksum, restore the project, run `tools/validate_assets.py`, and then build with Java 17 / Gradle 8.5.
+- The previous v0.2.1 CI build is green, but it does not verify v0.2.2.
+- **No v0.2.2 JAR is claimed yet.** Do not provide or label the v0.2.1 JAR as v0.2.2.
+- No live Minecraft client/server test has been performed. Visual hand poses, rendering, bleed gameplay and multiplayer still need in-game verification.
 
 ## Next milestones
 
@@ -106,7 +125,7 @@ The repository workflow unpacks the source archive, verifies its SHA-256, runs `
 - Every handoff must state version, branch, commit/PR, changed files, build result, artifact path, runtime test status and remaining tasks.
 
 
-## v0.2.1 correction — 2026-12-15 (merged and CI-built)
+## v0.2.1 UV correction — historical
 
 - The previous exporter copied Blockbench UV pixel values directly. Minecraft item JSON UVs always use a 0..16 square regardless of PNG resolution; 32×32 atlases therefore needed their UV edges scaled by 16/texture width and 16/texture height.
 - Rebuilt all six runtime model UVs from their original Blockbench face data. Original PNGs were preserved byte-for-byte; no repaint/resizing.
@@ -114,3 +133,12 @@ The repository workflow unpacks the source archive, verifies its SHA-256, runs `
 - Updated tools/convert_blockbench_item.py for correct UV normalization and added tools/validate_assets.py. Run `python tools/validate_assets.py`; all six source/runtime model pairs pass.
 - No Java combat stats, weapon abilities, or damage logic changed.
 - v0.2.1 CI build is green on main (run #8). In-game rendering still needs verification. Compile green is not the same as visual runtime testing.
+
+
+## v0.2.2 implementation files
+
+- `src/main/java/com/makarkondrayenkosalym/gladiators/item/GladiatorWeaponItem.java`: weapon attributes and abilities.
+- `src/main/java/com/makarkondrayenkosalym/gladiators/item/BleedEffectHandler.java`: server-authoritative bleeding tick handler.
+- `src/main/java/com/makarkondrayenkosalym/gladiators/registry/ModItems.java`: stable registry IDs.
+- `src/main/resources/assets/gladiators/models/item/*.json`: geometry, grip pivots and per-context display transforms.
+- `src/main/resources/assets/gladiators/lang/ru_ru.json` and `en_us.json`: Chinese Dragon Sword name and ability tooltips.

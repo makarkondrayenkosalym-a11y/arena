@@ -3,11 +3,11 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = Get-Location
 $SourceDir = Join-Path $RepoRoot "source"
 $ProjectDir = Join-Path $RepoRoot "project"
-$ArchivePath = Join-Path $env:TEMP "Gladiators-Source-v0.2.1.tar.xz"
+$ArchivePath = Join-Path $env:TEMP "Gladiators-Source-v0.2.2.tar.xz"
 
 $Parts = Get-ChildItem -Path (Join-Path $SourceDir "archive.b64.part-*") -File | Sort-Object Name
-if ($Parts.Count -ne 9) {
-    throw "Expected 9 archive segments (aa through ai), found $($Parts.Count)."
+if ($Parts.Count -ne 13) {
+    throw "Expected 13 archive segments (aa, ab, ab1 through ab5, ac through ah), found $($Parts.Count)."
 }
 
 $Builder = [System.Text.StringBuilder]::new()
@@ -16,6 +16,9 @@ foreach ($Part in $Parts) {
 }
 
 $Bytes = [Convert]::FromBase64String($Builder.ToString())
+$ActualHash = [Convert]::ToHexString([System.Security.Cryptography.SHA256]::HashData($Bytes)).ToLowerInvariant()
+$ExpectedHash = "39c2862563c69c40b2fd0758495f5d226c819dcd386eb5ef090c9306ed6812ff"
+if ($ActualHash -ne $ExpectedHash) { throw "Source archive SHA-256 mismatch: $ActualHash" }
 [System.IO.File]::WriteAllBytes($ArchivePath, $Bytes)
 New-Item -ItemType Directory -Force -Path $ProjectDir | Out-Null
 

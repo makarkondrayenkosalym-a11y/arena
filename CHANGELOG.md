@@ -1,0 +1,29 @@
+# Changelog
+
+## 0.2.2 — hand poses, spear size and weapon balance
+
+- Moved the Machete and Chinese Dragon Sword model-space grips to the hand pivot so the player holds their handles rather than the blade.
+- Increased the Machete, Bat and Sledgehammer hand silhouettes; shifted the Bat slightly forward in both first- and third-person display contexts.
+- Lengthened the Spear geometry by 1.75× around the grip point; increased first-/third-person display size and reach bonus.
+- Turned the Machete, Dragon Sword and Sledgehammer outward to show the striking face/blade instead of the edge facing back toward the wielder.
+- Kept the Flame Sovereign's Blade first-person size unchanged and increased its third-person/F5 size slightly.
+- Rebalanced the Bat as a starter weapon; lowered Machete/Sledgehammer/Boss Blade damage and tuned attack speed/durability.
+- Added server-side bleeding: Machete has a chance to bleed; every third Dragon Sword hit applies a stronger bleed.
+- Sledgehammer shockwave now does moderate splash damage, knockback and brief Slowness.
+- Flame Wave now has a 16-second cooldown, hits up to 6 targets and deals 6 damage; third-hit burst reduced to 3 damage.
+- Renamed Sword #2 in-game to “Китайский меч «Меч Дракона»” / “Chinese Dragon Sword”. Registry ID remains `sword2`, preserving existing item data.
+
+## 0.2.1 — texture UV and held-size correction
+
+- Fixed Blockbench-to-Minecraft UV conversion: Blockbench pixel coordinates are normalized to Minecraft's 0..16 item-model UV space using each source texture's width and height.
+- Rebuilt UVs for all six weapons directly from the original `.bbmodel` faces; 32×32 atlases are mapped at half scale, while 16×16 atlases retain their original coordinates.
+- Kept the original six PNG textures byte-for-byte; no repainting or resampling.
+- Increased Bat and Machete display scale and reversed the Machete first-person Z cant.
+- Added `tools/validate_assets.py` to check model/texture pairing, UV conversion and display settings.
+
+## 0.2.0 — custom weapon foundation
+
+- Added six custom 3D weapons: Sword #2, Machete, Sledgehammer, Bat, Spear and Flame Sovereign's Blade.
+- Added individual combat properties and special effects.
+- Added the Flame Sovereign's Blade boss reward ability.
+- Added original Blockbench models and textures to the source project.

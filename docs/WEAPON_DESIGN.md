@@ -1,58 +1,65 @@
-# Gladiators — weapon design / v0.2.1
+# Gladiators — weapon design / v0.2.2
 
-## Source model and texture mapping
+## Model and texture mapping
 
-| In-game item | Source model | Source texture | Runtime JSON model | Runtime PNG |
+| In-game item | Source model | Source PNG | Runtime model | Runtime PNG |
 |---|---|---|---|---|
-| Sword #2 | mech2.bbmodel | china.png | sword2.json | sword2.png |
-| Machete | ma4ete.bbmodel | ma4ete.png | machete.json | machete.png |
-| Sledgehammer | kyvalda.bbmodel | kyvalda.png | sledgehammer.json | sledgehammer.png |
-| Bat | bita.bbmodel | bita.png | bat.json | bat.png |
-| Spear | kope.bbmodel | kope.png | spear.json | spear.png |
-| Flame Sovereign's Blade | mechboss.bbmodel | mechboss.png | flame_boss_sword.json | flame_boss_sword.png |
+| Chinese Dragon Sword (`sword2`) | `mech2.bbmodel` | `china.png` | `sword2.json` | `sword2.png` |
+| Machete | `ma4ete.bbmodel` | `ma4ete.png` | `machete.json` | `machete.png` |
+| Sledgehammer | `kyvalda.bbmodel` | `kyvalda.png` | `sledgehammer.json` | `sledgehammer.png` |
+| Bat | `bita.bbmodel` | `bita.png` | `bat.json` | `bat.png` |
+| Spear | `kope.bbmodel` | `kope.png` | `spear.json` | `spear.png` |
+| Flame Sovereign's Blade | `mechboss.bbmodel` | `mechboss.png` | `flame_boss_sword.json` | `flame_boss_sword.png` |
 
-The separate mechboss.png exactly matches the PNG embedded in mechboss.bbmodel (SHA-256 5c4d0e1c78e9c3020a284c3949714091c08cda706b53f31de55d3329225d6c29). Original inputs are preserved unchanged.
+Original model and texture source files stay in `docs/models/source/`; no original PNG is painted, resized or replaced. Runtime texture PNGs remain byte-identical copies.
 
-## Balance and mechanics
+## v0.2.2 balance
 
-| Item ID | Damage | Speed | Reach bonus | Durability | Mechanics |
-|---|---:|---:|---:|---:|---|
-| sword2 | 8.0 | 1.60 | 0 | 1,500 | Every fourth hit grants Speed I to wielder for 40 ticks. |
-| machete | 6.5 | 2.00 | 0 | 520 | 18% Poison I chance for 40 ticks. |
-| sledgehammer | 13.0 | 0.55 | 0 | 720 | 5.2 splash damage within 2.65 blocks of primary target; excludes players and allies. |
-| bat | 7.5 | 1.25 | 0 | 360 | Strong knockback + impact dust/critical particles. |
-| spear | 5.25 | 0.85 | +1.6 | 600 | Forge ENTITY_REACH attribute; Slowness I for 16 ticks. |
-| flame_boss_sword | 11.0 | 1.15 | 0 | 3,200 | Held ember aura; 4-second burn on hit; every third hit triggers 4 AoE damage within 2.8 blocks; finisher heals 1 HP; right-click Flame Wave deals 7 damage up to 8 blocks, max 8 targets, 14-second cooldown. |
+Final attack damage and attack speed shown below include vanilla base values.
 
-These are final player attribute totals including vanilla base values. They are initial balance targets and should be play-tested. The boss blade is expected to be a rare boss reward and is intentionally stronger than the other weapons.
+| Item | Damage | Attack speed | Durability | Ability |
+|---|---:|---:|---:|---|
+| Bat | 4.5 | 1.55 | 300 | Starter weapon; strong knockback and dust feedback. |
+| Machete | 5.2 | 2.10 | 500 | 22% chance to apply bleed for 60 ticks, 0.5 damage each second (1.5 total). |
+| Chinese Dragon Sword | 7.0 | 1.65 | 1,400 | Every third landed hit applies bleed for 80 ticks, 0.75 damage each second (3 total). |
+| Spear | 5.8 | 0.90 | 650 | +2.2 entity reach; Slowness I for 24 ticks. |
+| Sledgehammer | 10.5 | 0.65 | 800 | Main hit plus 3.2 splash damage within 2.4 blocks; secondary mobs are knocked back and slowed for 30 ticks. Players/allies excluded. |
+| Flame Sovereign's Blade | 10.5 | 1.10 | 3,200 | 4-second burn; every third hit 3 AoE damage within 2.5 blocks; finisher heals 1 HP; right-click Flame Wave deals 6 damage up to 8 blocks to at most 6 mobs, 16-second cooldown. |
 
-## Multiplayer / friendly-fire rules
+### Ability notes
 
-All custom hit damage is applied on the logical server. Particles and sounds are sent through ServerLevel. Secondary damage and the flame wave exclude players and entities allied to the attacker. The flame wave caps hits at eight living entities and tracks UUIDs within a cast to avoid multiple hits on one target.
+- Bleeding is applied and ticked on the logical server. Refreshing bleed extends duration and keeps the stronger damage value; it does not stack a separate unlimited DoT instance.
+- The Dragon Sword combo counts landed hits by the wielder. The third landed hit applies the heavier bleed to that hit's target and resets the combo.
+- The Machete is faster and has a lower chance-based bleed. It is not intended to out-damage the Dragon Sword per strike.
+- The Sledgehammer shockwave affects non-player, non-allied mobs around the primary target. It does not damage blocks.
+- The Bat is intended as the low-damage starting weapon. Its value is knockback and simple handling, not DPS.
+- The Spear's 3D geometry is lengthened 1.75× along its long axis around the hand-grip pivot. The `spear` registry ID is unchanged.
+- The Flame Sovereign's Blade remains the rare boss reward; its first-person scale is unchanged from v0.2.1, while its third-person/F5 scale is raised slightly.
 
-## Model handling
+## Held model placement
 
-- Original Blockbench source files are never overwritten by conversion.
-- Runtime models are in src/main/resources/assets/gladiators/models/item/.
-- Runtime textures are in src/main/resources/assets/gladiators/textures/item/.
-- The Blockbench conversion helper supports cuboids with zero or one rotated axis; multi-axis rotated meshes/groups need a dedicated exporter/renderer.
-- The boss model has 17 cuboids and four one-axis rotations. Coordinates are scaled to fit vanilla item-model bounds while face UVs remain the original UV rectangles.
-- Current GUI/hand display transforms are a first pass. Do not describe them as visually verified until inspected in Minecraft.
+Minecraft holds an item around the model-space origin (8,8,8). Therefore, moving a handle to this pivot is essential; changing only the global scale cannot fix a grip that sits at the blade.
 
-## Explicitly not included yet
+- Machete: runtime geometry shifted +6 model units along Y; the handle now crosses the Y=8 pivot. GUI/ground/fixed translation compensates to keep inventory presentation centred.
+- Dragon Sword: runtime geometry shifted +7.2 Y; handle crosses the grip pivot. Display name is now “Китайский меч «Меч Дракона»” / “Chinese Dragon Sword”; item ID `sword2` is unchanged to preserve saved item stacks.
+- Bat: runtime geometry shifted +3.5 Y; larger first-/third-person scale and slightly more forward translation.
+- Sledgehammer: increased hand/F5 scale and yawed outward so the striking head is more visible.
+- Spear: vertical geometry enlarged 1.75× around Y=8, keeping the shaft grip at the hand pivot.
+- Flame Sovereign's Blade: first-person scale intentionally unchanged; third-person/F5 scale increased from 0.78 to 0.92.
 
-Arena Wand, arena saved data, waves, lobby, player spectator/respawn, coins, shop, prices, optional mob-mod integrations, boss enemy encounter and custom skeletal weapon animations.
+All values are first-pass tuning based on model geometry and Minecraft display transforms. They must be visually checked in Minecraft 1.20.1 Forge 47.2.0 before claiming a perfect pose; if any hand still clips or looks reversed, refine from a user screenshot.
 
+## v0.2.1 UV rule
 
-## v0.2.1 — UV and held-display correction
-
-Blockbench stores face UVs in source texture pixels. Minecraft Java item JSON always expects UV values in a 0..16 coordinate space, independent of texture dimensions. For each face UV edge use:
+Blockbench `.bbmodel` face UVs are pixel coordinates in the source PNG. Minecraft Java item JSON expects UV values in a 0..16 coordinate square irrespective of texture resolution:
 
 - `u_mc = u_blockbench * 16 / texture_width`
 - `v_mc = v_blockbench * 16 / texture_height`
 
-This halves UV edge values for the 32×32 Dragon Sword, Sledgehammer, Spear and Flame Sovereign's Blade atlases. The 16×16 Machete and Bat UV values remain numerically identical. All six runtime JSONs were regenerated from original Blockbench face records; all six runtime PNGs are byte-identical to their source PNGs.
+The converter and asset validator retain this rule. Run `python tools/validate_assets.py` from the source project root.
 
-Bat and Machete display scales were enlarged in GUI, ground, fixed, first-person and third-person contexts. Machete first-person Z cant was inverted from +25° to -25°, and third-person cant set to -25° to remove the screen-left tilt.
+## Implementation / networking
 
-Run `python tools/validate_assets.py` from the source project root to verify all source/runtime PNGs, cuboids and UV rectangles. In-game verification still requires screenshots from Minecraft.
+Combat, bleeding, cooldowns and abilities are server-authoritative. The bleed tick handler uses persistent entity data and `LivingTickEvent`; there are no client-only damage decisions. Secondary AoE and Flame Wave skip player entities and allies.
+
+Individual skeletal/GeckoLib weapon animations are not included; the project uses vanilla arm swing plus custom particles/sounds.
