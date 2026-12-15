@@ -55,7 +55,7 @@ events_path.write_text(events, encoding="utf-8")
 
 # Count all hostile mob families, not only Monster subclasses. In particular,
 # Phantom is an Enemy/FlyingMob and must decrement the wave counter on death.
-old_monster_import = "import net.minecraft.world.entity.monster.Monster\n"
+old_monster_import = "import net.minecraft.world.entity.monster.Monster;\n"
 new_hostile_check = (
     "if (!(event.getEntity() instanceof net.minecraft.world.entity.Mob monster) "
     "|| !(monster instanceof net.minecraft.world.entity.monster.Enemy)) return;"
