@@ -7,6 +7,7 @@ echo "39c2862563c69c40b2fd0758495f5d226c819dcd386eb5ef090c9306ed6812ff  /tmp/Gla
 tar -xJf /tmp/Gladiators-Source-v0.2.2.tar.xz -C project
 python3 patches/apply_v024_patch.py project
 python3 patches/apply_v025_patch.py project
+python3 patches/apply_v026_patch.py project
 python3 project/tools/validate_assets.py
 
-echo "Gladiators v0.2.5 source restored to: ./project/"
+echo "Gladiators v0.2.6 source restored to: ./project/"
