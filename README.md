@@ -10,7 +10,15 @@ This is the user's standalone Minecraft Forge mod project. The current build foc
 - **Mod JAR:** [Download Gladiators-latest.jar](dist/Gladiators-latest.jar) — CI build succeeded.
 - **Source project:** [Restore instructions and archive parts](source/README.md). Includes the original Blockbench models and textures, runtime models/textures, Java source, Gradle files and docs.
 
-## v0.2.1 fixes\n\n- Normalize Blockbench UV pixels into Minecraft's 0..16 item-model UV coordinate space.\n- Preserve all original texture PNGs unchanged.\n- Enlarge Bat and Machete in hand and inventory contexts.\n- Reverse Machete's first-person cant to stop the blade leaning screen-left.\n- Add an asset validator for source/runtime UV and texture integrity.\n\n## Weapon roster
+## v0.2.1 fixes
+
+- Normalize Blockbench UV pixels into Minecraft's 0..16 item-model UV coordinate space.
+- Preserve all original texture PNGs unchanged.
+- Enlarge Bat and Machete in hand and inventory contexts.
+- Reverse Machete's first-person cant to stop the blade leaning screen-left.
+- Add an asset validator for source/runtime UV and texture integrity.
+
+## Weapon roster
 
 | Item | Damage | Attack speed | Special |
 |---|---:|---:|---|
