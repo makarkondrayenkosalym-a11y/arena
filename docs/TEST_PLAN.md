@@ -17,10 +17,10 @@
 
 ## Build and runtime
 
-- [ ] GitHub Actions PR build succeeds with Java 17 / Gradle 8.5 / ForgeGradle.
-- [ ] CI publishes `dist/Gladiators-latest.jar` after merge.
-- [ ] JAR reports version 0.2.3 and includes all six models/textures and both locale files.
-- [ ] JAR loads in Minecraft 1.20.1 Forge 47.2.0 without registry/model warnings.
+- [x] GitHub Actions PR #3 and main build #15 succeed with Java 17 / Gradle 8.5 / ForgeGradle.
+- [x] CI publishes `dist/Gladiators-latest.jar` and `dist/Gladiators-7a92183.jar` after merge.
+- [x] JAR reports version 0.2.3 and includes all six models/textures, both locale files and `BleedEffectHandler.class`.
+- [ ] JAR loads in Minecraft 1.20.1 Forge 47.2.0 without registry/model warnings (not yet tested in a live client).
 - [ ] Dedicated Forge server loads; single-player and multiplayer remain compatible.
 
 ## Visual checks to perform in-game
