@@ -1,4 +1,4 @@
-# Gladiators — weapon design / v0.2.5
+# Gladiators — weapon design / v0.2.6
 
 ## Model and texture mapping
 
@@ -103,3 +103,16 @@ All changes apply only to first- and third-person held contexts, except the Spea
 - Flame Sovereign's Blade: another +180° Y yaw from v0.2.4; first-person translation `[±0.82, 2.7, 0.65]`; third-person X `-0.22` right hand / `+0.22` left hand, Y=2.75, Z=0.7.
 
 In the item transform, positive Z was reduced to move each item farther forward from the wielder. The new numbers are static pose tuning; confirm the visible blade direction and clipping in the actual game before treating them as final.
+
+
+## v0.2.6 held-blade straightening
+
+The report was that the Machete drifted toward the right edge and that the three swords leaned sideways instead of standing upright. The v0.2.6 patch keeps their existing Y-facing values but clears the sideways Z roll to 0° and applies a modest -12° X pitch.
+
+- Machete: first-person X translation is +0.35 right hand / -0.35 left hand; Y=2.55, Z=1.35. Third-person translation is [0, 2.65, 1.25].
+- Dragon Sword: first-person translation is [±0.85, 1.35, 1.2]; third-person is [0, 1.45, 1.15].
+- Flame Sovereign's Blade: first-person translation is [±0.72, 2.45, 0.45]; third-person X is -0.10 right / +0.10 left, Y=2.55, Z=0.50.
+- Sledgehammer, Bat and Spear are not modified.
+- All changed values apply only to first-/third-person held contexts. GUI, ground and item-frame transforms remain unchanged.
+
+Static checks confirm the requested model-transform values. A running Minecraft screenshot is still needed to verify that the pitch sign corresponds to the desired forward lean in the actual render.
