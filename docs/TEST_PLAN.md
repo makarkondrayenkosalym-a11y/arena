@@ -4,21 +4,21 @@
 
 - [x] Source archive restored from its verified v0.2.2 archive hash.
 - [x] v0.2.4 patch applied to a fresh extraction.
-- [ ] All six source Blockbench models and runtime JSON models match in element and face counts (CI check).
-- [ ] Runtime PNGs are byte-identical to original source PNGs (CI check).
-- [ ] Every runtime face UV matches the source UV normalized to Minecraft 0..16 (CI check).
-- [ ] Machete and Dragon Sword handles cross the item-model grip pivot Y=8 (CI check).
-- [ ] Bat, Machete, Spear and Sledgehammer retain the v0.2.2 held orientation.
-- [ ] Spear returns to its v0.2.2 geometry length and held scale; no extra 25% stretch.
-- [ ] Dragon Sword is lowered in first-/third-person.
-- [ ] Flame Sovereign's Blade held Y rotation is increased by 90 degrees; GUI/ground/fixed remain unchanged.
-- [ ] `python tools/validate_assets.py` passes locally on a fresh extracted project.
+- [x] All six source Blockbench models and runtime JSON models match in element and face counts (CI check).
+- [x] Runtime PNGs are byte-identical to original source PNGs (CI check).
+- [x] Every runtime face UV matches the source UV normalized to Minecraft 0..16 (CI check).
+- [x] Machete and Dragon Sword handles cross the item-model grip pivot Y=8 (CI check).
+- [x] Bat, Machete, Spear and Sledgehammer retain the v0.2.2 held orientation.
+- [x] Spear returns to its v0.2.2 geometry length and held scale; no extra 25% stretch.
+- [x] Dragon Sword is lowered in first-/third-person.
+- [x] Flame Sovereign's Blade held Y rotation is increased by 90 degrees; GUI/ground/fixed remain unchanged.
+- [x] `python tools/validate_assets.py` passes locally on a fresh extracted project.
 
 ## Build and runtime
 
-- [ ] GitHub Actions PR and main builds succeed with Java 17 / Gradle 8.5.
-- [ ] CI publishes `dist/Gladiators-latest.jar` after merge.
-- [ ] JAR reports version 0.2.4 and includes all six models/textures, both locale files and `BleedEffectHandler.class`.
+- [x] GitHub Actions PR #4 and main build #16 succeed with Java 17 / Gradle 8.5.
+- [x] CI publishes `dist/Gladiators-latest.jar` after merge.
+- [x] JAR reports version 0.2.4 and includes all six models/textures, both locale files and `BleedEffectHandler.class`.
 - [ ] JAR loads in Minecraft 1.20.1 Forge 47.2.0 without registry/model warnings.
 - [ ] Dedicated Forge server loads; single-player and multiplayer remain compatible.
 
