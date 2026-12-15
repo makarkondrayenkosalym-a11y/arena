@@ -25,11 +25,12 @@ All three held swords use Y=0 to face straight forward, Z=0 to remove the sidewa
 
 ## Verification
 
-The build pipeline restores the verified v0.2.2 source archive, applies the three reproducible pose patches in order, validates assets and compiles with Java 17 / Gradle 8.5.
-
-- The six source Blockbench models and PNG textures remain unchanged.
-- The validator checks all UVs, model structure, grip pivots and that the three held swords have zero sideways roll and the intended small forward pitch.
-- Actual first-person and F5 direction/hand contact still require a live Minecraft 1.20.1 Forge 47.2.0 check.
+- [PR #6](https://github.com/makarkondrayenkosalym-a11y/arena/pull/6) merged to `main` as `6433e6710d4de7d872f389deb25f7eb944a6c988`.
+- [Main-branch GitHub Actions build](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49613718687) succeeded, including source restore, asset validation, Forge compilation and JAR publication.
+- Published files: `dist/Gladiators-latest.jar` and `dist/Gladiators-6433e67.jar`.
+- JAR metadata reports version 0.2.6; size 32,570 bytes; SHA-256 `d2a32b50946c80af19c19ab8127e7a6a6a5dc04c74007a8bda0d7d816105923a`.
+- The JAR contains all six item models, six textures, both locale files, `mods.toml` and `BleedEffectHandler.class`.
+- Static checks confirm all three held swords have X=-12°, Y=0°, Z=0°; live Minecraft first-person/F5 appearance still needs user verification.
 
 ## Continuation notes
 
