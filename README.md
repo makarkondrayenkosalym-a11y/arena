@@ -35,10 +35,12 @@ These are final attack attribute totals including vanilla base values.
 
 ## Verification
 
-The automated pipeline restores the verified v0.2.2 archive, applies the v0.2.4 baseline patch, applies v0.2.5 held-pose tuning, validates assets and compiles with Java 17 / Gradle 8.5.
-
-- The six source Blockbench models and PNG textures remain unchanged.
-- First-person and F5 visual direction and hand contact still require an actual Minecraft 1.20.1 Forge 47.2.0 test; static validation cannot replace an in-game screenshot.
+- [PR #5](https://github.com/makarkondrayenkosalym-a11y/arena/pull/5) merged to `main` as `3fec4ab5ce915276fba776388b6e52f5336aee2f`.
+- [Main-branch GitHub Actions build](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49610781344) succeeded, including source restore, model validation, Forge compilation and JAR publication.
+- Published files: `dist/Gladiators-latest.jar` and `dist/Gladiators-3fec4ab.jar`.
+- JAR metadata reports version 0.2.5; size 32,612 bytes; SHA-256 `307c4043f9a538f316e047e9e7dc6aed00937a505c72252ab5582b19f38aa931`.
+- The JAR contains all six item models and textures, both locale files, `mods.toml` and `BleedEffectHandler.class`.
+- CI checks model structure/UVs and the v0.2.5 pose assertions. Actual held direction, hand contact and screen clipping still require a live Minecraft 1.20.1 Forge 47.2.0 check.
 
 ## Continuation notes
 
