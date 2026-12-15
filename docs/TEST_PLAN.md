@@ -1,49 +1,58 @@
-# Test plan — Gladiators v0.2.6
+# Test plan — Gladiators v0.3.0
 
-## Automated asset / model validation
+## Automated source / asset checks
 
-- [x] Source archive restored from its verified v0.2.2 archive hash.
-- [x] v0.2.4, v0.2.5 and v0.2.6 patches applied in order to a fresh extraction.
-- [x] All six source Blockbench models, runtime JSON models and texture files remain paired; original PNGs untouched.
-- [x] All six UV sets remain within Minecraft's 0..16 UV range and match source UVs.
-- [x] Machete and Dragon Sword handles remain within the hand-grip pivot range.
-- [x] Machete, Dragon Sword and Flame Sovereign's Blade face straight forward with Y=0 and zero sideways Z roll in first-/third-person.
-- [x] The three held blades have a small -12° X pitch.
-- [x] Machete first-person X position is centred away from the right screen edge.
-- [x] Dragon Sword is slightly lower in first-/third-person.
-- [x] Flame Sovereign's Blade is slightly lower and shifted left/forward.
-- [x] Sledgehammer, Bat and Spear are unchanged from v0.2.5.
-- [x] GUI/ground/item-frame transforms are unchanged.
-- [x] `python tools/validate_assets.py` passes locally on a fresh extracted project.
+- [x] Restore verified v0.2.2 source archive and apply v0.2.4/v0.2.5/v0.2.6 pose patches.
+- [x] Restore the v0.3.0 arena/economy/shop feature bundle.
+- [x] Apply compact-arena spawn-distance and wave-20 boss reward follow-up patch.
+- [x] Existing six weapon models, source PNGs, UVs and held transforms still pass `tools/validate_assets.py`.
+- [x] `tools/validate_arena_features.py` checks saved arena data, axe selection, commands, wave roster, persistent personal coins, shop and menu registration.
+- [x] Original custom weapon item IDs and textures are preserved.
 
-## Build and runtime
+## Build and packaged mod
 
-- [x] GitHub Actions PR #6 and main build succeed with Java 17 / Gradle 8.5.
-- [x] CI publishes `dist/Gladiators-latest.jar` and `dist/Gladiators-6433e67.jar` after merge.
-- [x] JAR reports version 0.2.6, contains all six models/textures and the required classes; size/hash recorded in HANDOFF.
-- [ ] JAR loads in Minecraft 1.20.1 Forge 47.2.0 without registry/model warnings.
-- [ ] Dedicated Forge server loads; single-player and multiplayer remain compatible.
+- [ ] GitHub Actions pull-request build succeeds with Java 17 / Gradle 8.5.
+- [ ] GitHub Actions main build succeeds and publishes `dist/Gladiators-latest.jar`.
+- [ ] JAR reports version 0.3.0 and includes all six original weapon models/textures, the Arena Axe model and arena/shop classes.
+- [ ] Dedicated Forge 1.20.1 server starts and registers the new menu/items/commands.
 
-## Visual checks to perform in-game
+## Arena selection / commands — runtime
 
-- [ ] Machete remains fully on-screen, centred, upright and slightly forward of the crosshair.
-- [ ] Dragon Sword is upright, slightly lower and firmly in the hand.
-- [ ] Flame Sovereign's Blade is upright and slightly forward, not leaning sideways.
-- [ ] Sledgehammer still looks the same as the accepted v0.2.5 pose.
-- [ ] Check first-person and F5 with both right and left hands.
-- [ ] Check that none of the blades clips into the player or outside the screen.
+- [ ] `/gladiators wand` gives the Arena Axe.
+- [ ] Right-click first corner and left-click opposite corner; selection works in Survival and Creative without breaking blocks.
+- [ ] Rejects too-small/too-large selection and corners from different dimensions.
+- [ ] Particle outline is visible; selection persists after world restart.
+- [ ] `/gladiators arena info`, `clear`, `status`, `start`, `stop` work with appropriate permissions.
+- [ ] Stop command removes all tracked wave mobs without affecting non-wave mobs.
 
-## Combat balance / abilities (unchanged)
+## Waves / mob behavior — runtime
 
-- [ ] Bat: 4.5 damage / 1.55 speed; strong knockback.
-- [ ] Machete: 5.2 damage / 2.10 speed; 22% bleed, 0.5 damage per second for 3 seconds.
-- [ ] Dragon Sword: 7.0 damage / 1.65 speed; every third landed hit applies 0.75 bleed per second for 4 seconds.
-- [ ] Sledgehammer: 10.5 damage / 0.65 speed; 3.2 splash damage, 2.4 radius, brief Slowness; never hits players/allies.
-- [ ] Spear: 5.8 damage / 0.90 speed; +2.2 entity reach; short Slowness.
-- [ ] Flame Blade: 10.5 damage / 1.10 speed; burn, third-hit 3 AoE, finisher heal; Flame Wave 6 damage, 6 target cap, 16-second cooldown.
+- [ ] Wave 1 starts with zombies and adds mobs only inside the selected region.
+- [ ] 10-second intermission works; director waits if no active player is in the arena.
+- [ ] First 20 waves match the roster in README/WEAPON_DESIGN.
+- [ ] Fast zombies begin at wave 4; armoured zombies at wave 8; iron gear at wave 15.
+- [ ] Health/damage/armor/speed scaling applies correctly; 21+ continues with endless mix.
+- [ ] Wave mob counter reaches zero after all tracked mobs die; no wave stalls after death/despawn.
+- [ ] Arena explosions still hurt players/mobs but do not destroy selected blocks.
+
+## Economy / shop — runtime
+
+- [ ] First arena entry gives 20 coins and one Bat renamed Дубинка, once per player.
+- [ ] Player kill rewards are credited to the correct killer; projectile kills also credit owner.
+- [ ] Wave completion reward is delivered to each eligible participant, not pooled.
+- [ ] Coin balance persists after death and re-login.
+- [ ] Shop screen opens with 12 offers and live balance.
+- [ ] Purchases charge the correct amount, item goes into inventory or drops if full, and insufficient balance is rejected.
+- [ ] Wave-20 Ravager drops/grants the Flame Sovereign's Blade to its credited killer.
+
+## Combat / integration checks
+
+- [ ] Existing six weapons and their abilities are unchanged from v0.2.6.
+- [ ] Test 2–4 players on a dedicated server and single-player integrated server.
+- [ ] Verify chunk loading, mob AI/pathfinding, server performance and no persistent orphan wave mobs.
 
 ## Known limitations
 
-- Static validation cannot prove the live held orientation or hand contact.
-- Weapons use vanilla player arm swing animations; custom skeletal/GeckoLib animations remain future work.
-- Wave director, Arena Wand, lobby, coins and shop are not implemented yet.
+- No live Minecraft runtime playtest has yet been completed by the automated build. The checkboxes above are pending until the user tests them in-game.
+- The arena is one horizontal X/Z rectangle per world; it has no configured height or multiple spawn-point editor.
+- No lobby/ready state, spectator-on-death/respawn, shop keybind, pricing config GUI or optional third-party mob integrations yet.
