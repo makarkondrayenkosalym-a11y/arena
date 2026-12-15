@@ -1,4 +1,4 @@
-# Gladiators — weapon design / v0.2.6
+# Gladiators — weapon and arena systems / v0.3.0
 
 ## Model and texture mapping
 
@@ -116,3 +116,33 @@ The report was that the Machete drifted toward the right edge and that the three
 - All changed values apply only to first-/third-person held contexts. GUI, ground and item-frame transforms remain unchanged.
 
 Static checks confirm the requested model-transform values. A running Minecraft screenshot is still needed to verify that the pitch sign corresponds to the desired forward lean in the actual render.
+
+
+## v0.3.0 arena and progression
+
+### Arena selection
+- One saved arena rectangle per world, in one dimension; the selected region is an X/Z footprint, not a 3D cuboid.
+- Arena Axe right-click stores corner 1; left-click stores corner 2. Selection dimensions must be 8–256 blocks on each horizontal axis.
+- The arena state is world-persistent SavedData. The outline is displayed with particles when the second corner is accepted.
+- Creeper/other explosion block lists are filtered inside the selected rectangle; the explosions still damage entities.
+
+### Wave director
+- Operator starts waves with `/gladiators start`; there must be at least one active player inside the selected arena.
+- 10-second intermission after a cleared wave; if nobody is inside when the director is ready to spawn, it waits.
+- First 20 waves are a vanilla-hostile roster. Waves 1–3 are zombie/spider basics; 4–9 introduce fast zombies, creepers, skeletons, husks, drowned, strays and cave spiders; 10 is a witch elite; 11–18 introduce pillagers, endermen, vindicators, Ravagers, phantoms; 19 adds blazes; 20 is the Ravager boss wave.
+- After wave 20, an endless mixed pool uses Ravagers, Witches, Blazes, Endermen, Vindicators, Phantoms, Creepers and Pillagers.
+- Enemy count: `min(32, 4 + wave + min(6, 2 × (players - 1)))`.
+- Health multiplier: `1 + min(2.4, (wave - 1) × 0.055)`; damage multiplier: `1 + min(1.7, (wave - 1) × 0.035)`; armour growth begins at wave 6 and movement speed growth at wave 7.
+- Fast zombies are tagged from wave 4; armoured zombies from wave 8, upgrading to iron pieces at wave 15.
+- Killing the wave-20 Ravager grants the Flame Sovereign's Blade to its credited player.
+
+### Personal economy / shop
+- 20 starting coins and the existing Bat renamed “Дубинка” once when the player first enters the arena.
+- Coins persist in player persistent data and are copied on death; balances are personal, not shared.
+- Kill rewards depend on hostile mob danger: 2 for common hostiles, 3 for cave spiders, 4 for pillagers/blazes/phantoms, 5 for vindicators/piglin brutes, 6 for witches/endermen and 12 for Ravagers. Other Monster types use a capped max-health-based fallback.
+- Wave-clear reward: `3 + min(10, floor(wave / 3))` for each tracked participant who is online at completion.
+- Shop contains 12 offers. It is opened with `/gladiators shop`; every purchase is checked and charged on the server. Flame Sovereign's Blade is deliberately not sold.
+- Admin test command: `/gladiators givecoins <player> <amount>`.
+
+### Not implemented in this milestone
+No lobby/ready-up, spectator-on-death or respawn-next-wave loop, shop keybind, configurable prices, multiple arenas, custom spawn points or optional third-party mob integrations yet. Actual single-player, dedicated-server and multiplayer runtime tests remain necessary.

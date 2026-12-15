@@ -1,46 +1,117 @@
 # Gladiators: Endless Arena
 
-**Current milestone:** v0.2.6 — straight, forward-facing held blades  
+**Current milestone:** v0.3.0 — arena selection, endless waves, personal coins and shop  
 **Minecraft:** 1.20.1 · **Forge:** 47.2.0 · **Java:** 17
 
-A standalone Forge mod with six custom 3D weapons. Arena selection, endless waves, lobby, personal coins and shop remain future milestones.
+The mod now has its first playable arena loop built around the existing six custom weapons. Arena setup and wave control are server-side; each player has a separate persistent coin balance.
 
-## Download
+## What is in v0.3.0
 
-- **[Download Gladiators-latest.jar](dist/Gladiators-latest.jar)** — v0.2.6, published after the main-branch CI build succeeds.
-- [Source restore instructions](source/README.md) — restores the unchanged v0.2.2 archive, applies the v0.2.4, v0.2.5 and v0.2.6 pose patches and runs the asset validator.
+- Special **Arena Axe**: right-click one block for corner 1, left-click the opposite block for corner 2. Area is saved in the world; minimum 8×8, maximum 256×256, in one dimension. Particle outline appears after selection.
+- Commands to inspect, clear, start and stop the arena.
+- Endless server-side wave manager. First 20 waves use vanilla hostile mobs; later waves continue with a tougher mixed roster.
+- Increasing enemy count, health/damage, armour and movement speed. Fast zombies appear from wave 4; armoured zombies from wave 8. Wave 10 introduces a witch elite, wave 15 a Ravager elite, and wave 20 a Ravager boss.
+- Personal coins: start with 20, earn coins for kills according to mob danger and get a separate payout for every participant who is online when a wave is completed.
+- 12-offer shop with melee weapons, bow/ammunition, shield, chainmail, food and golden apple.
+- Defeating the wave-20 Ravager boss grants the unique Flame Sovereign's Blade. It is intentionally not sold in the regular shop.
+- Creeper and other explosion block damage is suppressed inside the selected arena; entity damage still applies.
 
-## v0.2.6 held-blade corrections
+## Install / setup
 
-The previous versions used a noticeable Z rotation on the swords. In first-person this made the blades lean sideways and, in the Machete's case, pushed the model too far toward the right edge.
+1. Install Minecraft 1.20.1, Forge 47.2.0 and Java 17.
+2. Put `Gladiators-latest.jar` in the server/client `mods` folder. All players joining a modded server need the mod.
+3. In-game as an operator, run `/gladiators wand`.
+4. Hold the Arena Axe. Right-click a block for the first corner; left-click the opposite corner. Choose both corners in the same dimension.
+5. Check the selection with `/gladiators arena info`.
+6. Stand inside the selected area and run `/gladiators start`.
 
-- **Machete:** points straight forward (Y=0), removes sideways roll (Z=0), adds a slight forward pitch (X=-12°), moves closer to screen centre, lower and slightly forward.
-- **Chinese Dragon Sword:** points straight forward (Y=0), stands upright without sideways roll (Z=0), adds a slight forward pitch (X=-12°), and lowers/centres the handle.
-- **Flame Sovereign's Blade:** points straight forward (Y=0), stands upright without sideways roll (Z=0), adds a slight forward pitch (X=-12°), and nudges the model lower and slightly left/forward.
-- **Sledgehammer:** untouched; its v0.2.5 pose was reported as acceptable.
-- **Bat and Spear:** untouched from v0.2.5.
-- Textures, registry IDs, GUI/ground/item-frame transforms, damage and abilities are unchanged.
+## Commands
 
-All three held swords use Y=0 to face straight forward, Z=0 to remove the sideways lean, and X=-12° for a small forward pitch.
+| Command | Purpose |
+|---|---|
+| `/gladiators help` | Show help |
+| `/gladiators wand` | Give the Arena Axe (operator) |
+| `/gladiators arena info` | Show dimensions and size (operator) |
+| `/gladiators arena clear` | Stop and clear the selection (operator) |
+| `/gladiators start` | Start wave 1 (operator; an active player must be inside) |
+| `/gladiators stop` | Stop and remove current wave mobs (operator) |
+| `/gladiators status` | Show arena state |
+| `/gladiators shop` | Open the shop |
+| `/gladiators coins` | Show your personal balance |
+| `/gladiators givecoins <player> <amount>` | Admin economy command |
 
-## Verification
+## Economy and shop
 
-- [PR #6](https://github.com/makarkondrayenkosalym-a11y/arena/pull/6) merged to `main` as `6433e6710d4de7d872f389deb25f7eb944a6c988`.
-- [Main-branch GitHub Actions build](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49613718687) succeeded, including source restore, asset validation, Forge compilation and JAR publication.
-- Published files: `dist/Gladiators-latest.jar` and `dist/Gladiators-6433e67.jar`.
-- JAR metadata reports version 0.2.6; size 32,570 bytes; SHA-256 `d2a32b50946c80af19c19ab8127e7a6a6a5dc04c74007a8bda0d7d816105923a`.
-- The JAR contains all six item models, six textures, both locale files, `mods.toml` and `BleedEffectHandler.class`.
-- Static checks confirm all three held swords have X=-12°, Y=0°, Z=0°; live Minecraft first-person/F5 appearance still needs user verification.
+A player entering the arena receives a starter Bat renamed **Дубинка** and 20 starting coins (once per player). Coins persist through death and are never pooled.
 
-## Continuation notes
+| Reward / item | Coins |
+|---|---:|
+| Zombie, Skeleton, Spider, Creeper, Drowned, Husk, Stray, Slime | 2 |
+| Cave Spider | 3 |
+| Pillager, Blaze, Phantom | 4 |
+| Vindicator, Piglin Brute | 5 |
+| Witch, Enderman | 6 |
+| Ravager | 12 |
+| Wave completion | 3 + floor(wave / 3), capped at 13 |
 
-- [HANDOFF](docs/HANDOFF.md)
-- [Weapon design and balances](docs/WEAPON_DESIGN.md)
+| Shop offer | Price |
+|---|---:|
+| Club (Bat) | 12 |
+| Stone Sword | 30 |
+| Bow | 50 |
+| Machete | 65 |
+| Chainmail Chestplate | 70 |
+| Spear | 85 |
+| Dragon Sword | 130 |
+| Sledgehammer | 160 |
+| Shield | 45 |
+| 16 Arrows | 10 |
+| 4 Cooked Beef | 12 |
+| Golden Apple | 80 |
+
+## First 20 waves
+
+| Waves | Main enemies / escalation |
+|---|---|
+| 1 | Zombies only |
+| 2–3 | Zombies + spiders |
+| 4–5 | Husk, spider, zombie; occasional fast zombie |
+| 6–7 | Creeper, skeleton, spider, zombie; armour scaling begins |
+| 8–9 | Drowned, stray, cave spider, husk; armoured zombies appear |
+| 10 | Witch elite with mixed pillagers, skeletons and zombies |
+| 11–12 | Pillagers, skeletons and zombies |
+| 13 | Endermen and spiders |
+| 14 | Vindicators and creepers |
+| 15 | Ravager elite and vindicators |
+| 16 | Witches and pillagers |
+| 17 | Phantoms and strays |
+| 18 | Ravagers and vindicators |
+| 19 | Blazes, endermen and witches |
+| 20 | Ravager boss with witches, vindicators and pillagers |
+| 21+ | Endless mixed pool of Ravagers, Witches, Blazes, Endermen, Vindicators, Phantoms, Creepers and Pillagers |
+
+Wave size is `min(32, 4 + wave + min(6, 2 × (players - 1)))`. Mob health, damage, armour and speed also scale by wave.
+
+## Known scope limits
+
+- One saved rectangular X/Z arena per world; no multiple-arena manager or custom spawn-point editor yet.
+- No separate lobby/ready-up phase, spectator-on-death flow, respawn-next-wave flow or shop keybind yet; use the commands above.
+- Wave roster is vanilla-only for this milestone. Optional Mo' Zombies/Alex's Mobs/Born in Chaos integrations are not enabled yet.
+- The shop is a command-opened screen; no category tabs, config GUI or admin price editor yet.
+- Actual Forge compilation and automated model/feature checks run in GitHub Actions. A live Minecraft single-player, dedicated-server and multiplayer playtest is still required.
+
+## Build verification
+
+- [PR #7](https://github.com/makarkondrayenkosalym-a11y/arena/pull/7) builds successfully with Java 17 and Gradle 8.5.
+- [GitHub Actions PR build #49621600409](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49621600409) passed source restoration, both static validators, Forge compilation and artifact upload.
+- The CI JAR reports version 0.3.0, includes all six original weapon models/textures, the Arena Axe model, arena logic and shop classes. PR artifact size: 72,397 bytes; SHA-256: `5676a2db5c535dff04a487947ce09acbaaac8ac0e3e4b658e1a6d7d272b45c3c`.
+- Main-branch publication and live Minecraft single-player/dedicated-server/multiplayer testing are still pending.
+
+## Project notes
+
+- [Detailed handoff](docs/HANDOFF.md)
+- [Weapon and arena systems](docs/WEAPON_DESIGN.md)
 - [Test plan](docs/TEST_PLAN.md)
-- [Changelog](CHANGELOG.md)
-- [Source restore instructions](source/README.md)
-- [v0.2.4 baseline patch](patches/apply_v024_patch.py)
-- [v0.2.5 per-weapon patch](patches/apply_v025_patch.py)
-- [v0.2.6 straight-blade patch](patches/apply_v026_patch.py)
-
-Item registry IDs are preserved.
+- [Source restore](source/README.md)
+- [v0.3.0 bundle restore patch](patches/apply_v030_patch.py)
+- [v0.3.0 follow-up patch](patches/apply_v030a_patch.py)
