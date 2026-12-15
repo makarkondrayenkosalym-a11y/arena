@@ -100,6 +100,13 @@ Wave size is `min(32, 4 + wave + min(6, 2 × (players - 1)))`. Mob health, damag
 - The shop is a command-opened screen; no category tabs, config GUI or admin price editor yet.
 - Actual Forge compilation and automated model/feature checks run in GitHub Actions. A live Minecraft single-player, dedicated-server and multiplayer playtest is still required.
 
+## Build verification
+
+- [PR #7](https://github.com/makarkondrayenkosalym-a11y/arena/pull/7) builds successfully with Java 17 and Gradle 8.5.
+- [GitHub Actions PR build #49621600409](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49621600409) passed source restoration, both static validators, Forge compilation and artifact upload.
+- The CI JAR reports version 0.3.0, includes all six original weapon models/textures, the Arena Axe model, arena logic and shop classes. PR artifact size: 72,397 bytes; SHA-256: `5676a2db5c535dff04a487947ce09acbaaac8ac0e3e4b658e1a6d7d272b45c3c`.
+- Main-branch publication and live Minecraft single-player/dedicated-server/multiplayer testing are still pending.
+
 ## Project notes
 
 - [Detailed handoff](docs/HANDOFF.md)
