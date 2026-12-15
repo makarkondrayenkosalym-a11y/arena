@@ -102,10 +102,12 @@ Wave size is `min(32, 4 + wave + min(6, 2 × (players - 1)))`. Mob health, damag
 
 ## Build verification
 
-- [PR #7](https://github.com/makarkondrayenkosalym-a11y/arena/pull/7) builds successfully with Java 17 and Gradle 8.5.
-- [GitHub Actions PR build #49621600409](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49621600409) passed source restoration, both static validators, Forge compilation and artifact upload.
-- The CI JAR reports version 0.3.0, includes all six original weapon models/textures, the Arena Axe model, arena logic and shop classes. PR artifact size: 72,397 bytes; SHA-256: `5676a2db5c535dff04a487947ce09acbaaac8ac0e3e4b658e1a6d7d272b45c3c`.
-- Main-branch publication and live Minecraft single-player/dedicated-server/multiplayer testing are still pending.
+- [PR #7](https://github.com/makarkondrayenkosalym-a11y/arena/pull/7) merged to `main` as `5a1780db303b274ac6184f53b6e5433079b99193`.
+- [Main-branch GitHub Actions build #49622190059](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49622190059) succeeded: source restore, both validators, Forge compilation and JAR publication.
+- Published files: `dist/Gladiators-latest.jar` and `dist/Gladiators-5a1780d.jar`.
+- JAR metadata reports version 0.3.0; size 72,397 bytes; SHA-256 `7ce87c0f8fb7dc560c7f95406415ada9d5c10d137294035482d66e99a23bb6ea`.
+- The JAR contains all six original weapon models/textures, the Arena Axe model, arena/wave/economy/shop classes, both language files and the existing bleed handler.
+- Actual single-player, dedicated-server and multiplayer gameplay still needs live testing; successful compilation does not prove runtime balance or mob pathfinding.
 
 ## Project notes
 
