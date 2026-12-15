@@ -1,46 +1,35 @@
 # Gladiators: Endless Arena
 
-**Current milestone:** v0.2.5 — final individual weapon pose tuning  
+**Current milestone:** v0.2.6 — straight, forward-facing held blades  
 **Minecraft:** 1.20.1 · **Forge:** 47.2.0 · **Java:** 17
 
 A standalone Forge mod with six custom 3D weapons. Arena selection, endless waves, lobby, personal coins and shop remain future milestones.
 
 ## Download
 
-- **[Download Gladiators-latest.jar](dist/Gladiators-latest.jar)** — v0.2.5, published after the main-branch CI build succeeds.
-- [Source restore instructions](source/README.md) — restores the unchanged v0.2.2 archive, applies the v0.2.4 and v0.2.5 pose patches and runs the asset validator.
+- **[Download Gladiators-latest.jar](dist/Gladiators-latest.jar)** — v0.2.6, published after the main-branch CI build succeeds.
+- [Source restore instructions](source/README.md) — restores the unchanged v0.2.2 archive, applies the v0.2.4, v0.2.5 and v0.2.6 pose patches and runs the asset validator.
 
-## v0.2.5 weapon pose changes
+## v0.2.6 held-blade corrections
 
-- **Chinese Dragon Sword:** held yaw reversed by 180° so the blade faces away from the player; moved slightly forward and lowered.
-- **Machete:** held yaw reversed by 180°; lowered and moved forward so its cutting edge faces the target.
-- **Sledgehammer:** small mirrored 8° yaw adjustment to the right and a modest forward translation; no complete flip.
-- **Bat:** orientation and scale retained; moved slightly forward and down.
-- **Spear:** geometry lengthened by 18% around the shaft grip pivot Y=8; held scale increased moderately to avoid repeating the extreme v0.2.3 screen-clipping size.
-- **Flame Sovereign's Blade:** held yaw reversed by another 180° from v0.2.4; shifted left, lower and forward. GUI/ground/item-frame transforms remain unchanged.
-- No weapon damage values, durability or ability timings changed.
+The previous versions used a noticeable Z rotation on the swords. In first-person this made the blades lean sideways and, in the Machete's case, pushed the model too far toward the right edge.
 
-## Weapon balance (unchanged from v0.2.2)
+- **Machete:** points straight forward (Y=0), removes sideways roll (Z=0), adds a slight forward pitch (X=-12°), moves closer to screen centre, lower and slightly forward.
+- **Chinese Dragon Sword:** points straight forward (Y=0), stands upright without sideways roll (Z=0), adds a slight forward pitch (X=-12°), and lowers/centres the handle.
+- **Flame Sovereign's Blade:** points straight forward (Y=0), stands upright without sideways roll (Z=0), adds a slight forward pitch (X=-12°), and nudges the model lower and slightly left/forward.
+- **Sledgehammer:** untouched; its v0.2.5 pose was reported as acceptable.
+- **Bat and Spear:** untouched from v0.2.5.
+- Textures, registry IDs, GUI/ground/item-frame transforms, damage and abilities are unchanged.
 
-| Weapon | Damage | Attack speed | Special |
-|---|---:|---:|---|
-| Bat (starter) | 4.5 | 1.55 | Strong knockback |
-| Machete | 5.2 | 2.10 | 22% chance to bleed for 3 seconds |
-| Chinese Dragon Sword | 7.0 | 1.65 | Every third landed hit bleeds for 4 seconds |
-| Spear | 5.8 | 0.90 | +2.2 reach; brief Slowness |
-| Sledgehammer | 10.5 | 0.65 | 3.2 splash damage, knockback and brief Slowness |
-| Flame Sovereign's Blade | 10.5 | 1.10 | Fire, third-hit burst, finisher heal, Flame Wave (6 damage, 6 targets, 16-second cooldown) |
-
-These are final attack attribute totals including vanilla base values.
+All three held swords use Y=0 to face straight forward, Z=0 to remove the sideways lean, and X=-12° for a small forward pitch.
 
 ## Verification
 
-- [PR #5](https://github.com/makarkondrayenkosalym-a11y/arena/pull/5) merged to `main` as `3fec4ab5ce915276fba776388b6e52f5336aee2f`.
-- [Main-branch GitHub Actions build](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49610781344) succeeded, including source restore, model validation, Forge compilation and JAR publication.
-- Published files: `dist/Gladiators-latest.jar` and `dist/Gladiators-3fec4ab.jar`.
-- JAR metadata reports version 0.2.5; size 32,612 bytes; SHA-256 `307c4043f9a538f316e047e9e7dc6aed00937a505c72252ab5582b19f38aa931`.
-- The JAR contains all six item models and textures, both locale files, `mods.toml` and `BleedEffectHandler.class`.
-- CI checks model structure/UVs and the v0.2.5 pose assertions. Actual held direction, hand contact and screen clipping still require a live Minecraft 1.20.1 Forge 47.2.0 check.
+The build pipeline restores the verified v0.2.2 source archive, applies the three reproducible pose patches in order, validates assets and compiles with Java 17 / Gradle 8.5.
+
+- The six source Blockbench models and PNG textures remain unchanged.
+- The validator checks all UVs, model structure, grip pivots and that the three held swords have zero sideways roll and the intended small forward pitch.
+- Actual first-person and F5 direction/hand contact still require a live Minecraft 1.20.1 Forge 47.2.0 check.
 
 ## Continuation notes
 
@@ -50,6 +39,7 @@ These are final attack attribute totals including vanilla base values.
 - [Changelog](CHANGELOG.md)
 - [Source restore instructions](source/README.md)
 - [v0.2.4 baseline patch](patches/apply_v024_patch.py)
-- [v0.2.5 pose patch](patches/apply_v025_patch.py)
+- [v0.2.5 per-weapon patch](patches/apply_v025_patch.py)
+- [v0.2.6 straight-blade patch](patches/apply_v026_patch.py)
 
 Item registry IDs are preserved.

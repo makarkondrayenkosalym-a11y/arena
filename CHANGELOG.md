@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.6 — straight, forward-facing held blades
+
+- Machete, Chinese Dragon Sword and Flame Sovereign's Blade: set held Y rotation to 0° so the blade faces straight forward, Z roll to 0° so it stands upright, and X pitch to -12° for a slight forward angle.
+- Machete: moved toward the centre of the first-person view, lower and slightly forward to stop clipping off the right edge.
+- Dragon Sword: lowered and centred slightly so the character holds it more naturally.
+- Flame Sovereign's Blade: nudged lower and slightly left/forward; its current Y-facing values and scale are retained.
+- Sledgehammer, Bat and Spear remain unchanged from v0.2.5.
+- No changes to textures, registry IDs, non-held transforms or combat balance.
+
+
+
 ## 0.2.5 — final per-weapon held-pose tuning
 
 - Dragon Sword and Machete held yaw rotated 180° so their blades face away from the player; both moved slightly forward and lower.

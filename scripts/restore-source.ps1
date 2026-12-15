@@ -33,7 +33,10 @@ if ($LASTEXITCODE -ne 0) { throw "v0.2.4 source patch failed." }
 $PatchScriptV025 = Join-Path $RepoRoot "patches/apply_v025_patch.py"
 python $PatchScriptV025 $ProjectDir
 if ($LASTEXITCODE -ne 0) { throw "v0.2.5 source patch failed." }
+$PatchScriptV026 = Join-Path $RepoRoot "patches/apply_v026_patch.py"
+python $PatchScriptV026 $ProjectDir
+if ($LASTEXITCODE -ne 0) { throw "v0.2.6 source patch failed." }
 python (Join-Path $ProjectDir "tools/validate_assets.py")
 if ($LASTEXITCODE -ne 0) { throw "Asset validation failed." }
 
-Write-Host "Gladiators v0.2.5 source restored to: $ProjectDir"
+Write-Host "Gladiators v0.2.6 source restored to: $ProjectDir"
