@@ -100,7 +100,7 @@ validator = validator.replace(
 wave_marker = '"EntityType.ZOMBIE"'
 if wave_marker not in validator:
     raise SystemExit("Arena validator wave marker was not found")
-economy_marker = '"Ravager", "copyAfterDeath"'
+economy_marker = '"Ravager", "Witch", "copyAfterDeath"'
 if economy_marker not in validator:
     raise SystemExit("Coin economy validator marker was not found")
 validator = validator.replace(
