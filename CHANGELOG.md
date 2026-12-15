@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.5 — final per-weapon held-pose tuning
+
+- Dragon Sword and Machete held yaw rotated 180° so their blades face away from the player; both moved slightly forward and lower.
+- Sledgehammer turned a small 8° to the right (mirrored for the left hand) and moved slightly forward.
+- Bat moved slightly forward and down without changing its orientation or scale.
+- Spear lengthened by 18% around the hand-grip pivot and increased moderately in held scale.
+- Flame Sovereign's Blade reversed another 180° from v0.2.4, shifted left/down/forward.
+- Non-held GUI/ground/item-frame transforms and all combat values remain unchanged.
+
+
+
 ## 0.2.4 — individual held-pose corrections
 
 - Restored the Bat to its original v0.2.2 pose and removed the v0.2.3 size/position changes.

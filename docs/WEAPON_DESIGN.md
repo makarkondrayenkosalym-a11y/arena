@@ -1,4 +1,4 @@
-# Gladiators — weapon design / v0.2.4
+# Gladiators — weapon design / v0.2.5
 
 ## Model and texture mapping
 
@@ -89,3 +89,17 @@ The v0.2.3 patch used one yaw-sign reversal for several weapons even though thei
 - Flame Sovereign's Blade: +90° Y rotation applied separately to each held display context. Non-held GUI/ground/fixed transforms remain unchanged.
 
 This is a geometry/display-transform correction only. It must still be inspected in Minecraft 1.20.1 Forge 47.2.0 before claiming the held poses are visually correct.
+
+
+## v0.2.5 held-pose tuning
+
+All changes apply only to first- and third-person held contexts, except the Spear's model geometry length. GUI, ground and item-frame presentations are preserved.
+
+- Dragon Sword: +180° Y yaw in all held contexts; first-person translation `[±1.13, 1.65, 1.42]`, third-person `[0, 1.7, 1.32]`.
+- Machete: +180° Y yaw; first-person translation `[±1.13, 2.85, 1.75]`, third-person `[0, 2.9, 1.45]`.
+- Sledgehammer: +8° yaw on right hand and -8° on left hand; held Z translation 1.2 first-person / 1.3 third-person.
+- Bat: unchanged yaw/scale; Y lowered to 2.95 first-person / 3.05 third-person; Z moved forward to 2.05 / 1.65.
+- Spear: geometry Y coordinates scaled 1.18× around Y=8 (span 33.04 units instead of 28); held scale 0.98 first-person / 1.02 third-person.
+- Flame Sovereign's Blade: another +180° Y yaw from v0.2.4; first-person translation `[±0.82, 2.7, 0.65]`; third-person X `-0.22` right hand / `+0.22` left hand, Y=2.75, Z=0.7.
+
+In the item transform, positive Z was reduced to move each item farther forward from the wielder. The new numbers are static pose tuning; confirm the visible blade direction and clipping in the actual game before treating them as final.

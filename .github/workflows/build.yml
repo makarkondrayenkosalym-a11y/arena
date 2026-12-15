@@ -30,6 +30,7 @@ jobs:
           test -f project/build.gradle
           test -f project/src/main/java/com/makarkondrayenkosalym/gladiators/GladiatorsMod.java
           python3 patches/apply_v024_patch.py project
+          python3 patches/apply_v025_patch.py project
           python3 project/tools/validate_assets.py
 
       - name: Set up Java 17
