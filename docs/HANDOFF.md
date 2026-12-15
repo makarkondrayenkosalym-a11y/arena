@@ -6,7 +6,7 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 
 - GitHub: https://github.com/makarkondrayenkosalym-a11y/arena
 - Default branch: main
-- Current version: 0.2.0
+- Current version: 0.2.1
 - Minecraft 1.20.1 / Forge 47.2.0 / Java 17
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
@@ -44,7 +44,7 @@ The sixth pair was uploaded 2026-12-15. The separate mechboss.png is byte-identi
 
 Runtime JSON model/texture files live under src/main/resources/assets/gladiators/. The helper tools/convert_blockbench_item.py converts simple cuboids and single-axis rotations while preserving per-face UVs. Keep source originals unchanged. The new boss sword model has 17 cuboids, including four single-axis rotated elements, scaled to fit vanilla item-model coordinates.
 
-## Current weapons in v0.2.0
+## Current weapons in v0.2.1
 
 | Item | Final damage | Attack speed | Durability | Special behavior |
 |---|---:|---:|---:|---|
@@ -101,3 +101,13 @@ The repository workflow unpacks the source archive, builds with Temurin Java 17 
 - Optional mob mods must not become hard dependencies.
 - Server-authoritative for waves, personal coins, damage and abilities.
 - Every handoff must state version, branch, commit/PR, changed files, build result, artifact path, runtime test status and remaining tasks.
+
+
+## v0.2.1 correction — 2026-12-15
+
+- The previous exporter copied Blockbench UV pixel values directly. Minecraft item JSON UVs always use a 0..16 square regardless of PNG resolution; 32×32 atlases therefore needed their UV edges scaled by 16/texture width and 16/texture height.
+- Rebuilt all six runtime model UVs from their original Blockbench face data. Original PNGs were preserved byte-for-byte; no repaint/resizing.
+- Enlarged Bat and Machete display transforms. Machete first-person Z cant changed from +25° to -25°, third-person cant tuned to -25°.
+- Updated tools/convert_blockbench_item.py for correct UV normalization and added tools/validate_assets.py. Run `python tools/validate_assets.py`; all six source/runtime model pairs pass.
+- No Java combat stats, weapon abilities, or damage logic changed.
+- CI build and in-game rendering still need verification for this patch. Compile green is not the same as visual runtime testing.
