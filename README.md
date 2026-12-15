@@ -1,22 +1,22 @@
 # Gladiators: Endless Arena
 
-**Current milestone:** v0.2.3 — outward weapon direction and grip-height correction  
+**Current milestone:** v0.2.4 — individual weapon pose corrections  
 **Minecraft:** 1.20.1 · **Forge:** 47.2.0 · **Java:** 17
 
 A standalone Forge mod with six custom 3D weapons. Arena selection, endless waves, lobby, personal coins and shop remain future milestones.
 
 ## Download
 
-- **[Download Gladiators-latest.jar](dist/Gladiators-latest.jar)** — v0.2.3, published from successful main-branch CI build #15.
-- [Source restore instructions](source/README.md) — restores the v0.2.2 archive, applies the v0.2.3 pose patch and runs the asset validator.
+- **[Download Gladiators-latest.jar](dist/Gladiators-latest.jar)** — v0.2.4, published after the successful main-branch CI build.
+- [Source restore instructions](source/README.md) — restores the unchanged v0.2.2 archive, applies the v0.2.4 pose patch and runs the asset validator.
 
-## v0.2.3 changes
+## v0.2.4 changes
 
-- Reversed the previous held Y-yaw correction for Bat, Machete, Chinese Dragon Sword, Spear and Sledgehammer in first-/third-person and left-/right-hand contexts. The striking side is oriented away from the wielder.
-- Lowered Bat slightly and made it a little larger.
-- Lowered Machete and Chinese Dragon Sword slightly so the handles sit closer to the hand.
-- Lengthened the Spear a further 25% around the shaft grip point and increased its held scale.
-- Left Flame Sovereign's Blade transforms untouched, as previously requested.
+- Bat restored exactly to its v0.2.2 held pose; no enlargement or extra position change.
+- Machete, Spear and Sledgehammer restored to their original v0.2.2 held yaw rather than applying the blanket v0.2.3 yaw reversal.
+- Spear restored to its v0.2.2 length and held scale. The extra 25% stretch from v0.2.3 is removed to prevent screen clipping.
+- Dragon Sword keeps the original v0.2.2 model and facing direction, with its held position lowered further in first- and third-person.
+- Flame Sovereign's Blade receives a separate +90-degree Y rotation in held contexts. GUI, ground and item-frame presentations are not changed.
 - No weapon damage values or ability timings changed from v0.2.2.
 
 ## Weapon balance (unchanged from v0.2.2)
@@ -34,12 +34,12 @@ These are final attack attribute totals including vanilla base values. In-game c
 
 ## Verification
 
-- [GitHub Actions build #15](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49605354023) succeeded on `main`.
-- [PR #3](https://github.com/makarkondrayenkosalym-a11y/arena/pull/3) merged as `7a921834292609be5afb6ccb6044e299afacf2f5`.
-- Published JAR: 32,593 bytes; SHA-256 `dc014e7c6fea6508c65e900b5da587274360881a29fc865490975bd6a6cd79b2`.
-- JAR metadata reports version 0.2.3; it includes all six item models, six textures, both locale files and the server-side bleed handler.
-- All six model UVs remain in the valid Minecraft 0..16 range; the v0.2.3 pose validator passed in CI.
-- **Not yet runtime-tested in Minecraft.** Final held direction, hand contact and multiplayer combat still need playtesting.
+The v0.2.4 build is being validated by GitHub Actions. The release JAR link above is updated automatically after a successful merge to main.
+
+- The source archive remains SHA-256 verified before extraction.
+- CI runs the asset/UV validator before compiling with Java 17 and Gradle 8.5.
+- The six source Blockbench models and PNG textures remain unchanged.
+- Actual first-person and F5 appearance still requires a live Minecraft 1.20.1 Forge 47.2.0 check.
 
 ## Continuation notes
 
@@ -48,6 +48,6 @@ These are final attack attribute totals including vanilla base values. In-game c
 - [Test plan](docs/TEST_PLAN.md)
 - [Changelog](CHANGELOG.md)
 - [Source restore instructions](source/README.md)
-- [v0.2.3 patch script](patches/apply_v023_patch.py)
+- [v0.2.4 patch script](patches/apply_v024_patch.py)
 
-Original user-provided `.bbmodel` files and PNGs remain byte-for-byte unchanged. Item registry IDs are preserved.
+Item registry IDs are preserved.
