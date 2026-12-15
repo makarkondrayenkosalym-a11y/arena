@@ -50,7 +50,35 @@ if old_reward in events:
     events = events.replace(old_reward, new_reward, 1)
 elif "Главарь 20-й волны побеждён!" not in events:
     raise SystemExit("Coin reward hook was not found for the wave-20 boss reward")
+
 events_path.write_text(events, encoding="utf-8")
+
+# Count all hostile mob families, not only Monster subclasses. In particular,
+# Phantom is an Enemy/FlyingMob and must decrement the wave counter on death.
+old_monster_import = "import net.minecraft.world.entity.monster.Monster\n"
+new_hostile_check = (
+    "if (!(event.getEntity() instanceof net.minecraft.world.entity.Mob monster) "
+    "|| !(monster instanceof net.minecraft.world.entity.monster.Enemy)) return;"
+)
+old_hostile_check = "if (!(event.getEntity() instanceof Monster monster)) return;"
+if old_monster_import in events:
+    events = events.replace(old_monster_import, "", 1)
+if old_hostile_check in events:
+    events = events.replace(old_hostile_check, new_hostile_check, 1)
+elif new_hostile_check not in events:
+    raise SystemExit("Could not upgrade death handling to all hostile mobs")
+events_path.write_text(events, encoding="utf-8")
+
+economy_path = root / "src/main/java/com/makarkondrayenkosalym/gladiators/economy/CoinEconomy.java"
+economy = economy_path.read_text(encoding="utf-8")
+old_signature = "public static int rewardFor(Monster monster)"
+new_signature = "public static int rewardFor(net.minecraft.world.entity.LivingEntity monster)"
+if old_signature in economy:
+    economy = economy.replace(old_signature, new_signature, 1)
+elif new_signature not in economy:
+    raise SystemExit("Could not widen kill reward method to LivingEntity")
+economy_path.write_text(economy, encoding="utf-8")
+
 
 validator_path = root / "tools/validate_arena_features.py"
 validator = validator_path.read_text(encoding="utf-8")
@@ -66,12 +94,20 @@ if events_marker not in validator:
     raise SystemExit("Arena validator event marker was not found")
 validator = validator.replace(
     events_marker,
-    events_marker + ', "Главарь 20-й волны побеждён!", "WAVE_NUMBER_TAG"',
+    events_marker + ', "Главарь 20-й волны побеждён!", "WAVE_NUMBER_TAG", "Enemy"',
     1
 )
 wave_marker = '"EntityType.ZOMBIE"'
 if wave_marker not in validator:
     raise SystemExit("Arena validator wave marker was not found")
+economy_marker = '"Ravager", "copyAfterDeath"'
+if economy_marker not in validator:
+    raise SystemExit("Coin economy validator marker was not found")
+validator = validator.replace(
+    economy_marker,
+    economy_marker + ', "LivingEntity", "Phantom", "Slime"',
+    1
+)
 validator = validator.replace(
     wave_marker,
     '"safeDistance = Math.min(36.0D", ' + wave_marker,
