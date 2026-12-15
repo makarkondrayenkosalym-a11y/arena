@@ -24,10 +24,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p project
-          cat source/archive.b64.part-* | base64 --decode > "$RUNNER_TEMP/Gladiators-Source-v0.2.0.tar.xz"
-          tar -xJf "$RUNNER_TEMP/Gladiators-Source-v0.2.0.tar.xz" -C project
+          cat source/archive.b64.part-* | base64 --decode > "$RUNNER_TEMP/Gladiators-Source-v0.2.1.tar.xz"
+          echo "b522e575ba913dde86a6716016a2a085a435aeba580d13464132fa293c9d5d03  $RUNNER_TEMP/Gladiators-Source-v0.2.1.tar.xz" | sha256sum --check
+          tar -xJf "$RUNNER_TEMP/Gladiators-Source-v0.2.1.tar.xz" -C project
           test -f project/build.gradle
           test -f project/src/main/java/com/makarkondrayenkosalym/gladiators/GladiatorsMod.java
+          python3 project/tools/validate_assets.py
 
       - name: Set up Java 17
         uses: actions/setup-java@v4

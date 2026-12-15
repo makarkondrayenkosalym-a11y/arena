@@ -3,11 +3,11 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = Get-Location
 $SourceDir = Join-Path $RepoRoot "source"
 $ProjectDir = Join-Path $RepoRoot "project"
-$ArchivePath = Join-Path $env:TEMP "Gladiators-Source-v0.2.0.tar.xz"
+$ArchivePath = Join-Path $env:TEMP "Gladiators-Source-v0.2.1.tar.xz"
 
 $Parts = Get-ChildItem -Path (Join-Path $SourceDir "archive.b64.part-*") -File | Sort-Object Name
-if ($Parts.Count -ne 7) {
-    throw "Expected 7 archive segments (aa through ag), found $($Parts.Count)."
+if ($Parts.Count -ne 9) {
+    throw "Expected 9 archive segments (aa through ai), found $($Parts.Count)."
 }
 
 $Builder = [System.Text.StringBuilder]::new()
