@@ -41,7 +41,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gladiators-source-snapshot-${{ github.sha }}
-          path: project/
+          path: |
+            project/
+            patches/user_assets/
           retention-days: 7
 
       - name: Set up Java 17
