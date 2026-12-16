@@ -1,18 +1,18 @@
 # Gladiators: Endless Arena
 
-**Current milestone:** v0.3.0 — arena selection, endless waves, personal coins and shop  
+**Current milestone:** v0.4.0 — arena selection, endless waves, personal coins and shop  
 **Minecraft:** 1.20.1 · **Forge:** 47.2.0 · **Java:** 17
 
 The mod now has its first playable arena loop built around the existing six custom weapons. Arena setup and wave control are server-side; each player has a separate persistent coin balance.
 
-## What is in v0.3.0
+## What is in v0.4.0
 
 - Special **Arena Axe**: right-click one block for corner 1, left-click the opposite block for corner 2. Area is saved in the world; minimum 8×8, maximum 256×256, in one dimension. Particle outline appears after selection.
 - Commands to inspect, clear, start and stop the arena.
 - Endless server-side wave manager. First 20 waves use vanilla hostile mobs; later waves continue with a tougher mixed roster.
 - Increasing enemy count, health/damage, armour and movement speed. Fast zombies appear from wave 4; armoured zombies from wave 8. Wave 10 introduces a witch elite, wave 15 a Ravager elite, and wave 20 a Ravager boss.
 - Personal coins: start with 20, earn coins for kills according to mob danger and get a separate payout for every participant who is online when a wave is completed.
-- 12-offer shop with melee weapons, bow/ammunition, shield, chainmail, food and golden apple.
+- 14-offer shop with melee weapons, bow/ammunition, shield, chainmail, food and golden apple.
 - Defeating the wave-20 Ravager boss grants the unique Flame Sovereign's Blade. It is intentionally not sold in the regular shop.
 - Creeper and other explosion block damage is suppressed inside the selected arena; entity damage still applies.
 
@@ -42,7 +42,7 @@ The mod now has its first playable arena loop built around the existing six cust
 
 ## Economy and shop
 
-A player entering the arena receives a starter Bat renamed **Дубинка** and 20 starting coins (once per player). Coins persist through death and are never pooled.
+A newly initialized player receives a weak Fork and 20 starting coins (once per player); players who already received the earlier club keep it. Coins persist through death and are never pooled.
 
 | Reward / item | Coins |
 |---|---:|
@@ -67,7 +67,7 @@ A player entering the arena receives a starter Bat renamed **Дубинка** an
 | Shield | 45 |
 | 16 Arrows | 10 |
 | 4 Cooked Beef | 12 |
-| Golden Apple | 80 |
+| Golden Apple | 80 |\n| Fork | 4 |\n| Blood Emerald Axe | 260 |
 
 ## First 20 waves
 

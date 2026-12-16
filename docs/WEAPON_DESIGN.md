@@ -1,4 +1,4 @@
-# Gladiators — weapon and arena systems / v0.3.0
+# Gladiators — weapon and arena systems / v0.4.0
 
 ## Model and texture mapping
 
@@ -10,6 +10,8 @@
 | Bat | `bita.bbmodel` | `bita.png` | `bat.json` | `bat.png` |
 | Spear | `kope.bbmodel` | `kope.png` | `spear.json` | `spear.png` |
 | Flame Sovereign's Blade | `mechboss.bbmodel` | `mechboss.png` | `flame_boss_sword.json` | `flame_boss_sword.png` |
+| Blood Emerald Axe (`blood_emerald_axe`) | `topor.bbmodel` | `topor.png` | `blood_emerald_axe.json` | `blood_emerald_axe.png` |
+| Fork (`fork`) | `vilka.bbmodel` | `vilka.png` | `fork.json` | `fork.png` |
 
 Original model and texture source files stay in `docs/models/source/`; no original PNG is painted, resized or replaced. Runtime texture PNGs remain byte-identical copies.
 
@@ -146,3 +148,4 @@ Static checks confirm the requested model-transform values. A running Minecraft 
 
 ### Not implemented in this milestone
 No lobby/ready-up, spectator-on-death or respawn-next-wave loop, shop keybind, configurable prices, multiple arenas, custom spawn points or optional third-party mob integrations yet. Actual single-player, dedicated-server and multiplayer runtime tests remain necessary.
+\n\n## v0.4.0 user weapons\n\n| Item | Damage | Attack speed | Durability | Ability |\n|---|---:|---:|---:|---|\n| Fork | 2.6 | 2.40 | 110 | Very weak free starter; intentionally no extra damage or crowd-control. |\n| Blood Emerald Axe | 11.0 | 0.85 | 2,100 | Every third landed hit applies 4 seconds of bleeding (0.65 damage/sec). Right-click forward cleave: 5.5 damage, at most four hostile non-player/non-allied targets, brief Slowness/knockback, 14-second cooldown. |\n\nThe axe has more damage per strike than a vanilla diamond axe, but its slower swing keeps its sustained damage restrained. Its new held aura uses crimson dust and emerald particles. The original topor/vilka Blockbench sources and PNGs are kept byte-identical; UVs are converted by the existing 0..16 converter.\n
