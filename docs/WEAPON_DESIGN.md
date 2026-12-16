@@ -146,6 +146,22 @@ Static checks confirm the requested model-transform values. A running Minecraft 
 - Shop contains 12 offers. It is opened with `/gladiators shop`; every purchase is checked and charged on the server. Flame Sovereign's Blade is deliberately not sold.
 - Admin test command: `/gladiators givecoins <player> <amount>`.
 
-### Not implemented in this milestone
-No lobby/ready-up, spectator-on-death or respawn-next-wave loop, shop keybind, configurable prices, multiple arenas, custom spawn points or optional third-party mob integrations yet. Actual single-player, dedicated-server and multiplayer runtime tests remain necessary.
-\n\n## v0.4.0 user weapons\n\n| Item | Damage | Attack speed | Durability | Ability |\n|---|---:|---:|---:|---|\n| Fork | 2.6 | 2.40 | 110 | Very weak free starter; intentionally no extra damage or crowd-control. |\n| Blood Emerald Axe | 11.0 | 0.85 | 2,100 | Every third landed hit applies 4 seconds of bleeding (0.65 damage/sec). Right-click forward cleave: 5.5 damage, at most four hostile non-player/non-allied targets, brief Slowness/knockback, 14-second cooldown. |\n\nThe axe has more damage per strike than a vanilla diamond axe, but its slower swing keeps its sustained damage restrained. Its new held aura uses crimson dust and emerald particles. The original topor/vilka Blockbench sources and PNGs are kept byte-identical; UVs are converted by the existing 0..16 converter.\n\n\n## v0.4.1 axe and fork held-pose tuning\n\n- Blood Emerald Axe: first-person Y translation lowered from 2.55 to 1.80, scale increased from 0.92 to 1.02; third-person Y from 2.85 to 2.10, scale from 0.98 to 1.06.\n- Fork: first-person Y from 2.35 to 1.55; third-person Y from 2.60 to 1.90. Scale is unchanged.\n- Both hand sides are adjusted consistently. GUI, ground and fixed transforms remain unchanged. These values still need visual confirmation in Minecraft 1.20.1 (first-person and F5).\n
+### Remaining limitations after v0.4.1
+No lobby/ready-up, multiple-arena manager, configurable prices, custom arena-height boundary or optional third-party mob integrations yet. The v0.4.1 spectator return, custom mob entrances and rebindable shop key have been implemented but still require live single-player, dedicated-server and multiplayer runtime tests.
+
+
+## v0.4.0 user weapons
+
+| Item | Damage | Attack speed | Durability | Ability |
+|---|---:|---:|---:|---|
+| Fork | 2.6 | 2.40 | 110 | Very weak free starter; intentionally no extra damage or crowd-control. |
+| Blood Emerald Axe | 11.0 | 0.85 | 2,100 | Every third landed hit applies 4 seconds of bleeding (0.65 damage/sec). Right-click forward cleave: 5.5 damage, at most four hostile non-player/non-allied targets, brief Slowness/knockback, 14-second cooldown. |
+
+The axe has more damage per strike than a vanilla diamond axe, but its slower swing keeps its sustained damage restrained. Its new held aura uses crimson dust and emerald particles. The original topor/vilka Blockbench sources and PNGs are kept byte-identical; UVs are converted by the existing 0..16 converter.
+
+
+## v0.4.1 axe and fork held-pose tuning
+
+- Blood Emerald Axe: first-person Y translation lowered from 2.55 to 1.80, scale increased from 0.92 to 1.02; third-person Y from 2.85 to 2.10, scale from 0.98 to 1.06.
+- Fork: first-person Y from 2.35 to 1.55; third-person Y from 2.60 to 1.90. Scale is unchanged.
+- Both hand sides are adjusted consistently. GUI, ground and fixed transforms remain unchanged. These values still need visual confirmation in Minecraft 1.20.1 (first-person and F5).
