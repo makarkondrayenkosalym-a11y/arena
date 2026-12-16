@@ -38,4 +38,26 @@ for relative in (
     java_source = java_source.replace("GameType.getById(", "GameType.byId(")
     java_file.write_text(java_source, encoding="utf-8")
 
+# Remove the superseded inline full-team-wipe branch; keep the helper-based branch.
+wave_manager = root / "src/main/java/com/makarkondrayenkosalym/gladiators/arena/ArenaWaveManager.java"
+wave_source = wave_manager.read_text(encoding="utf-8")
+redundant_wipe_block = """        if (alive > 0 && inside.isEmpty() && allOnlineParticipantsEliminated(server, data)) {
+            int wipeTicks = data.getEmptyMobTicks() + 20;
+            data.setEmptyMobTicks(wipeTicks);
+            if (wipeTicks >= TEAM_WIPE_TICKS) {
+                stopMobs(level, data);
+                data.retryCurrentWave(INTERMISSION_TICKS);
+                broadcastParticipants(server, data, Component.literal(
+                        "Вся команда выбыла! Волна " + data.getCurrentWave() + " будет повторена через 10 секунд.")
+                        .withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+            }
+            return;
+        }
+"""
+if redundant_wipe_block in wave_source:
+    wave_source = wave_source.replace(redundant_wipe_block, "", 1)
+if wave_source.count("if (alive > 0 && inside.isEmpty() && allOnlineParticipantsEliminated(server, data))") != 1:
+    raise SystemExit("Expected exactly one full-team-wipe branch after cleanup")
+wave_manager.write_text(wave_source, encoding="utf-8")
+
 print("Applied v0.4.2 validator persistence fix")
