@@ -63,6 +63,14 @@ wave_file = root / "src/main/java/com/makarkondrayenkosalym/gladiators/arena/Are
 if not wave_file.is_file():
     raise SystemExit("Missing ArenaWaveManager.java")
 wave = wave_file.read_text(encoding="utf-8")
+package_decl = "package com.makarkondrayenkosalym.gladiators.arena;"
+if package_decl not in wave:
+    raise SystemExit("Cannot find ArenaWaveManager package declaration")
+wave = wave.replace(
+    package_decl,
+    package_decl + "\n\nimport net.minecraft.world.entity.EntityType;\nimport net.minecraft.world.level.block.state.BlockState;",
+    1,
+)
 
 start_next_wave = r"""    private static void startNextWave(MinecraftServer server, ServerLevel level, ArenaSavedData data) {
         reviveSpectatorParticipants(server, level, data);
