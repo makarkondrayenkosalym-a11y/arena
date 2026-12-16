@@ -282,12 +282,11 @@ The root workflow verifies the archive SHA, restores the Forge project, runs `to
 
 1. Test the six models in inventory, hotbar, GUI, ground, fixed, first-person and third-person, both hands. Adjust display transforms only after inspecting the actual game render.
 2. Test combat balance and multiplayer synchronization; verify no duplicate hits from Flame Wave and no player/allied friendly fire.
-3. Implement Arena Wand region selection with saved world data.
-4. Add lobby, ready state, spawn points, shop and spectator locations.
-5. Implement endless wave director, intermission, personal coins, shop keybind, spectator-on-death and respawn next wave.
-6. Add optional integrations for the four user-selected mob mods, with a whitelist and graceful absence handling.
-7. Add pricing, recipes and economy only after a separate balancing discussion.
-8. Add boss encounters/rewards, more user models, records/achievements and optional custom skeletal animations.
+3. Add a lobby/ready-up flow and support for multiple arenas.
+4. Add optional integrations for the user-selected mob mods, with a whitelist and graceful absence handling.
+5. Add configurable arena height, boss-only block destruction and an admin price/config editor.
+6. Expand boss encounters/rewards, records/achievements and optional custom skeletal animations.
+7. Test 2–4 players on a dedicated Forge server, including death/return flow and spectators changing dimensions.
 
 ## Development rules
 
@@ -316,4 +315,16 @@ The root workflow verifies the archive SHA, restores the Forge project, runs `to
 - `src/main/java/com/makarkondrayenkosalym/gladiators/registry/ModItems.java`: stable registry IDs.
 - `src/main/resources/assets/gladiators/models/item/*.json`: geometry, grip pivots and per-context display transforms.
 - `src/main/resources/assets/gladiators/lang/ru_ru.json` and `en_us.json`: Chinese Dragon Sword name and ability tooltips.
-\n\n## v0.4.1 implementation — PR #9\n\n- `ArenaSavedData`: stores up to 16 mob entrances and a spectator viewpoint in world SavedData. Changing or clearing the arena clears these markers.\n- `ArenaEvents`: rejects LMB before RMB, shows border and markers, sends eliminated participants to spectator mode in the arena dimension.\n- `ArenaCommands`: `arena show`, `addspawn`, `clearspawns`, `setspectator`, expanded `info/help`; shop is intermission-gated.\n- `ArenaWaveManager`: uses custom entrances first with a fallback inside the X/Z rectangle; spectators return with full health/food when the next wave starts.\n- `ShopMenu` / `ShopScreen`: three categories, server-validated purchases and all 14 offers. Rebindable default B shop key.\n- `ShopKeybinds` / `ShopKeybindTickHandler`: sends the standard server shop command.\n- Blood Emerald Axe: first-person Y=1.80, scale=1.02; third-person Y=2.10, scale=1.06. Fork: first-person Y=1.55; third-person Y=1.90. GUI/ground/fixed transforms retained.\n- The v0.4.1 source patch is applied after v0.4.0 from the existing verified source archive; original source `.bbmodel` and PNG assets remain unchanged.\n- Live Forge client/server and multiplayer tests are still required.\n
+
+
+## v0.4.1 implementation — PR #9
+
+- `ArenaSavedData`: stores up to 16 mob entrances and a spectator viewpoint in world SavedData. Changing or clearing the arena clears these markers.
+- `ArenaEvents`: rejects LMB before RMB, shows border and markers, sends eliminated participants to spectator mode in the arena dimension.
+- `ArenaCommands`: `arena show`, `addspawn`, `clearspawns`, `setspectator`, expanded `info/help`; shop is intermission-gated.
+- `ArenaWaveManager`: uses custom entrances first with a fallback inside the X/Z rectangle; spectators return with full health/food when the next wave starts.
+- `ShopMenu` / `ShopScreen`: three categories, server-validated purchases and all 14 offers. Rebindable default B shop key.
+- `ShopKeybinds` / `ShopKeybindTickHandler`: sends the standard server shop command.
+- Blood Emerald Axe: first-person Y=1.80, scale=1.02; third-person Y=2.10, scale=1.06. Fork: first-person Y=1.55; third-person Y=1.90. GUI/ground/fixed transforms retained.
+- The v0.4.1 source patch is applied after v0.4.0 from the existing verified source archive; original source `.bbmodel` and PNG assets remain unchanged.
+- Live Forge client/server and multiplayer tests are still required.
