@@ -270,15 +270,48 @@ menu_file = root / "src/main/java/com/makarkondrayenkosalym/gladiators/menu/Shop
 if not menu_file.is_file():
     raise SystemExit("Missing ShopMenu.java")
 menu = menu_file.read_text(encoding="utf-8")
-tab_pattern = re.compile(
-    r"new Slot\(\s*tabInventory\s*,\s*(\w+)\s*,\s*8\s*,\s*\1\s*\*\s*55\s*\+\s*25\s*\)"
+marker = "new Slot(tabInventory"
+start_slot = menu.find(marker)
+if start_slot < 0:
+    raise SystemExit("Cannot find the tab inventory slot constructor")
+open_paren = menu.find("(", start_slot)
+depth = 0
+close_paren = -1
+for position in range(open_paren, len(menu)):
+    if menu[position] == "(":
+        depth += 1
+    elif menu[position] == ")":
+        depth -= 1
+        if depth == 0:
+            close_paren = position
+            break
+if close_paren < 0:
+    raise SystemExit("Cannot parse tab inventory slot constructor")
+argument_text = menu[open_paren + 1:close_paren]
+arguments = []
+current = []
+nested = 0
+for character in argument_text:
+    if character == "," and nested == 0:
+        arguments.append("".join(current).strip())
+        current = []
+        continue
+    if character == "(":
+        nested += 1
+    elif character == ")":
+        nested -= 1
+    current.append(character)
+arguments.append("".join(current).strip())
+if len(arguments) != 4:
+    raise SystemExit(f"Unexpected tab slot constructor arguments: {arguments}")
+index_expression = arguments[1]
+fixed_constructor = (
+    "new Slot(" + arguments[0] + ", " + index_expression
+    + ", 8 + " + index_expression + " * 55, 25)"
 )
-menu, tab_count = tab_pattern.subn(
-    lambda m: f"new Slot(tabInventory, {m.group(1)}, 8 + {m.group(1)} * 55, 25)",
-    menu,
-)
-if tab_count != 1:
-    raise SystemExit(f"Expected one vertically misplaced tab-slot layout, fixed {tab_count}")
+menu = menu[:start_slot] + fixed_constructor + menu[close_paren + 1:]
+if "8 + " + index_expression + " * 55, 25" not in menu:
+    raise SystemExit("Failed to align horizontal tab click targets")
 menu_file.write_text(menu, encoding="utf-8")
 
 # 5) Rebuild the B shop screen: clear hierarchy, visible category states,
