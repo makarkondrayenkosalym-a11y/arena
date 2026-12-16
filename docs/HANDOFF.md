@@ -6,12 +6,12 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 
 - GitHub: https://github.com/makarkondrayenkosalym-a11y/arena
 - Default branch: main
-- Current version: 0.3.0 (PR #7: https://github.com/makarkondrayenkosalym-a11y/arena/pull/7)
+- Current version: 0.4.0 (PR #8: https://github.com/makarkondrayenkosalym-a11y/arena/pull/8; merged commit 2cf3a4f6f6e0b5d1adc1cd582d6f6f8f27b096b0)
 - Minecraft 1.20.1 / Forge 47.2.0 / Java 17
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: first playable arena/waves/economy/shop core; lobby and full match lifecycle remain future work.
-- Latest JAR: `dist/Gladiators-latest.jar` (v0.3.0), published after successful main-branch build #49622190059.
+- Latest JAR: `dist/Gladiators-latest.jar` (v0.4.0), published after successful main-branch build #49731818698; versioned copy: `dist/Gladiators-2cf3a4f.jar`; 81,620 bytes; SHA-256 `7ad75fcaf928666e73f83bab7d8c717ec2d06101845b551a356e9dd5709527e7`.
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
 - v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`
 - v0.2.2 JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`

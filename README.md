@@ -100,6 +100,14 @@ Wave size is `min(32, 4 + wave + min(6, 2 × (players - 1)))`. Mob health, damag
 - The shop is a command-opened screen; no category tabs, config GUI or admin price editor yet.
 - Actual Forge compilation and automated model/feature checks run in GitHub Actions. A live Minecraft single-player, dedicated-server and multiplayer playtest is still required.
 
+## Latest build — v0.4.0
+
+- PR #8 merged into main as 2cf3a4f6f6e0b5d1adc1cd582d6f6f8f27b096b0.
+- Main-branch GitHub Actions run #49731818698 succeeded: source restore, both validators, Forge 1.20.1 / Forge 47.2.0 / Java 17 compilation and JAR publication.
+- Published files: dist/Gladiators-latest.jar and dist/Gladiators-2cf3a4f.jar.
+- JAR metadata: mod ID gladiators, version 0.4.0; size 81,620 bytes; SHA-256 7ad75fcaf928666e73f83bab7d8c717ec2d06101845b551a356e9dd5709527e7.
+- Both user-designed models and both exact PNG textures are present in the JAR. Live first-person/F5 posing and multiplayer gameplay still require in-game testing.
+
 ## Build verification
 
 - [PR #7](https://github.com/makarkondrayenkosalym-a11y/arena/pull/7) merged to `main` as `5a1780db303b274ac6184f53b6e5433079b99193`.
