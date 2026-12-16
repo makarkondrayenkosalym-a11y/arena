@@ -13,7 +13,7 @@ model_dir = root / "src/main/resources/assets/gladiators/models/item"
 POSES = {
     "fork": {
         "firstperson_righthand": (1.55, 1.04),
-        "firstperson_lefthand": (-1.13, 1.04),
+        "firstperson_lefthand": (1.55, 1.04),
         "thirdperson_righthand": (1.90, 1.02),
         "thirdperson_lefthand": (1.90, 1.02),
     },
