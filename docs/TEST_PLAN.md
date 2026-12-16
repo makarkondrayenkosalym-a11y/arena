@@ -6,14 +6,14 @@
 - [x] Restore the v0.3.0 arena/economy/shop feature bundle.
 - [x] Apply compact-arena spawn-distance and wave-20 boss reward follow-up patch.
 - [x] Existing six weapon models, source PNGs, UVs and held transforms still pass `tools/validate_assets.py`.
-- [x] `tools/validate_arena_features.py` checks saved arena data, axe selection, commands, wave roster, persistent personal coins, shop and menu registration.
+- [x] `tools/validate_arena_features.py` checks saved arena data, wave roster, personal economy/shop, death/reconnect recovery, full-team wipe, player return point and Creative tab placement.
 - [x] Original custom weapon item IDs and textures are preserved.
 
 ## Build and packaged mod
 
-- [x] GitHub Actions PR #7 build succeeds with Java 17 / Gradle 8.5 (run #49621600409).
-- [x] GitHub Actions main build #49622190059 succeeds and publishes `dist/Gladiators-latest.jar` and `dist/Gladiators-5a1780d.jar`.
-- [x] Main-branch JAR reports version 0.3.0 and contains all six original weapon models/textures, the Arena Axe model and arena/shop classes (72,397 bytes; SHA-256 in HANDOFF).
+- [x] GitHub Actions PR #10 build #49739051891 succeeds with Java 17 / Gradle 8.5 / Forge 1.20.1.
+- [x] GitHub Actions main build #49739203111 succeeds and publishes `dist/Gladiators-latest.jar` and `dist/Gladiators-bf5269f.jar`.
+- [x] Main-branch JAR reports version 0.4.2; size 96,109 bytes; SHA-256 `3093f5df33bc72731d6952850ee3924c76b0f0804ba522bb078c9e4effc4d1d6`.
 - [ ] Dedicated Forge 1.20.1 server starts and registers the menu/items/commands and key mapping.
 
 ## Arena selection / commands — runtime
