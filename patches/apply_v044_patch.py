@@ -435,7 +435,7 @@ if validator_version_count != 1:
     raise SystemExit("Could not bump arena validator version to 0.4.4")
 if "v0.4.4 reliable spawn and shop UI checks" not in checks:
     checks += """
-\\n# v0.4.4 reliable spawn and shop UI checks
+# v0.4.4 reliable spawn and shop UI checks
 wave_source = (JAVA / "arena/ArenaWaveManager.java").read_text(encoding="utf-8")
 find_spawn_source = wave_source.split("private static BlockPos findSpawnPosition(", 1)[1].split(
     "private static boolean hasSafeMobSpawnSpace(", 1
