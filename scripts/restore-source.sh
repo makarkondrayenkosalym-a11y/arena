@@ -11,7 +11,8 @@ python3 patches/apply_v026_patch.py project
 python3 patches/apply_v030_patch.py project
 python3 patches/apply_v030a_patch.py project
 python3 patches/apply_v040_patch.py project .
+python3 patches/apply_v041_patch.py project
 python3 project/tools/validate_assets.py
 python3 project/tools/validate_arena_features.py
 
-echo "Gladiators v0.4.0 source restored to: ./project/"
+echo "Gladiators v0.4.1 source restored to: ./project/"
