@@ -1,29 +1,29 @@
 # Gladiators: Endless Arena
 
-**Current milestone:** v0.4.0 — arena selection, endless waves, personal coins and shop  
+**Development version:** v0.4.1 — arena setup, wave return flow, categorized shop and held-weapon tuning
 **Minecraft:** 1.20.1 · **Forge:** 47.2.0 · **Java:** 17
 
-The mod now has its first playable arena loop built around the existing six custom weapons. Arena setup and wave control are server-side; each player has a separate persistent coin balance.
+The mod is a server-authoritative endless arena mode with personal coins, custom melee weapons and wave progression.
 
-## What is in v0.4.0
+## v0.4.1 features
 
-- Special **Arena Axe**: right-click one block for corner 1, left-click the opposite block for corner 2. Area is saved in the world; minimum 8×8, maximum 256×256, in one dimension. Particle outline appears after selection.
-- Commands to inspect, clear, start and stop the arena.
-- Endless server-side wave manager. First 20 waves use vanilla hostile mobs; later waves continue with a tougher mixed roster.
-- Increasing enemy count, health/damage, armour and movement speed. Fast zombies appear from wave 4; armoured zombies from wave 8. Wave 10 introduces a witch elite, wave 15 a Ravager elite, and wave 20 a Ravager boss.
-- Personal coins: start with 20, earn coins for kills according to mob danger and get a separate payout for every participant who is online when a wave is completed.
-- 14-offer shop with melee weapons, bow/ammunition, shield, chainmail, food and golden apple.
-- Defeating the wave-20 Ravager boss grants the unique Flame Sovereign's Blade. It is intentionally not sold in the regular shop.
-- Creeper and other explosion block damage is suppressed inside the selected arena; entity damage still applies.
+- **Arena selection:** use the Arena Axe. Right-click the first corner, then left-click the opposite corner. Left-click before the first right-click is rejected. The saved region is a horizontal X/Z rectangle, 8×8 to 256×256 blocks, in one dimension.
+- **Persistent arena markers:** save up to 16 mob entrances and one spectator viewpoint. The wave director prefers the marked entrances and falls back to safe positions inside the arena if the custom points are obstructed or too close to players.
+- **Endless waves:** the first 20 waves have authored enemy mixes and elite/boss milestones; later waves continue with a tougher mixed roster.
+- **Personal economy:** players start with 20 coins and receive their own rewards for kills and wave completion. Balances persist through death.
+- **Three-tab shop:** Weapons, Armor and Supplies. Press **B** by default between waves; rebind it in Options → Controls. Purchases are checked and charged on the server.
+- **Death flow:** a participant who dies during an active wave becomes a spectator at the configured viewing point (or an elevated default position). They return at the next wave with full health and food.
+- Arena explosions can still damage entities but do not destroy blocks inside the selected footprint.
 
-## Install / setup
+## Install and configure an arena
 
-1. Install Minecraft 1.20.1, Forge 47.2.0 and Java 17.
-2. Put `Gladiators-latest.jar` in the server/client `mods` folder. All players joining a modded server need the mod.
-3. In-game as an operator, run `/gladiators wand`.
-4. Hold the Arena Axe. Right-click a block for the first corner; left-click the opposite corner. Choose both corners in the same dimension.
-5. Check the selection with `/gladiators arena info`.
-6. Stand inside the selected area and run `/gladiators start`.
+1. Install Minecraft 1.20.1, Forge 47.2.0 and Java 17. Put `Gladiators-latest.jar` in the `mods` folder on both server and clients.
+2. As an operator, run `/gladiators wand` and take the Arena Axe.
+3. Right-click a block in one corner of the arena. Then left-click a block at the opposite corner. Both corners must be in the same dimension. The area is measured in X/Z; there is no configured vertical height limit.
+4. Run `/gladiators arena info` to check the size. Run `/gladiators arena show` to display the border and saved markers with particles.
+5. To choose enemy entrances, stand at each desired entrance inside the selected rectangle and run `/gladiators arena addspawn`. Repeat up to 16 times. Mobs appear around these points with a small random spread. Use `/gladiators arena clearspawns` to remove them all.
+6. To choose the spectator viewpoint, stand at the balcony or viewing platform and run `/gladiators arena setspectator`.
+7. Stand inside the arena and run `/gladiators start` to begin wave 1.
 
 ## Commands
 
@@ -31,20 +31,25 @@ The mod now has its first playable arena loop built around the existing six cust
 |---|---|
 | `/gladiators help` | Show help |
 | `/gladiators wand` | Give the Arena Axe (operator) |
-| `/gladiators arena info` | Show dimensions and size (operator) |
-| `/gladiators arena clear` | Stop and clear the selection (operator) |
+| `/gladiators arena info` | Show region bounds, mob entrances and spectator point |
+| `/gladiators arena show` | Show border and markers with particles |
+| `/gladiators arena addspawn` | Add a mob entrance at your position (inside the arena), up to 16 |
+| `/gladiators arena clearspawns` | Remove all custom mob entrances |
+| `/gladiators arena setspectator` | Save the spectator viewpoint at your position |
+| `/gladiators arena clear` | Stop the arena and clear the selection and its markers |
 | `/gladiators start` | Start wave 1 (operator; an active player must be inside) |
-| `/gladiators stop` | Stop and remove current wave mobs (operator) |
+| `/gladiators stop` | Stop waves and remove tracked wave mobs |
 | `/gladiators status` | Show arena state |
-| `/gladiators shop` | Open the shop |
+| `/gladiators shop` | Open the shop when a wave is not active |
+| `B` | Open the shop between waves (rebindable in Controls) |
 | `/gladiators coins` | Show your personal balance |
 | `/gladiators givecoins <player> <amount>` | Admin economy command |
 
 ## Economy and shop
 
-A newly initialized player receives a weak Fork and 20 starting coins (once per player); players who already received the earlier club keep it. Coins persist through death and are never pooled.
+A newly initialized player receives a weak Fork and 20 starting coins once. Players who received the earlier club keep it. Coins are personal and persist through death.
 
-| Reward / item | Coins |
+| Reward | Coins |
 |---|---:|
 | Zombie, Skeleton, Spider, Creeper, Drowned, Husk, Stray, Slime | 2 |
 | Cave Spider | 3 |
@@ -56,18 +61,22 @@ A newly initialized player receives a weak Fork and 20 starting coins (once per 
 
 | Shop offer | Price |
 |---|---:|
+| Fork | 4 |
 | Club (Bat) | 12 |
 | Stone Sword | 30 |
+| Shield | 45 |
 | Bow | 50 |
 | Machete | 65 |
 | Chainmail Chestplate | 70 |
 | Spear | 85 |
 | Dragon Sword | 130 |
 | Sledgehammer | 160 |
-| Shield | 45 |
+| Blood Emerald Axe | 260 |
 | 16 Arrows | 10 |
 | 4 Cooked Beef | 12 |
-| Golden Apple | 80 |\n| Fork | 4 |\n| Blood Emerald Axe | 260 |
+| Golden Apple | 80 |
+
+The shop has three tabs: **Weapons**, **Armor**, and **Supplies**. The shop is unavailable during an active wave. The Flame Sovereign's Blade remains a special reward for defeating the wave-20 Ravager boss and is not sold.
 
 ## First 20 waves
 
@@ -92,30 +101,23 @@ A newly initialized player receives a weak Fork and 20 starting coins (once per 
 
 Wave size is `min(32, 4 + wave + min(6, 2 × (players - 1)))`. Mob health, damage, armour and speed also scale by wave.
 
-## Known scope limits
+## Current limitations
 
-- One saved rectangular X/Z arena per world; no multiple-arena manager or custom spawn-point editor yet.
-- No separate lobby/ready-up phase, spectator-on-death flow, respawn-next-wave flow or shop keybind yet; use the commands above.
-- Wave roster is vanilla-only for this milestone. Optional Mo' Zombies/Alex's Mobs/Born in Chaos integrations are not enabled yet.
-- The shop is a command-opened screen; no category tabs, config GUI or admin price editor yet.
-- Actual Forge compilation and automated model/feature checks run in GitHub Actions. A live Minecraft single-player, dedicated-server and multiplayer playtest is still required.
+- One saved horizontal X/Z arena per world. There is no multiple-arena manager, lobby/ready-up phase or configurable vertical boundary yet.
+- Custom mob entrances are points inside the selected rectangle, not separate regions. If every configured point is blocked or too near a player, spawning falls back to safe positions elsewhere inside the arena.
+- No boss-only block destruction, price editor or configurable shop GUI yet.
+- The wave roster is vanilla-only. Optional integrations for Mo' Zombies, Alex's Mobs or Born in Chaos are not enabled.
+- GitHub Actions verifies source restoration and compilation. A live Minecraft single-player, dedicated-server and multiplayer playtest is still required; held poses should also be checked in first-person and F5.
 
-## Latest build — v0.4.0
+## Previous published release — v0.4.0
 
-- PR #8 merged into main as 2cf3a4f6f6e0b5d1adc1cd582d6f6f8f27b096b0.
-- Main-branch GitHub Actions run #49731818698 succeeded: source restore, both validators, Forge 1.20.1 / Forge 47.2.0 / Java 17 compilation and JAR publication.
-- Published files: dist/Gladiators-latest.jar and dist/Gladiators-2cf3a4f.jar.
-- JAR metadata: mod ID gladiators, version 0.4.0; size 81,620 bytes; SHA-256 7ad75fcaf928666e73f83bab7d8c717ec2d06101845b551a356e9dd5709527e7.
-- Both user-designed models and both exact PNG textures are present in the JAR. Live first-person/F5 posing and multiplayer gameplay still require in-game testing.
+- PR #8 was merged into main as `2cf3a4f6f6e0b5d1adc1cd582d6f6f8f27b096b0`.
+- Main-branch build #49731818698 succeeded and published `dist/Gladiators-latest.jar` and `dist/Gladiators-2cf3a4f.jar`.
+- The v0.4.0 JAR was 81,620 bytes; SHA-256 `7ad75fcaf928666e73f83bab7d8c717ec2d06101845b551a356e9dd5709527e7`.
 
-## Build verification
+## v0.4.1 candidate
 
-- [PR #7](https://github.com/makarkondrayenkosalym-a11y/arena/pull/7) merged to `main` as `5a1780db303b274ac6184f53b6e5433079b99193`.
-- [Main-branch GitHub Actions build #49622190059](https://github.com/makarkondrayenkosalym-a11y/arena/actions/runs/49622190059) succeeded: source restore, both validators, Forge compilation and JAR publication.
-- Published files: `dist/Gladiators-latest.jar` and `dist/Gladiators-5a1780d.jar`.
-- JAR metadata reports version 0.3.0; size 72,397 bytes; SHA-256 `7ce87c0f8fb7dc560c7f95406415ada9d5c10d137294035482d66e99a23bb6ea`.
-- The JAR contains all six original weapon models/textures, the Arena Axe model, arena/wave/economy/shop classes, both language files and the existing bleed handler.
-- Actual single-player, dedicated-server and multiplayer gameplay still needs live testing; successful compilation does not prove runtime balance or mob pathfinding.
+The v0.4.1 implementation is under [PR #9](https://github.com/makarkondrayenkosalym-a11y/arena/pull/9). The candidate JAR will be published after the PR build passes and the changes are merged. CI compilation does not replace in-game testing.
 
 ## Project notes
 
@@ -123,5 +125,3 @@ Wave size is `min(32, 4 + wave + min(6, 2 × (players - 1)))`. Mob health, damag
 - [Weapon and arena systems](docs/WEAPON_DESIGN.md)
 - [Test plan](docs/TEST_PLAN.md)
 - [Source restore](source/README.md)
-- [v0.3.0 bundle restore patch](patches/apply_v030_patch.py)
-- [v0.3.0 follow-up patch](patches/apply_v030a_patch.py)
