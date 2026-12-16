@@ -6,12 +6,12 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 
 - GitHub: https://github.com/makarkondrayenkosalym-a11y/arena
 - Default branch: main
-- Current version: 0.4.0 (PR #8: https://github.com/makarkondrayenkosalym-a11y/arena/pull/8; merged commit 2cf3a4f6f6e0b5d1adc1cd582d6f6f8f27b096b0)
+- Current development version: 0.4.1 (PR #9: https://github.com/makarkondrayenkosalym-a11y/arena/pull/9; CI validation pending before merge). Previous published release: v0.4.0.
 - Minecraft 1.20.1 / Forge 47.2.0 / Java 17
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
-- Current milestone: first playable arena/waves/economy/shop core; lobby and full match lifecycle remain future work.
-- Latest JAR: `dist/Gladiators-latest.jar` (v0.4.0), published after successful main-branch build #49731818698; versioned copy: `dist/Gladiators-2cf3a4f.jar`; 81,620 bytes; SHA-256 `7ad75fcaf928666e73f83bab7d8c717ec2d06101845b551a356e9dd5709527e7`.
+- Current milestone: persistent X/Z arena selection, custom mob entrances, spectator return between waves, personal coins and a three-tab shop. Lobby/ready-up, multiple arenas and full match lifecycle remain future work.
+- Last published JAR before v0.4.1: `dist/Gladiators-latest.jar` (v0.4.0); v0.4.1 JAR is published only after CI passes and PR #9 is merged.
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
 - v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`
 - v0.2.2 JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`
@@ -29,7 +29,7 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 - Death: player becomes spectator and returns with the next wave.
 - Destruction: only bosses may break a limited/configurable safe set of blocks; ordinary mobs do not grief.
 - Match start: either admin command or self-ready lobby flow.
-- Arena selection: custom wand, left-click first corner and right-click second corner; persist region to world; particle visualization; separate lobby, multiple mob spawn points, shop and spectator location.
+- Arena selection: custom wand; right-click first corner and left-click second corner; persist region to world; particle visualization; up to 16 mob spawn points and one spectator location. Separate lobby and multiple arenas remain future work.
 - Weapon theme: all requested options — medieval/historical, fantasy/magic and modern firearms. The present weapon package covers melee/fantasy only.
 
 ## User-provided weapon model inventory
@@ -316,3 +316,4 @@ The root workflow verifies the archive SHA, restores the Forge project, runs `to
 - `src/main/java/com/makarkondrayenkosalym/gladiators/registry/ModItems.java`: stable registry IDs.
 - `src/main/resources/assets/gladiators/models/item/*.json`: geometry, grip pivots and per-context display transforms.
 - `src/main/resources/assets/gladiators/lang/ru_ru.json` and `en_us.json`: Chinese Dragon Sword name and ability tooltips.
+\n\n## v0.4.1 implementation — PR #9\n\n- `ArenaSavedData`: stores up to 16 mob entrances and a spectator viewpoint in world SavedData. Changing or clearing the arena clears these markers.\n- `ArenaEvents`: rejects LMB before RMB, shows border and markers, sends eliminated participants to spectator mode in the arena dimension.\n- `ArenaCommands`: `arena show`, `addspawn`, `clearspawns`, `setspectator`, expanded `info/help`; shop is intermission-gated.\n- `ArenaWaveManager`: uses custom entrances first with a fallback inside the X/Z rectangle; spectators return with full health/food when the next wave starts.\n- `ShopMenu` / `ShopScreen`: three categories, server-validated purchases and all 14 offers. Rebindable default B shop key.\n- `ShopKeybinds` / `ShopKeybindTickHandler`: sends the standard server shop command.\n- Blood Emerald Axe: first-person Y=1.80, scale=1.02; third-person Y=2.10, scale=1.06. Fork: first-person Y=1.55; third-person Y=1.90. GUI/ground/fixed transforms retained.\n- The v0.4.1 source patch is applied after v0.4.0 from the existing verified source archive; original source `.bbmodel` and PNG assets remain unchanged.\n- Live Forge client/server and multiplayer tests are still required.\n
