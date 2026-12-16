@@ -37,13 +37,16 @@
 
 ## Economy / shop — runtime
 
-- [ ] First arena entry gives 20 coins and one Bat renamed Дубинка, once per player.
+- [ ] First arena entry gives 20 coins and one weak Fork, once per player.
 - [ ] Player kill rewards are credited to the correct killer; projectile kills also credit owner.
 - [ ] Wave completion reward is delivered to each eligible participant, not pooled.
 - [ ] Coin balance persists after death and re-login.
-- [ ] Shop screen opens with 14 offers, tabs switch between Weapons/Armor/Supplies, and live balance is synced.\n- [ ] B opens the shop between waves and can be rebound in Controls; shop purchases are rejected during an active wave.
+- [ ] Shop screen opens with 14 offers, tabs switch between Weapons/Armor/Supplies, and live balance is synced.
+- [ ] B opens the shop between waves and can be rebound in Controls; shop purchases are rejected during an active wave.
 - [ ] Purchases charge the correct amount, item goes into inventory or drops if full, and insufficient balance is rejected.
-- [ ] Wave-20 Ravager drops/grants the Flame Sovereign's Blade to its credited killer.\n- [ ] Up to 16 mob entrance points can be added, saved across relog/restart and cleared; the director prefers them and safely falls back if obstructed.\n- [ ] A player who dies in an active wave becomes a spectator at the saved/default viewing point and returns with full health at the next wave; test when every participant dies and with a non-overworld arena.
+- [ ] Wave-20 Ravager drops/grants the Flame Sovereign's Blade to its credited killer.
+- [ ] Up to 16 mob entrance points can be added, saved across relog/restart and cleared; the director prefers them and safely falls back if obstructed.
+- [ ] A player who dies in an active wave becomes a spectator at the saved/default viewing point and returns with full health at the next wave; test when every participant dies and with a non-overworld arena.
 
 ## Combat / integration checks
 
@@ -55,4 +58,4 @@
 
 - No live Minecraft runtime playtest has yet been completed by the automated build. The checkboxes above are pending until the user tests them in-game.
 - The arena is one horizontal X/Z rectangle per world; it has no configured height, multiple arena manager, ready lobby or custom height boundary. Custom mob entrances and one spectator viewpoint are now available.
-- No lobby/ready state, spectator-on-death/respawn, shop keybind, pricing config GUI or optional third-party mob integrations yet.
+- No lobby/ready state, multiple-arena manager, configurable prices, custom arena-height boundary or optional third-party mob integrations yet. Spectator return, spawn markers and shop keybind now have runtime checks above.
