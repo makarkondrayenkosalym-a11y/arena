@@ -433,6 +433,10 @@ checks = validator.read_text(encoding="utf-8")
 checks, validator_version_count = re.subn(r"mod_version=0\.4\.3", "mod_version=0.4.4", checks, count=1)
 if validator_version_count != 1:
     raise SystemExit("Could not bump arena validator version to 0.4.4")
+legacy_spawn_check = '"safeDistance = Math.min(36.0D",'
+if legacy_spawn_check not in checks:
+    raise SystemExit("Could not find legacy spawn-validator assertion")
+checks = checks.replace(legacy_spawn_check, '"hasSafeMobSpawnSpace",', 1)
 if "v0.4.4 reliable spawn and shop UI checks" not in checks:
     checks += """
 # v0.4.4 reliable spawn and shop UI checks
