@@ -1,3 +1,11 @@
+## 0.4.6 — hand-seated weapons and clearer shop feedback
+
+- Lowered the Fork grip in first- and third-person, so its handle sits closer to the hand.
+- Lowered the Blood Emerald Axe further and flipped its held yaw so the cutting face points outward instead of toward the wielder; removed the previous awkward roll.
+- Reworked the B-shop hover line to show the selected item name, price and whether the player can afford it; price labels now include the coin unit and remain centered in their cards.
+- Added a soft experience-orb pickup sound after a successful purchase. Server-side balance checks, item delivery and all prices remain unchanged.
+- Preserved GUI, ground and fixed item transforms, textures, model geometry, item IDs, combat stats and wave logic.
+
 # Changelog
 
 ## 0.4.2 — arena lifecycle and creative inventory
