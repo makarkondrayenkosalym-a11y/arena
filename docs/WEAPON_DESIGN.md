@@ -1,4 +1,4 @@
-# Gladiators — weapon and arena systems / v0.3.0
+# Gladiators — weapon and arena systems / v0.4.0
 
 ## Model and texture mapping
 
@@ -10,6 +10,8 @@
 | Bat | `bita.bbmodel` | `bita.png` | `bat.json` | `bat.png` |
 | Spear | `kope.bbmodel` | `kope.png` | `spear.json` | `spear.png` |
 | Flame Sovereign's Blade | `mechboss.bbmodel` | `mechboss.png` | `flame_boss_sword.json` | `flame_boss_sword.png` |
+| Blood Emerald Axe (`blood_emerald_axe`) | `topor.bbmodel` | `topor.png` | `blood_emerald_axe.json` | `blood_emerald_axe.png` |
+| Fork (`fork`) | `vilka.bbmodel` | `vilka.png` | `fork.json` | `fork.png` |
 
 Original model and texture source files stay in `docs/models/source/`; no original PNG is painted, resized or replaced. Runtime texture PNGs remain byte-identical copies.
 
