@@ -437,6 +437,10 @@ legacy_spawn_check = '"safeDistance = Math.min(36.0D",'
 if legacy_spawn_check not in checks:
     raise SystemExit("Could not find legacy spawn-validator assertion")
 checks = checks.replace(legacy_spawn_check, '"hasSafeMobSpawnSpace",', 1)
+legacy_shop_title_check = '"Магазин арены"'
+if legacy_shop_title_check not in checks:
+    raise SystemExit("Could not find legacy shop title validator assertion")
+checks = checks.replace(legacy_shop_title_check, '"МАГАЗИН АРЕНЫ"', 1)
 if "v0.4.4 reliable spawn and shop UI checks" not in checks:
     checks += """
 # v0.4.4 reliable spawn and shop UI checks
