@@ -54,6 +54,9 @@ if ($LASTEXITCODE -ne 0) { throw "v0.4.1 compile compatibility patch failed." }
 $PatchScriptV042 = Join-Path $RepoRoot "patches/apply_v042_patch.py"
 python $PatchScriptV042 $ProjectDir
 if ($LASTEXITCODE -ne 0) { throw "v0.4.2 arena lifecycle patch failed." }
+$PatchScriptV042B = Join-Path $RepoRoot "patches/apply_v042b_validator_fix.py"
+python $PatchScriptV042B $ProjectDir
+if ($LASTEXITCODE -ne 0) { throw "v0.4.2 validator fix failed." }
 python (Join-Path $ProjectDir "tools/validate_assets.py")
 if ($LASTEXITCODE -ne 0) { throw "Asset validation failed." }
 python (Join-Path $ProjectDir "tools/validate_arena_features.py")
