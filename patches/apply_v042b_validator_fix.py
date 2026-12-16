@@ -28,4 +28,14 @@ assert "BLOOD_EMERALD_AXE.get()" in items_tab
 if "mod_version=0.4.2" not in source:
     raise SystemExit("Validator still does not expect mod_version=0.4.2")
 validator.write_text(source, encoding="utf-8")
+# Use the Minecraft 1.20.1 GameType lookup method.
+for relative in (
+    "arena/ArenaWaveManager.java",
+    "arena/ArenaEvents.java",
+):
+    java_file = root / "src/main/java/com/makarkondrayenkosalym/gladiators" / relative
+    java_source = java_file.read_text(encoding="utf-8")
+    java_source = java_source.replace("GameType.getById(", "GameType.byId(")
+    java_file.write_text(java_source, encoding="utf-8")
+
 print("Applied v0.4.2 validator persistence fix")
