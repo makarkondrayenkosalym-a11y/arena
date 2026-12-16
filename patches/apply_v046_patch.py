@@ -235,6 +235,18 @@ checks = validator.read_text(encoding="utf-8")
 checks, count = re.subn(r"mod_version=0\.4\.5", "mod_version=0.4.6", checks, count=1)
 if count != 1:
     raise SystemExit("Could not bump arena validator version to 0.4.6")
+
+# Update the v0.4.5 pose assertions before adding the new expectations.
+for old_value, new_value in (
+    ("== 1.55", "== 0.25"),
+    ("== 1.90", "== 0.45"),
+    ("== 1.80", "== 0.25"),
+    ("== 2.10", "== 0.45"),
+):
+    if old_value not in checks:
+        raise SystemExit("Could not find the v0.4.5 pose assertion " + old_value)
+    checks = checks.replace(old_value, new_value)
+
 if "v0.4.6 weapon pose and shop polish checks" not in checks:
     checks += """
 # v0.4.6 weapon pose and shop polish checks
