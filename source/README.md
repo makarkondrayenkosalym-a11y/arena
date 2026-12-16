@@ -16,12 +16,12 @@ From the repository root:
 bash scripts/restore-source.sh
 ```
 
-Both scripts reconstruct and verify the base v0.2.2 archive, apply the held-pose corrections, restore the v0.3.0 arena/economy/shop bundle, then apply `patches/apply_v040_patch.py` using `patches/user_assets/`, followed by `patches/apply_v041_patch.py` and the Forge 1.20.1 compatibility patch `patches/apply_v041a_compilefix.py`. Both validators run after conversion. The resulting `project/` directory is version 0.4.1.
+Both scripts reconstruct and verify the base v0.2.2 archive, apply the held-pose corrections, restore the v0.3.0 arena/economy/shop bundle, then apply `patches/apply_v040_patch.py` using `patches/user_assets/`, followed by `patches/apply_v041_patch.py` and the Forge 1.20.1 compatibility patch `patches/apply_v041a_compilefix.py`, then the v0.4.2 arena lifecycle patch `patches/apply_v042_patch.py` and its validator persistence fix `patches/apply_v042b_validator_fix.py`. Both validators run after conversion. The resulting `project/` directory is version 0.4.2.
 
 ## Source archive integrity
 
 - Base archive version: 0.2.2
-- Resulting source version: 0.4.1
+- Resulting source version: 0.4.2
 - Minecraft: 1.20.1
 - Forge: 47.2.0
 - Java: 17

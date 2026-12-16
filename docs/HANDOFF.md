@@ -6,12 +6,12 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 
 - GitHub: https://github.com/makarkondrayenkosalym-a11y/arena
 - Default branch: main
-- Current development version: 0.4.1 (PR #9: https://github.com/makarkondrayenkosalym-a11y/arena/pull/9; CI validation pending before merge). Previous published release: v0.4.0.
+- Current development version: 0.4.2 (candidate PR #10; separate branch from published v0.4.1). Previous published release: v0.4.1, merged as 4ae770627bc4a0a208831df69d537bb6ad2451f3.
 - Minecraft 1.20.1 / Forge 47.2.0 / Java 17
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
-- Current milestone: persistent X/Z arena selection, custom mob entrances, spectator return between waves, personal coins and a three-tab shop. Lobby/ready-up, multiple arenas and full match lifecycle remain future work.
-- Last published JAR before v0.4.1: `dist/Gladiators-latest.jar` (v0.4.0); v0.4.1 JAR is published only after CI passes and PR #9 is merged.
+- Current milestone: persistent X/Z arena selection, custom mob entrances, saved player return point, spectator/inventory recovery, team-wipe retry, personal coins and a three-tab shop. Lobby/ready-up, multiple arenas and full match lifecycle remain future work.
+- Last published JAR before v0.4.2: dist/Gladiators-latest.jar (v0.4.1), published after successful main build #49735685066. v0.4.2 JAR will publish only after its CI passes and its PR is merged.
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
 - v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`
 - v0.2.2 JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`
@@ -328,3 +328,16 @@ The root workflow verifies the archive SHA, restores the Forge project, runs `to
 - Blood Emerald Axe: first-person Y=1.80, scale=1.02; third-person Y=2.10, scale=1.06. Fork: first-person Y=1.55; third-person Y=1.90. GUI/ground/fixed transforms retained.
 - The v0.4.1 source patch is applied after v0.4.0 from the existing verified source archive; original source `.bbmodel` and PNG assets remain unchanged.
 - Live Forge client/server and multiplayer tests are still required.
+
+
+## v0.4.2 implementation — candidate PR #10
+
+- Creative inventory: Blood Emerald Axe (blood_emerald_axe) moves from Combat to the ordinary Items/Ingredients tab. Arena Axe remains in Tools & Utilities.
+- ArenaSavedData: persists a safe player return position and a retry-current-wave flag; adds indexed mob spawn point removal.
+- ArenaCommands: adds arena setplayer and arena removespawn <number>; validates safe floor/air/fluid state for the player return location; info and particle preview include that marker.
+- ArenaWaveManager: restores eliminated participants before manual arena restarts; restores their saved game mode, complete inventory and selected hotbar slot at the configured or automatically selected safe return location; uses marked mob gates only near their marked floor height and requires safe floor/air/fluid conditions.
+- Team wipe: if all online participants are eliminated and live wave mobs remain for five seconds, removes tracked mobs and retries the same wave after the intermission without the wave-clear payout. When no mobs remain, normal wave completion and payout still apply.
+- ArenaEvents: snapshots player inventory/game mode on elimination, suppresses item drops, sends them to spectator mode, recovers the spectator state on reconnect and restores saved equipment if the arena is stopped.
+- ShopMenu: verifies the wave lock again on the server at the time of purchase, preventing a pre-opened shop screen from buying during a wave.
+- Original Blockbench source models, user textures, weapon IDs and held transforms are not changed by v0.4.2.
+- Build and in-game multiplayer testing are still pending for this candidate; CI compilation does not prove runtime behavior.

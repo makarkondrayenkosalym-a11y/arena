@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.2 — arena lifecycle and creative inventory
+
+- Moved Blood Emerald Axe from Creative Combat to the ordinary Items/Ingredients tab; kept Arena Axe in Tools & Utilities.
+- Added a configurable player return point with a safety check and particle preview.
+- Saved eliminated players' inventory, selected slot and game mode; suppresses item drops during arena elimination and restores the player for the next wave.
+- Added reconnect recovery for eliminated participants and restoration when the arena is stopped.
+- Added same-wave retry after a five-second full-team wipe; no clear reward is granted for a failed attempt.
+- Tightened custom mob gate height checks to prevent spawning on roofs/other floors far above the marked point.
+- Added /gladiators arena removespawn <number> and a server-side purchase-time shop lock.
+
+
 ## 0.3.0 — arena, endless waves, personal coins and shop
 
 - Added the Arena Axe: right-click first corner, left-click opposite corner; persistent X/Z selection from 8×8 to 256×256 blocks, one dimension, with particle outline.

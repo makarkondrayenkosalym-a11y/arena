@@ -1,18 +1,27 @@
 # Gladiators: Endless Arena
 
-**Development version:** v0.4.1 — arena setup, wave return flow, categorized shop and held-weapon tuning
+**Development version:** v0.4.2 — arena lifecycle and creative inventory cleanup
 **Minecraft:** 1.20.1 · **Forge:** 47.2.0 · **Java:** 17
 
-The mod is a server-authoritative endless arena mode with personal coins, custom melee weapons and wave progression.
+The mod is a server-authoritative endless arena mode with custom weapons, personal coins and wave progression.
 
-## v0.4.1 features
+## v0.4.2 changes
 
-- **Arena selection:** use the Arena Axe. Right-click the first corner, then left-click the opposite corner. Left-click before the first right-click is rejected. The saved region is a horizontal X/Z rectangle, 8×8 to 256×256 blocks, in one dimension.
-- **Persistent arena markers:** save up to 16 mob entrances and one spectator viewpoint. The wave director prefers the marked entrances and falls back to safe positions inside the arena if the custom points are obstructed or too close to players.
-- **Endless waves:** the first 20 waves have authored enemy mixes and elite/boss milestones; later waves continue with a tougher mixed roster.
-- **Personal economy:** players start with 20 coins and receive their own rewards for kills and wave completion. Balances persist through death.
-- **Three-tab shop:** Weapons, Armor and Supplies. Press **B** by default between waves; rebind it in Options → Controls. Purchases are checked and charged on the server.
-- **Death flow:** a participant who dies during an active wave becomes a spectator at the configured viewing point (or an elevated default position). They return at the next wave with full health and food.
+- **Blood Emerald Axe** is now in the ordinary Creative inventory **Items** tab (`INGREDIENTS`), not the Combat tab. The Arena Axe used for marking the map remains in Tools & Utilities.
+- **Death recovery:** when an arena participant is eliminated, the mod saves their inventory, selected hotbar slot and original game mode. Their items do not scatter around the arena. After respawning they spectate until the next wave, then return with their saved equipment and full health/food.
+- **Reconnect recovery:** leaving the server while eliminated no longer loses the arena spectator state. On reconnect the player is returned to the match as a spectator; if the match has already ended, saved equipment and game mode are restored.
+- **Player return point:** configure a safe position for the team with `/gladiators arena setplayer`. Without one, the director finds a safe position inside the arena.
+- **Team wipe:** if all online participants are eliminated and wave mobs are still alive for 5 seconds, the remaining wave is cleared and that same wave is retried after the intermission. No wave-clear coins are paid for a failed attempt. If all mobs are already dead, the wave is completed normally.
+- **Mob entrances:** up to 16 marked spawn points are supported. Individual points can now be removed by number. Mobs are kept close to the floor height of their marked gate so they do not appear on a roof or another floor far above it.
+- **Shop safety:** a shop screen left open before a wave starts can no longer be used to buy items during combat; the server checks again at the moment of purchase.
+
+## v0.4.1 features retained
+
+- Use the Arena Axe: right-click the first corner, then left-click the opposite corner. Left-click before the first right-click is rejected. The saved region is a horizontal X/Z rectangle, 8×8 to 256×256 blocks, in one dimension.
+- Save up to 16 mob entrances and one spectator viewpoint. The wave director prefers the marked entrances and falls back to safe positions inside the arena if the custom points are obstructed or too close to players.
+- Endless waves: the first 20 waves have authored enemy mixes and elite/boss milestones; later waves continue with a tougher mixed roster.
+- Personal economy: players start with 20 coins and receive their own rewards for kills and wave completion. Balances persist through death.
+- Three-tab shop: Weapons, Armor and Supplies. Press **B** by default between waves; rebind it in Options → Controls. Purchases are checked and charged on the server.
 - Arena explosions can still damage entities but do not destroy blocks inside the selected footprint.
 
 ## Install and configure an arena
@@ -21,9 +30,10 @@ The mod is a server-authoritative endless arena mode with personal coins, custom
 2. As an operator, run `/gladiators wand` and take the Arena Axe.
 3. Right-click a block in one corner of the arena. Then left-click a block at the opposite corner. Both corners must be in the same dimension. The area is measured in X/Z; there is no configured vertical height limit.
 4. Run `/gladiators arena info` to check the size. Run `/gladiators arena show` to display the border and saved markers with particles.
-5. To choose enemy entrances, stand at each desired entrance inside the selected rectangle and run `/gladiators arena addspawn`. Repeat up to 16 times. Mobs appear around these points with a small random spread. Use `/gladiators arena clearspawns` to remove them all.
-6. To choose the spectator viewpoint, stand at the balcony or viewing platform and run `/gladiators arena setspectator`.
-7. Stand inside the arena and run `/gladiators start` to begin wave 1.
+5. To choose enemy entrances, stand at each desired entrance inside the selected rectangle and run `/gladiators arena addspawn`. Repeat up to 16 times. Mobs appear around these points with a small random spread. Use `/gladiators arena removespawn <number>` to remove one point or `/gladiators arena clearspawns` to remove them all.
+6. To choose where players return after being eliminated, stand on a clear block with a solid floor inside the arena and run `/gladiators arena setplayer`.
+7. To choose the spectator viewpoint, stand at the balcony or viewing platform and run `/gladiators arena setspectator`.
+8. Stand inside the arena and run `/gladiators start` to begin wave 1.
 
 ## Commands
 
@@ -31,11 +41,13 @@ The mod is a server-authoritative endless arena mode with personal coins, custom
 |---|---|
 | `/gladiators help` | Show help |
 | `/gladiators wand` | Give the Arena Axe (operator) |
-| `/gladiators arena info` | Show region bounds, mob entrances and spectator point |
+| `/gladiators arena info` | Show region bounds, mob entrances, player return point and spectator point |
 | `/gladiators arena show` | Show border and markers with particles |
 | `/gladiators arena addspawn` | Add a mob entrance at your position (inside the arena), up to 16 |
+| `/gladiators arena removespawn <number>` | Remove one mob entrance by its current list number |
 | `/gladiators arena clearspawns` | Remove all custom mob entrances |
-| `/gladiators arena setspectator` | Save the spectator viewpoint at your position |
+| `/gladiators arena setplayer` | Save the safe player return position inside the arena |
+| `/gladiators arena setspectator` | Save the spectator viewpoint inside the arena footprint |
 | `/gladiators arena clear` | Stop the arena and clear the selection and its markers |
 | `/gladiators start` | Start wave 1 (operator; an active player must be inside) |
 | `/gladiators stop` | Stop waves and remove tracked wave mobs |
@@ -76,7 +88,7 @@ A newly initialized player receives a weak Fork and 20 starting coins once. Play
 | 4 Cooked Beef | 12 |
 | Golden Apple | 80 |
 
-The shop has three tabs: **Weapons**, **Armor**, and **Supplies**. The shop is unavailable during an active wave. The Flame Sovereign's Blade remains a special reward for defeating the wave-20 Ravager boss and is not sold.
+The shop has three tabs: **Weapons**, **Armor**, and **Supplies**. The shop is unavailable during an active wave, including purchases from a screen that was already open. The Flame Sovereign's Blade remains a special reward for defeating the wave-20 Ravager boss and is not sold.
 
 ## First 20 waves
 
@@ -104,20 +116,19 @@ Wave size is `min(32, 4 + wave + min(6, 2 × (players - 1)))`. Mob health, damag
 ## Current limitations
 
 - One saved horizontal X/Z arena per world. There is no multiple-arena manager, lobby/ready-up phase or configurable vertical boundary yet.
-- Custom mob entrances are points inside the selected rectangle, not separate regions. If every configured point is blocked or too near a player, spawning falls back to safe positions elsewhere inside the arena.
+- Custom mob entrances are points inside the selected rectangle, not separate regions. If every configured point is blocked or too near players, spawning falls back to safe positions elsewhere inside the arena.
 - No boss-only block destruction, price editor or configurable shop GUI yet.
 - The wave roster is vanilla-only. Optional integrations for Mo' Zombies, Alex's Mobs or Born in Chaos are not enabled.
 - GitHub Actions verifies source restoration and compilation. A live Minecraft single-player, dedicated-server and multiplayer playtest is still required; held poses should also be checked in first-person and F5.
 
-## Previous published release — v0.4.0
+## Published v0.4.1 baseline
 
-- PR #8 was merged into main as `2cf3a4f6f6e0b5d1adc1cd582d6f6f8f27b096b0`.
-- Main-branch build #49731818698 succeeded and published `dist/Gladiators-latest.jar` and `dist/Gladiators-2cf3a4f.jar`.
-- The v0.4.0 JAR was 81,620 bytes; SHA-256 `7ad75fcaf928666e73f83bab7d8c717ec2d06101845b551a356e9dd5709527e7`.
+- PR #9 merged as `4ae770627bc4a0a208831df69d537bb6ad2451f3`; main build #49735685066 succeeded and published the v0.4.1 JAR.
+- The v0.4.1 JAR remains in `dist/Gladiators-latest.jar` until the v0.4.2 PR is merged and its main-branch build publishes the new file.
 
-## v0.4.1 candidate
+## v0.4.2 candidate
 
-The v0.4.1 implementation is under [PR #9](https://github.com/makarkondrayenkosalym-a11y/arena/pull/9). The candidate JAR will be published after the PR build passes and the changes are merged. CI compilation does not replace in-game testing.
+The v0.4.2 changes are being prepared in a separate branch. CI compilation and source validators must pass before merge. A successful build still does not replace live client/server testing.
 
 ## Project notes
 

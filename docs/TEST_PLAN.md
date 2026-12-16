@@ -1,4 +1,4 @@
-# Test plan — Gladiators v0.4.1
+# Test plan — Gladiators v0.4.2
 
 ## Automated source / asset checks
 
@@ -17,6 +17,10 @@
 - [ ] Dedicated Forge 1.20.1 server starts and registers the menu/items/commands and key mapping.
 
 ## Arena selection / commands — runtime
+
+- [ ] Blood Emerald Axe appears in the ordinary Creative Items/Ingredients tab, not Combat; Arena Axe remains in Tools & Utilities.
+- [ ] /gladiators arena setplayer accepts only a safe clear block over solid floor inside the arena; preview marker is visible and persists after restart.
+- [ ] /gladiators arena removespawn 1 removes only the first saved point; invalid/out-of-range point numbers are rejected.
 
 - [ ] `/gladiators wand` gives the Arena Axe.
 - [ ] Right-click first corner and left-click opposite corner; selection works in Survival and Creative without breaking blocks. LMB before RMB is rejected.
@@ -42,11 +46,17 @@
 - [ ] Wave completion reward is delivered to each eligible participant, not pooled.
 - [ ] Coin balance persists after death and re-login.
 - [ ] Shop screen opens with 14 offers, tabs switch between Weapons/Armor/Supplies, and live balance is synced.
+- [ ] If the shop is opened during intermission and a wave starts while it remains open, clicking an offer is rejected server-side and coins are not spent.
 - [ ] B opens the shop between waves and can be rebound in Controls; shop purchases are rejected during an active wave.
 - [ ] Purchases charge the correct amount, item goes into inventory or drops if full, and insufficient balance is rejected.
 - [ ] Wave-20 Ravager drops/grants the Flame Sovereign's Blade to its credited killer.
-- [ ] Up to 16 mob entrance points can be added, saved across relog/restart and cleared; the director prefers them and safely falls back if obstructed.
-- [ ] A player who dies in an active wave becomes a spectator at the saved/default viewing point and returns with full health at the next wave; test when every participant dies and with a non-overworld arena.
+- [ ] Up to 16 mob entrance points can be added, saved across relog/restart, removed individually by /gladiators arena removespawn <number> or cleared; the director prefers them and safely falls back if obstructed.
+- [ ] A player eliminated during a wave keeps their inventory, selected hotbar slot and original Survival/Adventure/Creative mode; after respawning they spectate and return at the next wave with full health/food.
+- [ ] A player who disconnects while eliminated returns as a spectator on reconnect; if the arena was stopped while they were offline, their saved inventory and game mode are restored.
+- [ ] An operator-configured player return point works after relog/world restart; unsafe or obstructed points are rejected/fall back to a safe position within the arena.
+- [ ] If all online participants are eliminated while wave mobs remain, after five seconds the mobs are removed and the same wave is retried after intermission without a clear reward. If all wave mobs have died first, the wave completes and pays normally.
+- [ ] A living participant outside the arena prevents false team-wipe detection.
+- [ ] Custom mob spawn points are used close to their marked floor height; the director does not select a roof or another floor far above the point.
 
 ## Combat / integration checks
 
@@ -56,6 +66,6 @@
 
 ## Known limitations
 
-- No live Minecraft runtime playtest has yet been completed by the automated build. The checkboxes above are pending until the user tests them in-game.
+- No live Minecraft runtime playtest has yet been completed by the automated build. The checkboxes above are pending until the user tests them in-game, especially inventory restore, reconnect, team wipe and the ordinary Creative Items tab.
 - The arena is one horizontal X/Z rectangle per world; it has no configured height, multiple arena manager, ready lobby or custom height boundary. Custom mob entrances and one spectator viewpoint are now available.
-- No lobby/ready state, multiple-arena manager, configurable prices, custom arena-height boundary or optional third-party mob integrations yet. Spectator return, spawn markers and shop keybind now have runtime checks above.
+- No lobby/ready state, multiple-arena manager, configurable prices, custom arena-height boundary or optional third-party mob integrations yet. v0.4.2 adds inventory-safe spectator return, reconnect recovery and same-wave retry, but these still need live runtime testing.
