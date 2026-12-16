@@ -116,9 +116,9 @@ validator = root / "tools/validate_arena_features.py"
 if not validator.is_file():
     raise SystemExit("Missing tools/validate_arena_features.py")
 checks = validator.read_text(encoding="utf-8")
-checks, version_count = re.subn(r"(?m)^mod_version=0\.4\.2$", "mod_version=0.4.3", checks)
+checks, version_count = re.subn(r"mod_version=0\.4\.2", "mod_version=0.4.3", checks, count=1)
 if version_count != 1:
-    raise SystemExit(f"Expected validator to require mod_version=0.4.2 once, found {version_count}")
+    raise SystemExit(f"Expected validator to contain mod_version=0.4.2 once, found {version_count}")
 old_combat = 'assert "BLOOD_EMERALD_AXE.get()" not in combat_tab'
 old_items = 'assert "BLOOD_EMERALD_AXE.get()" in items_tab'
 if old_combat not in checks or old_items not in checks:
