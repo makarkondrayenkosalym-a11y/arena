@@ -38,6 +38,16 @@ jobs:
           python3 project/tools/validate_assets.py
           python3 project/tools/validate_arena_features.py
 
+      - name: Package restored sources for inspection
+        run: zip -qr "$RUNNER_TEMP/Gladiators-source.zip" project/src project/gradle.properties project/build.gradle
+
+      - name: Upload restored source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: gladiators-restored-source
+          path: ${{ runner.temp }}/Gladiators-source.zip
+          retention-days: 7
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
