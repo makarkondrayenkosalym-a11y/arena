@@ -51,9 +51,12 @@ if ($LASTEXITCODE -ne 0) { throw "v0.4.1 arena/shop patch failed." }
 $PatchScriptV041A = Join-Path $RepoRoot "patches/apply_v041a_compilefix.py"
 python $PatchScriptV041A $ProjectDir
 if ($LASTEXITCODE -ne 0) { throw "v0.4.1 compile compatibility patch failed." }
+$PatchScriptV042 = Join-Path $RepoRoot "patches/apply_v042_patch.py"
+python $PatchScriptV042 $ProjectDir
+if ($LASTEXITCODE -ne 0) { throw "v0.4.2 arena lifecycle patch failed." }
 python (Join-Path $ProjectDir "tools/validate_assets.py")
 if ($LASTEXITCODE -ne 0) { throw "Asset validation failed." }
 python (Join-Path $ProjectDir "tools/validate_arena_features.py")
 if ($LASTEXITCODE -ne 0) { throw "Asset validation failed." }
 
-Write-Host "Gladiators v0.4.1 source restored to: $ProjectDir"
+Write-Host "Gladiators v0.4.2 source restored to: $ProjectDir"
