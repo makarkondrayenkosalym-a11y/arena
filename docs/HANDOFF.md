@@ -6,12 +6,12 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 
 - GitHub: https://github.com/makarkondrayenkosalym-a11y/arena
 - Default branch: main
-- Current development version: 0.4.2 (candidate PR #10; separate branch from published v0.4.1). Previous published release: v0.4.1, merged as 4ae770627bc4a0a208831df69d537bb6ad2451f3.
+- Current version: 0.4.2 (PR #10 merged as bf5269fab50bd8dcaab5d75833ea47dea459efee). Previous release: v0.4.1, merged as 4ae770627bc4a0a208831df69d537bb6ad2451f3.
 - Minecraft 1.20.1 / Forge 47.2.0 / Java 17
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: persistent X/Z arena selection, custom mob entrances, saved player return point, spectator/inventory recovery, team-wipe retry, personal coins and a three-tab shop. Lobby/ready-up, multiple arenas and full match lifecycle remain future work.
-- Last published JAR before v0.4.2: dist/Gladiators-latest.jar (v0.4.1), published after successful main build #49735685066. v0.4.2 JAR will publish only after its CI passes and its PR is merged.
+- Latest JAR: dist/Gladiators-latest.jar (v0.4.2), published after successful main build #49739203111; versioned copy: dist/Gladiators-bf5269f.jar; size 96,109 bytes; SHA-256 3093f5df33bc72731d6952850ee3924c76b0f0804ba522bb078c9e4effc4d1d6.
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
 - v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`
 - v0.2.2 JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`
@@ -330,7 +330,7 @@ The root workflow verifies the archive SHA, restores the Forge project, runs `to
 - Live Forge client/server and multiplayer tests are still required.
 
 
-## v0.4.2 implementation — candidate PR #10
+## v0.4.2 implementation — PR #10 (merged)
 
 - Creative inventory: Blood Emerald Axe (blood_emerald_axe) moves from Combat to the ordinary Items/Ingredients tab. Arena Axe remains in Tools & Utilities.
 - ArenaSavedData: persists a safe player return position and a retry-current-wave flag; adds indexed mob spawn point removal.
@@ -340,4 +340,4 @@ The root workflow verifies the archive SHA, restores the Forge project, runs `to
 - ArenaEvents: snapshots player inventory/game mode on elimination, suppresses item drops, sends them to spectator mode, recovers the spectator state on reconnect and restores saved equipment if the arena is stopped.
 - ShopMenu: verifies the wave lock again on the server at the time of purchase, preventing a pre-opened shop screen from buying during a wave.
 - Original Blockbench source models, user textures, weapon IDs and held transforms are not changed by v0.4.2.
-- Build and in-game multiplayer testing are still pending for this candidate; CI compilation does not prove runtime behavior.
+- PR #10 CI build #49739051891 succeeded; main build #49739203111 succeeded and published the JAR. No live Minecraft runtime playtest has been performed yet; compilation does not prove runtime behavior.
