@@ -121,14 +121,16 @@ Wave size is `min(32, 4 + wave + min(6, 2 × (players - 1)))`. Mob health, damag
 - The wave roster is vanilla-only. Optional integrations for Mo' Zombies, Alex's Mobs or Born in Chaos are not enabled.
 - GitHub Actions verifies source restoration and compilation. A live Minecraft single-player, dedicated-server and multiplayer playtest is still required; held poses should also be checked in first-person and F5.
 
-## Published v0.4.1 baseline
+## Published v0.4.2
 
-- PR #9 merged as `4ae770627bc4a0a208831df69d537bb6ad2451f3`; main build #49735685066 succeeded and published the v0.4.1 JAR.
-- The v0.4.1 JAR remains in `dist/Gladiators-latest.jar` until the v0.4.2 PR is merged and its main-branch build publishes the new file.
+- PR #10 merged into `main` as `bf5269fab50bd8dcaab5d75833ea47dea459efee`.
+- PR build #49739051891 and main build #49739203111 both succeeded (Java 17 / Gradle 8.5 / Forge 1.20.1).
+- Main build published `dist/Gladiators-latest.jar` and `dist/Gladiators-bf5269f.jar`.
+- JAR metadata: mod ID `gladiators`, version `0.4.2`; size 96,109 bytes; SHA-256 `3093f5df33bc72731d6952850ee3924c76b0f0804ba522bb078c9e4effc4d1d6`.
 
-## v0.4.2 candidate
+## Runtime test status
 
-The v0.4.2 changes are being prepared in a separate branch. CI compilation and source validators must pass before merge. A successful build still does not replace live client/server testing.
+Source validators and Forge compilation pass. A live Minecraft single-player, dedicated-server and multiplayer playtest has not yet been performed. In particular, verify Creative tab placement, saved inventory/game mode across death and reconnect, team-wipe retries, custom spawn points and shop purchase locking in-game.
 
 ## Project notes
 
