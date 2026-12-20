@@ -1,4 +1,4 @@
-# Test plan — Gladiators v0.4.2
+# Test plan — Gladiators v0.4.7
 
 ## Automated source / asset checks
 
@@ -37,6 +37,14 @@
 - [ ] Fast zombies begin at wave 4; armoured zombies at wave 8; iron gear at wave 15.
 - [ ] Health/damage/armor/speed scaling applies correctly; 21+ continues with endless mix.
 - [ ] Wave mob counter reaches zero after all tracked mobs die; no wave stalls after death/despawn.
+- [ ] Wave opens with a first assault of 3–6 enemies; remaining enemies spawn in groups of up to four every eight seconds.
+- [ ] Kill the opening group early: the wave stays active and does not award completion while reinforcement spawns are pending.
+- [ ] HUD shows the number of pending reinforcements and time until the next group.
+- [ ] Stop/restart the dedicated server during an active wave with pending reinforcements; remaining count, delay and roster progression restore without duplicating or losing mobs.
+- [ ] Block all safe mob spawn points before a reinforcement: the batch is retried after five seconds, and the wave is not silently cleared.
+- [ ] Eliminate all players while reinforcements are queued: team-wipe handling cancels the queued batch, retries the same wave, and grants no clear reward.
+- [ ] Waves 5, 10, 15 and 20 display distinct event warnings; every fifth wave includes two bonus enemies, glowing elite champions and a +2 coin wave-clear bonus.
+- [ ] Siege challenge elites at waves 15/30/45 receive the stronger health/armour modifier; boss milestones retain their boss identity.
 - [ ] Arena explosions still hurt players/mobs but do not destroy selected blocks.
 
 ## Economy / shop — runtime
@@ -64,8 +72,14 @@
 - [ ] Test 2–4 players on a dedicated server and single-player integrated server.
 - [ ] Verify chunk loading, mob AI/pathfinding, server performance and no persistent orphan wave mobs.
 
+## v0.4.7 automated changes
+
+- [ ] GitHub Actions compiles the v0.4.7 staged-reinforcement patch and passes both asset and arena-feature validators.
+- [ ] Test saved reinforcement state across a world/server restart, including when a reinforcement timer is halfway complete.
+- [ ] Test challenge-wave rewards for solo and multiplayer participants; verify the +2 bonus is paid once per completed challenge wave and not after a team wipe.
+
 ## Known limitations
 
-- No live Minecraft runtime playtest has yet been completed by the automated build. The checkboxes above are pending until the user tests them in-game, especially inventory restore, reconnect, team wipe and the ordinary Creative Items tab.
+- No live Minecraft runtime playtest has yet been completed by the automated build. The new reinforcement and challenge-wave checks are also pending in-game. The checkboxes above are pending until the user tests them in-game, especially inventory restore, reconnect, team wipe and the ordinary Creative Items tab.
 - The arena is one horizontal X/Z rectangle per world; it has no configured height, multiple arena manager, ready lobby or custom height boundary. Custom mob entrances and one spectator viewpoint are now available.
-- No lobby/ready state, multiple-arena manager, configurable prices, custom arena-height boundary or optional third-party mob integrations yet. v0.4.2 adds inventory-safe spectator return, reconnect recovery and same-wave retry, but these still need live runtime testing.
+- No lobby/ready state, multiple-arena manager, configurable prices, custom arena-height boundary or optional third-party mob integrations yet. v0.4.2 adds inventory-safe spectator return, reconnect recovery and same-wave retry; v0.4.7 adds staged reinforcement waves but this also needs live runtime testing.

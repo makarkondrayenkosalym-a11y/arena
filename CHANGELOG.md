@@ -1,3 +1,15 @@
+# Changelog
+
+## 0.4.7 — staged reinforcements and challenge waves
+
+- Split each wave into an opening assault and timed reinforcement groups of up to four enemies every eight seconds.
+- Persist pending spawn count, reinforcement timer and next enemy-roster index in arena saved data. Active waves cannot clear while enemies remain queued.
+- Added challenge events every fifth wave with two bonus enemies, two bonus wave-clear coins and glowing elite champions.
+- Added distinct challenge callouts for blood rushes, witch covens, sieges and boss waves; special events are announced during the intermission.
+- If a reinforcement batch cannot find safe spawn positions, retry it after five seconds without deleting the pending enemies.
+
+
+
 ## 0.4.6 — hand-seated weapons and clearer shop feedback
 
 - Lowered the Fork grip in first- and third-person, so its handle sits closer to the hand.
@@ -5,8 +17,6 @@
 - Reworked the B-shop hover line to show the selected item name, price and whether the player can afford it; price labels now include the coin unit and remain centered in their cards.
 - Added a soft experience-orb pickup sound after a successful purchase. Server-side balance checks, item delivery and all prices remain unchanged.
 - Preserved GUI, ground and fixed item transforms, textures, model geometry, item IDs, combat stats and wave logic.
-
-# Changelog
 
 ## 0.4.2 — arena lifecycle and creative inventory
 

@@ -1,8 +1,18 @@
-## Current implementation update — v0.4.6
+## Current development update — v0.4.7 (PR #15)
 
-The active release is now v0.4.6 (Minecraft 1.20.1 / Forge 47.2.0 / Java 17). The weapon pose patch lowers Fork and Blood Emerald Axe held positions; the axe's yaw is flipped so its cutting face points outward. The B shop shows hovered item name, price and affordability, and plays a light purchase confirmation sound. These are source-level and CI-validated changes; the user must still visually check first-person and F5 poses in Minecraft with both players before calling them visually final.
+The v0.4.7 branch adds staged wave attacks: an opening group of 3–6 enemies, then groups of up to four reinforcements every eight seconds. Pending spawn count, delay and roster index are saved in ArenaSavedData; the director must not mark a wave complete while reinforcements are queued. Every fifth wave is a challenge event with two extra enemies, two extra completion coins and glowing elite champions. Events are named and warned about during the intermission. If a batch cannot find safe positions, it is retried rather than discarded.
 
-The v0.4.4 enclosed-arena spawn retry and redesigned B shop, plus v0.4.5 hand-pose changes, remain part of the build pipeline. Do not remove or reorder the existing patch sequence.
+PR #15 targets main and is not yet a published release. CI compilation and static validators must pass before merge. Live Minecraft tests (single player, dedicated server and two-player multiplayer) are still required, especially: reinforcement persistence after a server restart, team wipe during the queued-spawn timer, no false wave clear, and each special-wave event. The v0.4.6 weapon and shop changes remain in main.
+
+## Repository / technical baseline
+
+- GitHub: https://github.com/makarkondrayenkosalym-a11y/arena
+- Default branch: main
+- Current main release: v0.4.6 (PR #14 merged as a678f181e033aad7a526ac191f065c7740510d49). Development branch: feature/v0.4.7-wave-gameplay (PR #15).
+- Minecraft 1.20.1 / Forge 47.2.0 / Java 17
+- Mod ID: gladiators
+- Latest main build: #50606230452 succeeded. Latest main JAR: dist/Gladiators-latest.jar, version 0.4.6, size 97,793 bytes, SHA-256 fd420430617c1d317f4ee85ceeb07f737db748071e017a9bdb1dceaedae5103b.
+- v0.4.7 is not published until PR #15 is merged and its main build succeeds.
 
 # HANDOFF — Gladiators: Endless Arena
 
@@ -12,12 +22,12 @@ Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the pr
 
 - GitHub: https://github.com/makarkondrayenkosalym-a11y/arena
 - Default branch: main
-- Current version: 0.4.2 (PR #10 merged as bf5269fab50bd8dcaab5d75833ea47dea459efee). Previous release: v0.4.1, merged as 4ae770627bc4a0a208831df69d537bb6ad2451f3.
+- Historical baseline: v0.4.2 (PR #10); superseded by v0.4.6 on main. Previous release: v0.4.1, merged as 4ae770627bc4a0a208831df69d537bb6ad2451f3.
 - Minecraft 1.20.1 / Forge 47.2.0 / Java 17
 - Mod ID: gladiators
 - Java package: com.makarkondrayenkosalym.gladiators
 - Current milestone: persistent X/Z arena selection, custom mob entrances, saved player return point, spectator/inventory recovery, team-wipe retry, personal coins and a three-tab shop. Lobby/ready-up, multiple arenas and full match lifecycle remain future work.
-- Latest JAR: dist/Gladiators-latest.jar (v0.4.2), published after successful main build #49739203111; versioned copy: dist/Gladiators-bf5269f.jar; size 96,109 bytes; SHA-256 3093f5df33bc72731d6952850ee3924c76b0f0804ba522bb078c9e4effc4d1d6.
+- Historical v0.4.2 JAR details are retained below for reference; the active main JAR is v0.4.6 as recorded above.
 - v0.2.1 merge commit: `618d822e2e621b494c0d79cafb8154124b3b4893`
 - v0.2.2 merge commit: `91c575e5c7793794d4159118a48b902c80051128`
 - v0.2.2 JAR publication commit: `5449fa421a95af5f69d271965cc5bc1f419099e4`

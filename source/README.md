@@ -21,7 +21,7 @@ Both scripts reconstruct and verify the base v0.2.2 archive, apply the held-pose
 ## Source archive integrity
 
 - Base archive version: 0.2.2
-- Resulting source version: 0.4.2
+- Resulting source version: 0.4.7
 - Minecraft: 1.20.1
 - Forge: 47.2.0
 - Java: 17

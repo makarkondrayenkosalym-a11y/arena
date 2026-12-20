@@ -57,9 +57,24 @@ if ($LASTEXITCODE -ne 0) { throw "v0.4.2 arena lifecycle patch failed." }
 $PatchScriptV042B = Join-Path $RepoRoot "patches/apply_v042b_validator_fix.py"
 python $PatchScriptV042B $ProjectDir
 if ($LASTEXITCODE -ne 0) { throw "v0.4.2 validator fix failed." }
+$PatchScriptV043 = Join-Path $RepoRoot "patches/apply_v043_patch.py"
+python $PatchScriptV043 $ProjectDir
+if ($LASTEXITCODE -ne 0) { throw "v0.4.3 weapon pose/creative tab patch failed." }
+$PatchScriptV044 = Join-Path $RepoRoot "patches/apply_v044_patch.py"
+python $PatchScriptV044 $ProjectDir
+if ($LASTEXITCODE -ne 0) { throw "v0.4.4 spawn/shop patch failed." }
+$PatchScriptV045 = Join-Path $RepoRoot "patches/apply_v045_patch.py"
+python $PatchScriptV045 $ProjectDir
+if ($LASTEXITCODE -ne 0) { throw "v0.4.5 held pose patch failed." }
+$PatchScriptV046 = Join-Path $RepoRoot "patches/apply_v046_patch.py"
+python $PatchScriptV046 $ProjectDir
+if ($LASTEXITCODE -ne 0) { throw "v0.4.6 weapon/shop patch failed." }
+$PatchScriptV047 = Join-Path $RepoRoot "patches/apply_v047_patch.py"
+python $PatchScriptV047 $ProjectDir
+if ($LASTEXITCODE -ne 0) { throw "v0.4.7 staged reinforcement patch failed." }
 python (Join-Path $ProjectDir "tools/validate_assets.py")
 if ($LASTEXITCODE -ne 0) { throw "Asset validation failed." }
 python (Join-Path $ProjectDir "tools/validate_arena_features.py")
 if ($LASTEXITCODE -ne 0) { throw "Asset validation failed." }
 
-Write-Host "Gladiators v0.4.2 source restored to: $ProjectDir"
+Write-Host "Gladiators v0.4.7 source restored to: $ProjectDir"

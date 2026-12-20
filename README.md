@@ -1,9 +1,17 @@
 # Gladiators: Endless Arena
 
-**Development version:** v0.4.2 — arena lifecycle and creative inventory cleanup
+**Development version:** v0.4.7 — staged reinforcements and special challenge waves
 **Minecraft:** 1.20.1 · **Forge:** 47.2.0 · **Java:** 17
 
 The mod is a server-authoritative endless arena mode with custom weapons, personal coins and wave progression.
+
+## v0.4.7 changes
+
+- **Staged attacks:** a wave opens with a first assault of 3–6 enemies. Remaining enemies arrive in reinforcements of up to 4 mobs every 8 seconds, so the arena keeps pressure on the players instead of spawning the entire wave at once.
+- **No false wave clears:** a wave remains active while any planned reinforcements are queued, even when the arena is temporarily empty of enemies.
+- **Saved reinforcement queue:** pending enemy count, timer and next roster index are persisted in world data, so restarting a server does not silently discard the rest of an active wave.
+- **Challenge waves:** every fifth wave adds 2 enemies, grants 2 extra coins on completion and introduces glowing elite champions. Event warnings distinguish blood rushes, witch covens, sieges and boss waves.
+- **Reinforcement recovery:** if safe spawn positions are briefly unavailable, the director retries the next group rather than counting it as defeated.
 
 ## v0.4.2 changes
 
@@ -69,7 +77,7 @@ A newly initialized player receives a weak Fork and 20 starting coins once. Play
 | Vindicator, Piglin Brute | 5 |
 | Witch, Enderman | 6 |
 | Ravager | 12 |
-| Wave completion | 3 + floor(wave / 3), capped at 13 |
+| Wave completion | 3 + min(10, floor(wave / 3)); +2 on each fifth wave |
 
 | Shop offer | Price |
 |---|---:|
@@ -111,7 +119,7 @@ The shop has three tabs: **Weapons**, **Armor**, and **Supplies**. The shop is u
 | 20 | Ravager boss with witches, vindicators and pillagers |
 | 21+ | Endless mixed pool of Ravagers, Witches, Blazes, Endermen, Vindicators, Phantoms, Creepers and Pillagers |
 
-Wave size is `min(32, 4 + wave + min(6, 2 × (players - 1)))`. Mob health, damage, armour and speed also scale by wave.
+Wave size is `min(32, 4 + wave + min(6, 2 × (players - 1)) + 2 on every fifth wave)`. The director opens with 3–6 mobs and releases the rest in groups of up to 4 every 8 seconds. Mob health, damage, armour and speed scale by wave; every fifth wave also adds glowing elite champions.
 
 ## Current limitations
 
@@ -121,12 +129,11 @@ Wave size is `min(32, 4 + wave + min(6, 2 × (players - 1)))`. Mob health, damag
 - The wave roster is vanilla-only. Optional integrations for Mo' Zombies, Alex's Mobs or Born in Chaos are not enabled.
 - GitHub Actions verifies source restoration and compilation. A live Minecraft single-player, dedicated-server and multiplayer playtest is still required; held poses should also be checked in first-person and F5.
 
-## Published v0.4.2
+## Latest published main build before v0.4.7
 
-- PR #10 merged into `main` as `bf5269fab50bd8dcaab5d75833ea47dea459efee`.
-- PR build #49739051891 and main build #49739203111 both succeeded (Java 17 / Gradle 8.5 / Forge 1.20.1).
-- Main build published `dist/Gladiators-latest.jar` and `dist/Gladiators-bf5269f.jar`.
-- JAR metadata: mod ID `gladiators`, version `0.4.2`; size 96,109 bytes; SHA-256 `3093f5df33bc72731d6952850ee3924c76b0f0804ba522bb078c9e4effc4d1d6`.
+- Main is currently v0.4.6. PR #14 merged as a678f181e033aad7a526ac191f065c7740510d49; main build #50606230452 succeeded (Java 17 / Gradle 8.5 / Forge 1.20.1).
+- The published JAR has mod ID gladiators, version 0.4.6; size 97,793 bytes; SHA-256 fd420430617c1d317f4ee85ceeb07f737db748071e017a9bdb1dceaedae5103b.
+- v0.4.7 is under development in PR #15. Do not treat it as published until its checks pass, it is merged, and the main workflow publishes the JAR.
 
 ## Runtime test status
 
