@@ -1,3 +1,9 @@
+## Current implementation update — v0.4.6
+
+The active release is now v0.4.6 (Minecraft 1.20.1 / Forge 47.2.0 / Java 17). The weapon pose patch lowers Fork and Blood Emerald Axe held positions; the axe's yaw is flipped so its cutting face points outward. The B shop shows hovered item name, price and affordability, and plays a light purchase confirmation sound. These are source-level and CI-validated changes; the user must still visually check first-person and F5 poses in Minecraft with both players before calling them visually final.
+
+The v0.4.4 enclosed-arena spawn retry and redesigned B shop, plus v0.4.5 hand-pose changes, remain part of the build pipeline. Do not remove or reorder the existing patch sequence.
+
 # HANDOFF — Gladiators: Endless Arena
 
 Read this document plus WEAPON_DESIGN.md and TEST_PLAN.md before changing the project. This is the continuation contract for another ChatGPT/AI/developer. Do not ask the user to repeat the decisions below.
