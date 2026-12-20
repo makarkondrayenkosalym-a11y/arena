@@ -10,7 +10,7 @@ The mod is a server-authoritative endless arena mode with custom weapons, person
 - **Staged attacks:** a wave opens with a first assault of 3–6 enemies. Remaining enemies arrive in reinforcements of up to 4 mobs every 8 seconds, so the arena keeps pressure on the players instead of spawning the entire wave at once.
 - **No false wave clears:** a wave remains active while any planned reinforcements are queued, even when the arena is temporarily empty of enemies.
 - **Saved reinforcement queue:** pending enemy count, timer and next roster index are persisted in world data, so restarting a server does not silently discard the rest of an active wave.
-- **Challenge waves:** every fifth wave adds 2 enemies, grants 2 extra coins on completion and introduces glowing elite champions. Wave 10/30-style coven events, wave 15/35-style sieges and wave 20/40-style boss waves receive distinct warnings.
+- **Challenge waves:** every fifth wave adds 2 enemies, grants 2 extra coins on completion and introduces glowing elite champions. Event warnings distinguish blood rushes, witch covens, sieges and boss waves.
 - **Reinforcement recovery:** if safe spawn positions are briefly unavailable, the director retries the next group rather than counting it as defeated.
 
 ## v0.4.2 changes
