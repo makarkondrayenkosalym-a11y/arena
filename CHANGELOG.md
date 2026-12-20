@@ -8,6 +8,16 @@
 
 # Changelog
 
+## 0.4.7 — staged reinforcements and challenge waves
+
+- Split each wave into an opening assault and timed reinforcement groups of up to four enemies every eight seconds.
+- Persist pending spawn count, reinforcement timer and next enemy-roster index in arena saved data. Active waves cannot clear while enemies remain queued.
+- Added challenge events every fifth wave with two bonus enemies, two bonus wave-clear coins and glowing elite champions.
+- Added distinct challenge callouts for blood rushes, witch covens, sieges and boss waves; special events are announced during the intermission.
+- If a reinforcement batch cannot find safe spawn positions, retry it after five seconds without deleting the pending enemies.
+
+
+
 ## 0.4.2 — arena lifecycle and creative inventory
 
 - Moved Blood Emerald Axe from Creative Combat to the ordinary Items/Ingredients tab; kept Arena Axe in Tools & Utilities.
