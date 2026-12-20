@@ -63,6 +63,16 @@ jobs:
         working-directory: project
         run: gradle --no-daemon clean build
 
+      - name: Export restored source for development inspection
+        run: |
+          tar -czf "$RUNNER_TEMP/gladiators-source-for-inspection.tar.gz" -C "$GITHUB_WORKSPACE" project/src/main/java project/src/main/resources project/tools
+      - name: Upload temporary source inspection artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gladiators-source-inspection-${{ github.sha }}
+          path: ${{ runner.temp }}/gladiators-source-for-inspection.tar.gz
+          retention-days: 1
+
       - name: Upload mod JAR as workflow artifact
         uses: actions/upload-artifact@v4
         with:
